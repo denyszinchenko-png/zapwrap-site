@@ -45,7 +45,7 @@
        hero headline paints in the real face on first visit. -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=68" />
+  <link rel="stylesheet" href="/styles.css?v=71" />
 </head>
 <body id="top">
 
@@ -121,7 +121,7 @@
     </section>
 
     <!-- WRAP VISUALIZER -->
-    <section class="visualizer" id="visualizer" aria-labelledby="visualizer-h">
+    <section class="visualizer visualizer--teaser" id="visualizer" aria-labelledby="visualizer-h">
       <span class="anchor-target" id="finishes" aria-hidden="true"></span>
       <div class="wrap">
         <header class="visualizer__head">
@@ -430,6 +430,9 @@
               <p class="allfilms__status" id="allfilms-status" role="status" aria-live="polite" data-i18n="allf.start">התחילו להקליד, או בחרו מותג, והצבעים יופיעו כאן.</p>
             </div>
           </details>
+          <p class="viz-more">
+            <a class="btn btn--ghost" href="/visualizer/" data-i18n="viz.more">לפתוח את הוויזואלייזר המלא: כל הגימורים ו-1213 צבעים <span aria-hidden="true">&rarr;</span></a>
+          </p>
           <div class="filmpick__foot">
           <div class="film-selection" aria-live="polite" aria-atomic="true">
             <span class="film-selection__paint fsw--shift" id="film-selection-paint" aria-hidden="true"></span>
@@ -849,6 +852,7 @@
       <small class="footer__svcs">
         <a href="/work/">Builds</a>
         <a href="/films/">Color catalog</a>
+        <a href="/visualizer/">Visualizer</a>
         <a href="/color-change-wrap-naples/">Color change wraps</a>
         <a href="/chrome-delete-naples/">Chrome delete</a>
         <a href="/fleet-wraps-naples/">Fleet wraps</a>

@@ -27,7 +27,7 @@ const WORK_PAGES = (() => {
   const file = path.join(ROOT, "work", "projects.json");
   if (!fs.existsSync(file)) return [];
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
-  return ["films", "work", ...data.projects.filter((p) => p.published).map((p) => "work/" + p.slug)];
+  return ["visualizer", "films", "work", ...data.projects.filter((p) => p.published).map((p) => "work/" + p.slug)];
 })();
 const RTL = { he: true };
 const OG_LOCALE = { en: "en_US", es: "es_US", ru: "ru_RU", uk: "uk_UA", he: "he_IL" };

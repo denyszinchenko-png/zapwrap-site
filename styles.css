@@ -664,8 +664,8 @@ p { text-wrap: pretty; }
 }
 
 .car {
-  --mask: url("assets/cars/lamborghini-huracan-mask8.webp");
-  --shade: url("assets/cars/lamborghini-huracan.webp");
+  --mask: url("/assets/cars/lamborghini-huracan-mask8.webp");
+  --shade: url("/assets/cars/lamborghini-huracan.webp");
   --film: var(--f-shift);
   --film-next: var(--f-shift);
 }
@@ -2500,8 +2500,8 @@ button.btn--ghost { background: transparent; }
   /* same catalog token the hero car and the graphite tile use (3M M261) */
   background: var(--f-graphite);
   mix-blend-mode: multiply;
-  -webkit-mask-image: url("assets/cars/bmw-x6-mask8.webp");
-  mask-image: url("assets/cars/bmw-x6-mask8.webp");
+  -webkit-mask-image: url("/assets/cars/bmw-x6-mask8.webp");
+  mask-image: url("/assets/cars/bmw-x6-mask8.webp");
   -webkit-mask-mode: luminance;
   mask-mode: luminance;
   -webkit-mask-size: contain;
@@ -3171,4 +3171,20 @@ button.btn--ghost { background: transparent; }
 @media (max-width: 520px) {
   .filmpick__foot .filmbar__cta { flex: 1 1 100%; }
   .filmpick__foot .filmbar__cta .btn { width: 100%; justify-content: center; }
+}
+
+/* ---------- Home page: the visualizer is a teaser here (v69) ----------
+   The full tool lives at /visualizer/. On the home page the car and a short
+   row of popular films do the selling; the finish tabs and the catalog search
+   would only lengthen an already long page. Same markup, generated once. */
+/* the tab row is set by .films.is-tabbed, so the teaser has to outrank it */
+.visualizer--teaser .films.is-tabbed .films__tabs,
+.visualizer--teaser .allfilms,
+.visualizer--teaser .allfilms__shiftnote,
+.visualizer--teaser #allfilms-toggle { display: none; }
+.visualizer--teaser .films.is-tabbed .films__panel.is-on .fsw:nth-child(n + 6) { display: none; }
+.visualizer--teaser .viz-more { margin: 1.1rem 0 0; }
+.visualizer--teaser .viz-more .btn { width: 100%; justify-content: center; font-size: 0.92rem; }
+@media (min-width: 720px) {
+  .visualizer--teaser .viz-more .btn { width: auto; }
 }
