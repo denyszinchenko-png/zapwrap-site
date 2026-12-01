@@ -5109,7 +5109,7 @@
   {
    "brand": "KPMF",
    "code": "K75501",
-   "name": "Matte Iced Silver Titanium",
+   "name": "Matt Iced Silver Titanium",
    "finish": "matte",
    "hex": "#a6a19a",
    "stops": null,
@@ -5118,7 +5118,7 @@
   {
    "brand": "KPMF",
    "code": "K75502",
-   "name": "Matte Iced Orange Titanium",
+   "name": "Matt Iced Orange Titanium",
    "finish": "matte",
    "hex": "#c9260d",
    "stops": null,
@@ -5136,7 +5136,7 @@
   {
    "brand": "KPMF",
    "code": "K75504",
-   "name": "Matte Iced Pink Titanium",
+   "name": "Matt Iced Pink Titanium",
    "finish": "matte",
    "hex": "#aa1d43",
    "stops": null,
@@ -5145,7 +5145,7 @@
   {
    "brand": "KPMF",
    "code": "K75505",
-   "name": "Matte Iced Blue Titanium",
+   "name": "Matt Iced Blue Titanium",
    "finish": "matte",
    "hex": "#0039a4",
    "stops": null,
@@ -5154,7 +5154,7 @@
   {
    "brand": "KPMF",
    "code": "K75506",
-   "name": "Matte Iced Red Titanium",
+   "name": "Matt Iced Red Titanium",
    "finish": "matte",
    "hex": "#8b1114",
    "stops": null,
@@ -5163,7 +5163,7 @@
   {
    "brand": "KPMF",
    "code": "K75507",
-   "name": "Matte Iced Green Titanium",
+   "name": "Matt Iced Green Titanium",
    "finish": "matte",
    "hex": "#03a453",
    "stops": null,
@@ -5172,7 +5172,7 @@
   {
    "brand": "KPMF",
    "code": "K75507",
-   "name": "Matte Iced Green Titanium",
+   "name": "Matt Iced Green Titanium",
    "finish": "matte",
    "hex": "#03a453",
    "stops": null,
@@ -5181,7 +5181,7 @@
   {
    "brand": "KPMF",
    "code": "K75508",
-   "name": "Matte Widowed Red",
+   "name": "Matt Widowed Red",
    "finish": "matte",
    "hex": "#321514",
    "stops": null,
@@ -5190,7 +5190,7 @@
   {
    "brand": "KPMF",
    "code": "K75509",
-   "name": "Matte Arctic Borealis",
+   "name": "Matt Arctic Borealis",
    "finish": "color-shift",
    "hex": "#2c442c",
    "stops": [
@@ -5229,7 +5229,7 @@
   {
    "brand": "KPMF",
    "code": "K75513",
-   "name": "Matte Tempest Blue",
+   "name": "Matt Tempest Blue",
    "finish": "matte",
    "hex": "#042a3b",
    "stops": null,
@@ -5238,7 +5238,7 @@
   {
    "brand": "KPMF",
    "code": "K75514",
-   "name": "Matte Sterling Blue",
+   "name": "Matt Sterling Blue",
    "finish": "matte",
    "hex": "#4a545b",
    "stops": null,
@@ -5247,7 +5247,7 @@
   {
    "brand": "KPMF",
    "code": "K75515",
-   "name": "Matte Dark Storm",
+   "name": "Matt Dark Storm",
    "finish": "matte",
    "hex": "#5d6160",
    "stops": null,
@@ -5256,7 +5256,7 @@
   {
    "brand": "KPMF",
    "code": "K75516",
-   "name": "Matte Dune Metallic",
+   "name": "Matt Dune Metallic",
    "finish": "metallic",
    "hex": "#6b6353",
    "stops": null,
@@ -5265,7 +5265,7 @@
   {
    "brand": "KPMF",
    "code": "K75517",
-   "name": "Matte Palladian Blue",
+   "name": "Matt Palladian Blue",
    "finish": "matte",
    "hex": "#153b42",
    "stops": null,
@@ -5292,7 +5292,7 @@
   {
    "brand": "KPMF",
    "code": "K75528",
-   "name": "Matte Phantom Black Metallic",
+   "name": "Matt Phantom Black Metallic",
    "finish": "metallic",
    "hex": "#11100e",
    "stops": null,
@@ -5319,7 +5319,7 @@
   {
    "brand": "KPMF",
    "code": "K75534",
-   "name": "Matte Iced Yellow Titanium",
+   "name": "Matt Iced Yellow Titanium",
    "finish": "matte",
    "hex": "#cdb418",
    "stops": null,
@@ -5328,7 +5328,7 @@
   {
    "brand": "KPMF",
    "code": "K75534",
-   "name": "Matte Iced Yellow Titanium",
+   "name": "Matt Iced Yellow Titanium",
    "finish": "matte",
    "hex": "#cdb418",
    "stops": null,
@@ -5346,7 +5346,7 @@
   {
    "brand": "KPMF",
    "code": "K75538",
-   "name": "Matte Sonic Yellow Pearl",
+   "name": "Matt Sonic Yellow Pearl",
    "finish": "pearl",
    "hex": "#da8a01",
    "stops": null,
@@ -5355,7 +5355,7 @@
   {
    "brand": "KPMF",
    "code": "K75539",
-   "name": "Matte Siberian Pearl",
+   "name": "Matt Siberian Pearl",
    "finish": "pearl",
    "hex": "#dbd5c3",
    "stops": null,
@@ -5364,7 +5364,7 @@
   {
    "brand": "KPMF",
    "code": "K75540",
-   "name": "Matte Crystalline White",
+   "name": "Matt Crystalline White",
    "finish": "matte",
    "hex": "#d5d5c9",
    "stops": null,
@@ -5373,7 +5373,7 @@
   {
    "brand": "KPMF",
    "code": "K75542",
-   "name": "Matte Viper Green",
+   "name": "Matt Viper Green",
    "finish": "matte",
    "hex": "#65610a",
    "stops": null,
@@ -5382,7 +5382,7 @@
   {
    "brand": "KPMF",
    "code": "K75543",
-   "name": "Matte Java Brown",
+   "name": "Matt Java Brown",
    "finish": "matte",
    "hex": "#1d1109",
    "stops": null,
@@ -5391,7 +5391,7 @@
   {
    "brand": "KPMF",
    "code": "K75544",
-   "name": "Matte Trenton Blue",
+   "name": "Matt Trenton Blue",
    "finish": "matte",
    "hex": "#1b334c",
    "stops": null,
@@ -5400,7 +5400,7 @@
   {
    "brand": "KPMF",
    "code": "K75545",
-   "name": "Matte Russet Red",
+   "name": "Matt Russet Red",
    "finish": "matte",
    "hex": "#43221a",
    "stops": null,
@@ -5409,7 +5409,7 @@
   {
    "brand": "KPMF",
    "code": "K75546",
-   "name": "Matte Perfect White",
+   "name": "Matt Perfect White",
    "finish": "matte",
    "hex": "#d1d1cd",
    "stops": null,
@@ -5418,7 +5418,7 @@
   {
    "brand": "KPMF",
    "code": "K75547",
-   "name": "Matte Perfect Black",
+   "name": "Matt Perfect Black",
    "finish": "matte",
    "hex": "#090909",
    "stops": null,
@@ -5427,7 +5427,7 @@
   {
    "brand": "KPMF",
    "code": "K75548",
-   "name": "Matte Lightning",
+   "name": "Matt Lightning",
    "finish": "matte",
    "hex": "#cacaca",
    "stops": null,
@@ -5436,7 +5436,7 @@
   {
    "brand": "KPMF",
    "code": "K75549",
-   "name": "Matte Anodized Bronze",
+   "name": "Matt Anodized Bronze",
    "finish": "matte",
    "hex": "#3d1503",
    "stops": null,
@@ -5445,7 +5445,7 @@
   {
    "brand": "KPMF",
    "code": "K75551",
-   "name": "Matte Magnetic Black",
+   "name": "Matt Magnetic Black",
    "finish": "matte",
    "hex": "#191816",
    "stops": null,
@@ -5454,7 +5454,7 @@
   {
    "brand": "KPMF",
    "code": "K75552",
-   "name": "Matte Aurora Pearl",
+   "name": "Matt Aurora Pearl",
    "finish": "color-shift",
    "hex": "#fee0c4",
    "stops": null,
@@ -5472,7 +5472,7 @@
   {
    "brand": "KPMF",
    "code": "K75554",
-   "name": "Matte Autumn Fire",
+   "name": "Matt Autumn Fire",
    "finish": "matte",
    "hex": "#2b0d05",
    "stops": null,
@@ -5526,7 +5526,7 @@
   {
    "brand": "KPMF",
    "code": "K75560",
-   "name": "Matte Platinum Dark Sage",
+   "name": "Matt Platinum Dark Sage",
    "finish": "matte",
    "hex": "#131a13",
    "stops": null,
@@ -5535,7 +5535,7 @@
   {
    "brand": "KPMF",
    "code": "K75562",
-   "name": "Matte Sinister Blue",
+   "name": "Matt Sinister Blue",
    "finish": "matte",
    "hex": "#161b22",
    "stops": null,
@@ -5562,7 +5562,7 @@
   {
    "brand": "KPMF",
    "code": "K75565",
-   "name": "Matte Purple Black Iridescent",
+   "name": "Matt Purple Black Iridescent",
    "finish": "color-shift",
    "hex": "#1e0e20",
    "stops": [
@@ -5574,7 +5574,7 @@
   {
    "brand": "KPMF",
    "code": "K75566",
-   "name": "Matte Purple Blue Iridescent",
+   "name": "Matt Purple Blue Iridescent",
    "finish": "color-shift",
    "hex": "#1c2b53",
    "stops": [
@@ -5586,7 +5586,7 @@
   {
    "brand": "KPMF",
    "code": "K75568",
-   "name": "Matte Iced Amethyst Titanium",
+   "name": "Matt Iced Amethyst Titanium",
    "finish": "matte",
    "hex": "#511886",
    "stops": null,
@@ -5604,7 +5604,7 @@
   {
    "brand": "KPMF",
    "code": "K75571",
-   "name": "Matte Morpheus Black Starlight Iridescent",
+   "name": "Matt Morpheus Black Starlight Iridescent",
    "finish": "color-shift",
    "hex": "#130e08",
    "stops": null,
@@ -5613,7 +5613,7 @@
   {
    "brand": "KPMF",
    "code": "K75572",
-   "name": "Matte Gold White Starlight Iridescent",
+   "name": "Matt Gold White Starlight Iridescent",
    "finish": "color-shift",
    "hex": "#f1ebd4",
    "stops": [
@@ -5625,7 +5625,7 @@
   {
    "brand": "KPMF",
    "code": "K75573",
-   "name": "Matte Frozen Ruby",
+   "name": "Matt Frozen Ruby",
    "finish": "matte",
    "hex": "#1a0609",
    "stops": null,
@@ -5634,7 +5634,7 @@
   {
    "brand": "KPMF",
    "code": "K75574",
-   "name": "Matte Pink White Starlight Iridescent",
+   "name": "Matt Pink White Starlight Iridescent",
    "finish": "color-shift",
    "hex": "#cabbb5",
    "stops": [
@@ -5646,7 +5646,7 @@
   {
    "brand": "KPMF",
    "code": "K75575",
-   "name": "Matte Frozen Mystic Pink",
+   "name": "Matt Frozen Mystic Pink",
    "finish": "matte",
    "hex": "#1d050f",
    "stops": null,
@@ -5655,7 +5655,7 @@
   {
    "brand": "KPMF",
    "code": "K75575",
-   "name": "Matte Frozen Mystic Pink",
+   "name": "Matt Frozen Mystic Pink",
    "finish": "matte",
    "hex": "#1d050f",
    "stops": null,
@@ -5664,7 +5664,7 @@
   {
    "brand": "KPMF",
    "code": "K75576",
-   "name": "Matte Pacific Blue White Starlight Iridescent",
+   "name": "Matt Pacific Blue White Starlight Iridescent",
    "finish": "color-shift",
    "hex": "#c3b9ad",
    "stops": [
@@ -5676,7 +5676,7 @@
   {
    "brand": "KPMF",
    "code": "K75577",
-   "name": "Matte Frozen Emerald",
+   "name": "Matt Frozen Emerald",
    "finish": "matte",
    "hex": "#060c0a",
    "stops": null,
@@ -5685,7 +5685,7 @@
   {
    "brand": "KPMF",
    "code": "K75578",
-   "name": "Matte Frozen Sapphire",
+   "name": "Matt Frozen Sapphire",
    "finish": "matte",
    "hex": "#0c0f15",
    "stops": null,
@@ -5694,7 +5694,7 @@
   {
    "brand": "KPMF",
    "code": "K75579",
-   "name": "Matte Burnished Bronze",
+   "name": "Matt Burnished Bronze",
    "finish": "matte",
    "hex": "#2b221b",
    "stops": null,
@@ -5712,7 +5712,7 @@
   {
    "brand": "KPMF",
    "code": "K75581",
-   "name": "Matte Gold Eclipse",
+   "name": "Matt Gold Eclipse",
    "finish": "matte",
    "hex": "#231a0a",
    "stops": null,
@@ -5721,7 +5721,7 @@
   {
    "brand": "KPMF",
    "code": "K75584",
-   "name": "Matte White Blue Pearlescent Iridescent",
+   "name": "Matt White Blue Pearlescent Iridescent",
    "finish": "color-shift",
    "hex": "#c3c4db",
    "stops": [
@@ -5733,20 +5733,11 @@
   {
    "brand": "KPMF",
    "code": "K75591",
-   "name": "Matte Iced Amber Titanium",
+   "name": "Matt Iced Amber Titanium",
    "finish": "matte",
    "hex": "#732b0a",
    "stops": null,
    "series": "K75500"
-  },
-  {
-   "brand": "KPMF",
-   "code": "K75800",
-   "name": "Absolute Matte Royal Amethyst",
-   "finish": "matte",
-   "hex": "#3a1963",
-   "stops": null,
-   "series": "KPMF"
   },
   {
    "brand": "KPMF",
@@ -5763,6 +5754,15 @@
    "name": "Absolute Matte Quantum Blue",
    "finish": "matte",
    "hex": "#212a34",
+   "stops": null,
+   "series": "KPMF"
+  },
+  {
+   "brand": "KPMF",
+   "code": "K75803",
+   "name": "Absolute Matt Royal Amethyst",
+   "finish": "matte",
+   "hex": "#3a1963",
    "stops": null,
    "series": "KPMF"
   },
@@ -5913,7 +5913,7 @@
   {
    "brand": "KPMF",
    "code": "K89011",
-   "name": "Matte White",
+   "name": "Matt White",
    "finish": "matte",
    "hex": "#d1d1cd",
    "stops": null,
@@ -5922,7 +5922,7 @@
   {
    "brand": "KPMF",
    "code": "K89015",
-   "name": "Matte Dark Gray",
+   "name": "Matt Dark Gray",
    "finish": "matte",
    "hex": "#343933",
    "stops": null,
@@ -5931,7 +5931,7 @@
   {
    "brand": "KPMF",
    "code": "K89021",
-   "name": "Matte Black",
+   "name": "Matt Black",
    "finish": "matte",
    "hex": "#050504",
    "stops": null,
@@ -5940,7 +5940,7 @@
   {
    "brand": "KPMF",
    "code": "K89053",
-   "name": "Matte Red",
+   "name": "Matt Red",
    "finish": "matte",
    "hex": "#cd0d0e",
    "stops": null,
@@ -5949,7 +5949,7 @@
   {
    "brand": "KPMF",
    "code": "K89063",
-   "name": "Matte Sky Blue",
+   "name": "Matt Sky Blue",
    "finish": "matte",
    "hex": "#4c9ca3",
    "stops": null,
