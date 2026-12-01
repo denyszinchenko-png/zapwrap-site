@@ -45,7 +45,10 @@ function sync(sourcePath) {
   const raw = JSON.parse(fs.readFileSync(sourcePath, "utf8"));
   const items = Array.isArray(raw) ? raw : raw.colors || raw.items;
   const films = items
-    .filter((i) => i.brand && i.code && i.color)
+    /* Owner rule 2026-12-01: a film we cannot show truthfully is not published.
+       No verified swatch means no card; those colours are shown as a physical
+       sample at the studio instead of as a guess on a screen. */
+    .filter((i) => i.brand && i.code && i.color && /^#[0-9a-f]{6}$/i.test(i.swatch || ""))
     .map((i) => ({
       brand: i.brand,
       code: i.code,
@@ -125,7 +128,7 @@ function page(films, shell) {
         <p class="sp-hero__eyebrow">Naples, FL &middot; ${films.length} colors &middot; ${brands.length} brands</p>
         <h1 id="sp-h" class="sp-hero__h">Every color we can put on your car<span class="dot">.</span></h1>
         <p class="sp-hero__lead">Search by color name, by film code or by finish. Pick one and the request form opens with that exact film already filled in. <strong class="sp-tag">No shortcuts.</strong></p>
-        <p class="sp-hero__note">Color-shift films are shown as a moving sweep between the hues they actually flip through, not as one flat square. Some entries show a hatched square instead of a color: the swatch for those is not verified yet, and a wrong color on a screen is worse than an honest blank. The code and the finish are still exact. Screens lie about color. Shortlist here, then see the real swatch against your own paint at the studio before anything is ordered.</p>
+        <p class="sp-hero__note">Color-shift films are shown as a moving sweep between the hues they actually flip through, not as one flat square. This list is not everything we can order: a colour whose sample we cannot reproduce honestly on a screen is left out and shown as a real swatch at the studio instead. Ask for anything you do not see here. Screens lie about color, so shortlist here and confirm against your own paint before anything is ordered.</p>
       </div>
     </section>
 

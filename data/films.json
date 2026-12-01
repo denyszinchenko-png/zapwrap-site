@@ -9439,37 +9439,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "AIFW14-12m",
-   "name": "Automotive Car Interior Wrap Film Regalia Purple",
-   "finish": "",
-   "hex": "",
-   "stops": null,
-   "series": "Interior Wrap"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "AIFW15-12m",
    "name": "Black Interior Wrap Film for Dashboard & Trim",
    "finish": "",
    "hex": "#18161c",
-   "stops": null,
-   "series": "Interior Wrap"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "AIFW23-3m",
-   "name": "Maroon Interior Car Wrap Film",
-   "finish": "",
-   "hex": "",
-   "stops": null,
-   "series": "Interior Wrap"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "AIFW31-12m",
-   "name": "Brown Interior Car Wrap Film",
-   "finish": "",
-   "hex": "",
    "stops": null,
    "series": "Interior Wrap"
   },
@@ -9502,55 +9475,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "CMP02/PET",
-   "name": "Candy Metallic Neon Green",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "CMP04/PET",
    "name": "Candy Metallic Neon Orange",
    "finish": "metallic",
    "hex": "#eb631b",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CMP06/PET",
-   "name": "Candy Metallic Neon Ice Blue",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CMP07/PET",
-   "name": "Candy Metallic Neon Pink",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CMP09/PET",
-   "name": "Candy Metallic Gray Pink",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CMP10/PET",
-   "name": "Candy Metallic Purple Pink",
-   "finish": "metallic",
-   "hex": "",
    "stops": null,
    "series": "Candy Metallic"
   },
@@ -9565,59 +9493,11 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "CMP12/PET",
-   "name": "Candy Metallic Gray Purple",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CMP14/PET",
-   "name": "Candy Metallic Magic Gray Green",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CMP15/PET",
-   "name": "Candy Metallic Silver Gray Blue",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CMP16/PET",
-   "name": "Candy Metallic Pink White",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "CMP18/PET",
    "name": "Candy Metallic Neon Purple",
    "finish": "metallic",
    "hex": "#3c0d91",
    "stops": null,
-   "series": "Candy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "CSP01/PET",
-   "name": "Rainbow Drift Black Red",
-   "finish": "color-shift",
-   "hex": "",
-   "stops": [
-    "#15161a",
-    "#c0272d"
-   ],
    "series": "Candy Metallic"
   },
   {
@@ -9712,24 +9592,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "GMP05/PET",
-   "name": "Glossy Metallic Black Rose",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP07/PET",
-   "name": "Glossy Metallic Grape Purple",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "GMP08/PET",
    "name": "Glossy Metallic Deep Blue",
    "finish": "metallic",
@@ -9757,15 +9619,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "GMP14/PET",
-   "name": "Glossy Metallic Golden Yellow",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "GMP16/PET",
    "name": "Glossy Metallic Metal Silver",
    "finish": "metallic",
@@ -9775,46 +9628,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "GMP17/PET",
-   "name": "Glossy Metallic Royal Green",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP18/PET",
-   "name": "Glossy Metallic Frozen Berry",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP20/PET",
-   "name": "Glossy Metallic Mocha Brown",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "GMP21/PET",
    "name": "Glossy Metallic Metal Black",
    "finish": "metallic",
    "hex": "#101214",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP22/PET",
-   "name": "Glossy Metallic British Racing Green",
-   "finish": "metallic",
-   "hex": "",
    "stops": null,
    "series": "Glossy Metallic"
   },
@@ -9833,24 +9650,6 @@
    "name": "Glossy Metallic Tanzanite Blue",
    "finish": "metallic",
    "hex": "#163559",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP26/PET",
-   "name": "Glossy Metallic Coal Ash",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP27/PET",
-   "name": "Glossy Metallic Gotland Green",
-   "finish": "metallic",
-   "hex": "",
    "stops": null,
    "series": "Glossy Metallic"
   },
@@ -9901,15 +9700,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "GMP44/PET",
-   "name": "Glossy Metallic Midnight Gold",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "GMP45/PET",
    "name": "Glossy Metallic Light Pink Pearl",
    "finish": "metallic",
@@ -9923,24 +9713,6 @@
    "name": "Glossy Metallic Gold",
    "finish": "metallic",
    "hex": "#fde29a",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP47/PET",
-   "name": "Glossy Metallic Berry Blaze",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP53/PET",
-   "name": "Glossy Metallic Dragon Blood",
-   "finish": "metallic",
-   "hex": "",
    "stops": null,
    "series": "Glossy Metallic"
   },
@@ -9991,24 +9763,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "GMP60/PET",
-   "name": "Glossy Metallic Spanish Viridian",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP61/PET",
-   "name": "Glossy Metallic La Salle Green",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "GMP62/PET-15m",
    "name": "Glossy Metallic Bronze Orange",
    "finish": "metallic",
@@ -10040,15 +9794,6 @@
    "name": "Glossy Metallic Unicorn Silver",
    "finish": "metallic",
    "hex": "#9c9b9a",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP66/PET",
-   "name": "Glossy Metallic Violet Gray",
-   "finish": "metallic",
-   "hex": "",
    "stops": null,
    "series": "Glossy Metallic"
   },
@@ -10099,15 +9844,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "GMP81/PET",
-   "name": "Glossy Metallic Glitter Champagne",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "GMP82/PET",
    "name": "Glossy Metallic Everton Blue",
    "finish": "metallic",
@@ -10117,73 +9853,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "GMP84/PET",
-   "name": "Glossy Metallic Glitter Black Blue",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "GMP89/PET",
    "name": "Glossy Metallic Bernina Gray",
    "finish": "metallic",
    "hex": "#626265",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP92/PET-5m",
-   "name": "Glossy Metallic Victoria Violet",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP94/PET",
-   "name": "Glossy Metallic Old Lavender",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP95/PET",
-   "name": "Glossy Metallic Rubellite Purple",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP96/PET",
-   "name": "Glossy Metallic Plum Purple",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP97/PET",
-   "name": "Glossy Metallic Rich Maroon",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Glossy Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "GMP98/PET",
-   "name": "Glossy Metallic Deep Sea Green",
-   "finish": "metallic",
-   "hex": "",
    "stops": null,
    "series": "Glossy Metallic"
   },
@@ -10261,15 +9934,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "MP06",
-   "name": "Matte Performance Graphite",
-   "finish": "matte",
-   "hex": "",
-   "stops": null,
-   "series": "Matte Vinyl"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "MP07/PET",
    "name": "Matte Black Olive",
    "finish": "matte",
@@ -10324,28 +9988,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "MP17/PET",
-   "name": "Matte Silk Gray Blue",
-   "finish": "matte",
-   "hex": "",
-   "stops": null,
-   "series": "Matte Vinyl"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "MP18/PET",
    "name": "Matte Russian Violet",
    "finish": "matte",
    "hex": "#af6ec7",
-   "stops": null,
-   "series": "Matte Vinyl"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "MP19/PET",
-   "name": "Matte Metallic Black Purple",
-   "finish": "metallic",
-   "hex": "",
    "stops": null,
    "series": "Matte Vinyl"
   },
@@ -10360,37 +10006,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "MP23/PET",
-   "name": "Matte Metallic Hunter Green",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Matte Vinyl"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "MP27/PET",
    "name": "Matte Metallic Gray",
    "finish": "metallic",
    "hex": "#5c5858",
-   "stops": null,
-   "series": "Matte Vinyl"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "MP29/PET",
-   "name": "Satin Chrome Silk Rose Gold",
-   "finish": "chrome",
-   "hex": "",
-   "stops": null,
-   "series": "Satin Chrome"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "MP31/PET",
-   "name": "Matte Gunmetal Purple",
-   "finish": "matte",
-   "hex": "",
    "stops": null,
    "series": "Matte Vinyl"
   },
@@ -10402,24 +10021,6 @@
    "hex": "#a5a6ab",
    "stops": null,
    "series": "Satin Chrome"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "MP34/PET",
-   "name": "Matte Metallic Eminence Purple",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Matte Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "MP35/PET",
-   "name": "Matte Lavender Purple",
-   "finish": "matte",
-   "hex": "",
-   "stops": null,
-   "series": "Matte Vinyl"
   },
   {
    "brand": "Vinyl Frog",
@@ -10540,15 +10141,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "SGP16/PET",
-   "name": "High Glossy Baby Pink",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "SGP18/PET",
    "name": "Super Glossy Nardo Gray",
    "finish": "gloss",
@@ -10558,28 +10150,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "SGP19/PET",
-   "name": "High Glossy Rouge Pink",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "SGP20/PET",
    "name": "High Glossy Orange",
    "finish": "gloss",
    "hex": "#f76400",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP21/PET",
-   "name": "High Glossy Miami Blue",
-   "finish": "gloss",
-   "hex": "",
    "stops": null,
    "series": "High Glossy"
   },
@@ -10603,33 +10177,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "SGP24/PET",
-   "name": "Super Glossy Khaki Green",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP28/PET",
-   "name": "High Glossy Jade Green",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP30/PET",
-   "name": "Super Glossy Glacier Blue",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "SGP32/PET",
    "name": "Super Glossy Air Force Blue",
    "finish": "gloss",
@@ -10643,33 +10190,6 @@
    "name": "Super Glossy Ivory White",
    "finish": "gloss",
    "hex": "#e3dab8",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP36/PET",
-   "name": "Super Glossy Lavender Purple",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP37/PET",
-   "name": "Super Glossy Reseda Green",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP38/PET",
-   "name": "Super Glossy Pistachio Green",
-   "finish": "gloss",
-   "hex": "",
    "stops": null,
    "series": "High Glossy"
   },
@@ -10693,55 +10213,10 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "SGP42/PET",
-   "name": "Super Glossy Pale Pink",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "SGP44/PET",
    "name": "High Glossy Gainsboro Gray",
    "finish": "gloss",
    "hex": "#b2b0b0",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP45/PET",
-   "name": "High Glossy Concord Buff",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP46/PET",
-   "name": "High Glossy Decent Burlywood",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP47/PET",
-   "name": "High Glossy Ruby Star",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP48/PET",
-   "name": "High Glossy Purple Pizzazz",
-   "finish": "gloss",
-   "hex": "",
    "stops": null,
    "series": "High Glossy"
   },
@@ -10765,15 +10240,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "SGP51/PET-3m",
-   "name": "High Glossy Army Green",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "SGP52/PET",
    "name": "High Glossy Vintage Racing Green",
    "finish": "gloss",
@@ -10792,15 +10258,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "SGP56/PET",
-   "name": "High Glossy Pink Gray",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "SGP57/PET",
    "name": "High Glossy Simply White",
    "finish": "gloss",
@@ -10814,24 +10271,6 @@
    "name": "High Glossy Racing Orange",
    "finish": "gloss",
    "hex": "#ff9402",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP59/PET",
-   "name": "High Glossy Misty Lavender",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP60/PET",
-   "name": "High Glossy Pink Lavender",
-   "finish": "gloss",
-   "hex": "",
    "stops": null,
    "series": "High Glossy"
   },
@@ -10859,33 +10298,6 @@
    "name": "High Glossy Purplish Grey",
    "finish": "gloss",
    "hex": "#57455d",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP64/PET",
-   "name": "High Glossy Rifle Green",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP70/PET",
-   "name": "High Glossy Piggy Pink",
-   "finish": "gloss",
-   "hex": "",
-   "stops": null,
-   "series": "High Glossy"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "SGP71/PET",
-   "name": "High Glossy Jamaican Aqua",
-   "finish": "gloss",
-   "hex": "",
    "stops": null,
    "series": "High Glossy"
   },
@@ -10927,15 +10339,6 @@
   },
   {
    "brand": "Vinyl Frog",
-   "code": "SMP14",
-   "name": "Matte Metallic Pearl Baby Pink",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Matte Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
    "code": "SUP03G/PET",
    "name": "Satin Classic Black Carbon Fiber",
    "finish": "carbon",
@@ -10951,63 +10354,6 @@
    "hex": "#28292c",
    "stops": null,
    "series": "Carbon Fiber"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "TPW01",
-   "name": "Practice Vinyl Wrap For Installers",
-   "finish": "metallic",
-   "hex": "",
-   "stops": null,
-   "series": "Matte Metallic"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "WGP01/PET",
-   "name": "Glossy White Gold",
-   "finish": "color-shift",
-   "hex": "",
-   "stops": [
-    "#e8e8ea",
-    "#c9a227"
-   ],
-   "series": "White Chameleon"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "WGP02/PET",
-   "name": "Glossy White Red",
-   "finish": "color-shift",
-   "hex": "",
-   "stops": [
-    "#e8e8ea",
-    "#c0272d"
-   ],
-   "series": "White Chameleon"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "WGP03/PET",
-   "name": "Glossy White Purple",
-   "finish": "color-shift",
-   "hex": "",
-   "stops": [
-    "#e8e8ea",
-    "#6b3fa0"
-   ],
-   "series": "White Chameleon"
-  },
-  {
-   "brand": "Vinyl Frog",
-   "code": "WGP04/PET",
-   "name": "Glossy White Blue",
-   "finish": "color-shift",
-   "hex": "",
-   "stops": [
-    "#e8e8ea",
-    "#1f5fbf"
-   ],
-   "series": "White Chameleon"
   },
   {
    "brand": "Vinyl Frog",

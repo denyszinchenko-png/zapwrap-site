@@ -19,6 +19,8 @@ const ORIGIN = "https://zapwrapnaples.com";
 const URL = ORIGIN + "/visualizer/";
 
 const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+/* the catalog changes, so the number must come from the data, never from prose */
+const filmCount = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "films.json"), "utf8")).films.length;
 const shell = fs.readFileSync(path.join(ROOT, "chrome-delete-naples", "index.html"), "utf8");
 
 /* ---- lift the section out of the home page ---- */
@@ -40,7 +42,7 @@ block = block
 
 const title = "Car Wrap Color Visualizer | See Any Film on Your Car | Zap Wrap Naples";
 const desc =
-  "Put any of 1213 wrap colors on your car before booking. Pick the body, search films by name or code, watch color-shift films sweep. Naples, FL vinyl studio.";
+  `Put any of ${filmCount} wrap colors on your car before booking. Pick the body, search films by name or code, watch color-shift films sweep. Naples, FL vinyl studio.`;
 
 const head = shell
   .slice(0, shell.indexOf('    <section class="sp-hero"'))
@@ -79,7 +81,7 @@ const outro =
         <p class="sp-prose">Send the car and the film you landed on. We confirm availability, inspect the paint and put the scope in writing before any material is ordered.</p>
         <div class="sp-hero__cta">
           <a class="btn btn--solid" href="/#book">Request a vehicle review <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn--ghost" href="/films/">Browse all 1213 colors</a>
+          <a class="btn btn--ghost" href="/films/">Browse the full color catalog</a>
         </div>
       </div>
     </section>
@@ -103,7 +105,7 @@ const ld = [
     provider: { "@id": ORIGIN + "/#business" },
     featureList: [
       "Preview wrap colors on a car body",
-      "Search 1213 films by colour name or film code",
+      `Search ${filmCount} films by colour name or film code`,
       "Filter by brand and finish",
       "Animated preview of colour-shift films",
     ],
