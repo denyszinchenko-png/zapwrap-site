@@ -1747,6 +1747,77 @@ p { text-wrap: pretty; }
   .svc__row { grid-template-columns: 1fr; }
 }
 
+/* ---------- Services: the inspection promise ----------
+   Numbered, because the order is the argument: photos, then the car, then paper. */
+.svc__inspect {
+  margin-top: 2.4rem;
+  padding: 1.5rem 1.6rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--yellow);
+  background: oklch(1 0 0 / 0.02);
+}
+.svc__inspect-h {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.45rem);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.svc__inspect-lead {
+  margin: 0 0 0.9rem;
+  color: var(--ink-2);
+  font-size: 0.97rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.svc__inspect-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0 0 1.1rem;
+  padding: 0 0 0 1.1rem;
+  color: var(--ink-2);
+  font-size: 0.97rem;
+  line-height: 1.55;
+}
+.svc__inspect-foot {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ink-2);
+  font-size: 0.97rem;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.svc__inspect-foot strong { color: var(--ink); }
+.svc__inspect-list li { padding-left: 0.3rem; }
+.svc__inspect-list strong { color: var(--ink); }
+@media (max-width: 560px) { .svc__inspect { padding: 1.2rem 1.1rem; } }
+
+/* ---------- Colour-shift films: the sweep ----------
+   A flip film changes hue with the viewing angle. We cannot move the viewer,
+   so we move the gradient: the same band of colour travels across the body the
+   way it would if you walked around the car. One slow animation on one masked
+   layer, and nothing at all for a visitor who asked for less motion. */
+@keyframes filmflip {
+  from { background-position: 10% 50%; }
+  to   { background-position: 90% 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* :not(.is-wiping) keeps the sweep out of the way of the squeegee wipe that
+     plays while one film is being swapped for another */
+  .car:not(.is-wiping)[data-effect="shift"] .car__film,
+  .car:not(.is-wiping)[data-effect="pearl"] .car__film {
+    background-size: 280% 280%;
+    animation: filmflip 9s var(--ease) infinite alternate;
+  }
+  .car:not(.is-wiping)[data-effect="chrome"] .car__film {
+    background-size: 240% 240%;
+    animation: filmflip 6s var(--ease) infinite alternate;
+  }
+}
+
 /* ---------- Why ---------- */
 .why__list {
   display: grid;
@@ -1962,6 +2033,132 @@ select:invalid { color: var(--muted); }
 textarea { resize: vertical; min-height: 5.5em; }
 
 .form__submit { justify-content: center; margin-top: 0.4rem; }
+.nav__sub {
+  /* second level of the menu: real pages under the Services anchor */
+  padding-inline-start: 1.1rem;
+  font-size: 0.92rem;
+  opacity: 0.82;
+}
+.nav__sub:hover { opacity: 1; }
+
+.form__second { justify-content: center; }
+
+/* ---------- Preferred contact: radios as tap targets ----------
+   The whole pill is the label, so there is no dead zone next to the dot. */
+.pref { margin: 0; padding: 0; border: 0; }
+.pref__legend {
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.pref__row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pref__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0;
+  padding: 0.6em 0.9em;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.pref__opt input { width: auto; margin: 0; padding: 0; accent-color: var(--yellow); }
+.pref__opt:hover { border-color: var(--yellow); color: var(--ink); }
+.pref__opt:has(input:checked) { border-color: var(--yellow); color: var(--ink); }
+.pref__opt:has(input:focus-visible) { outline: 2px solid var(--yellow); outline-offset: 2px; }
+/* a <button> carries the UA grey buttonface unless it is cleared; every other
+   .btn--ghost on the site is an <a>, which has none */
+button.btn--ghost { background: transparent; }
+
+/* ---------- Quote form: direct send with photos (v63) ----------
+   Two modes in one markup. Without a configured upload endpoint the form is
+   the old WhatsApp hand-off; quote-form.js adds .form--direct when an endpoint
+   exists and the upload fields, the second button and the matching copy appear.
+   Each element states its own display value: .field--split must stay a grid. */
+.form__direct { display: none; }
+.form--direct .form__direct { display: block; }
+.form--direct span.form__direct { display: inline; }
+.form--direct li.form__direct { display: list-item; }
+.form--direct .btn.form__direct { display: inline-flex; }
+.form--direct .field--split.form__direct { display: grid; }
+.form--direct .form__wa-only { display: none; }
+
+/* the real file input stays focusable (clipped, not display:none) so the
+   keyboard can reach the picker through its label */
+.photos__input {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.field .photos__pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0.85em 1.3em;
+  border: 1px dashed var(--line);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.field .photos__pick:hover { border-color: var(--yellow); color: var(--yellow); }
+.photos__input:focus-visible + .photos__pick { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.field--photos.is-full .photos__pick { display: none; }
+.field__hint { margin: 0.7rem 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); max-width: 48ch; }
+
+.photos {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 0.5rem;
+}
+.photos:empty { display: none; }
+.photos__item { position: relative; aspect-ratio: 1; }
+.photos__thumb { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--line); }
+.photos__drop {
+  position: absolute;
+  inset-block-start: 0.25rem;
+  inset-inline-end: 0.25rem;
+  width: 1.7rem; height: 1.7rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ink);
+  background: oklch(0.105 0 0 / 0.78);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+.photos__drop:hover { color: var(--yellow); border-color: var(--yellow); }
+
+.form__state { margin: 0; min-height: 1.3em; font-size: 0.9rem; line-height: 1.45; text-align: center; color: var(--muted); }
+.form__state.is-ok { color: var(--yellow); }
+/* red that still clears 4.5:1 on the near-black form surface */
+.form__state.is-err { color: oklch(0.74 0.17 25); }
+.form__submit[aria-busy="true"] { opacity: 0.75; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form__fine { font-size: 0.85rem; color: var(--muted); text-align: center; }
 
 /* ---------- Footer ---------- */
@@ -2831,4 +3028,147 @@ textarea { resize: vertical; min-height: 5.5em; }
 @media (max-width: 720px) {
   .reviews__proof { grid-template-columns: 1fr; max-width: 28rem; }
   .reviews__owner img { aspect-ratio: 4 / 5; height: auto; }
+}
+
+/* ---------- Visualizer: the whole catalog behind one line ----------
+   A thousand swatches would bury the car, so the full set lives behind a
+   summary: a field, two selects and a strip of matches that paints the car. */
+.allfilms { margin-top: 0.9rem; border: 1px solid var(--line); background: oklch(1 0 0 / 0.02); }
+.allfilms__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  list-style: none;
+}
+.allfilms__summary::-webkit-details-marker { display: none; }
+.allfilms__summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--yellow);
+}
+.allfilms[open] .allfilms__summary::after { content: "\2212"; }
+.allfilms__summary:hover { color: var(--ink); }
+.allfilms__hint { font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-transform: none; }
+.allfilms__body { padding: 0 1rem 1rem; display: grid; gap: 0.7rem; }
+.allfilms__row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; }
+@media (max-width: 560px) { .allfilms__row { grid-template-columns: 1fr; } }
+.allfilms__input, .allfilms__sel { font-size: 0.95rem; padding: 0.65em 0.8em; }
+.allfilms__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.allfilms__results:empty { display: none; }
+.allfilms__pick {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0 0 0.45rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--dur-1) var(--ease);
+}
+.allfilms__pick:hover, .allfilms__pick:focus-visible { border-color: var(--yellow); }
+.allfilms__chip { display: block; height: 42px; background: var(--chip, #333); }
+.allfilms__chip--shift { background: var(--sweep); background-size: 300% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .allfilms__chip--shift { animation: filmflip 7s var(--ease) infinite alternate; }
+}
+.allfilms__label { padding: 0 0.45rem; font-size: 0.74rem; line-height: 1.25; }
+.allfilms__code { padding: 0 0.45rem; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.allfilms__status { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+.allfilms__shiftnote {
+  margin: 0.7rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-inline-start: 2px solid var(--yellow);
+  background: oklch(0.873 0.178 100 / 0.06);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.allfilms__shiftnote[hidden] { display: none; }
+
+/* ---------- Visualizer: one way to pick a colour (v67) ----------
+   The picker had three overlapping controls under the car: finish tabs, a
+   "view all colors" expander and a separate catalog box. The expander is gone,
+   the catalog is opened from the header, and the selection and its call to
+   action share one strip. Same functions, roughly 300px less page. */
+.filmbar__row--head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.filmbar__all {
+  padding: 0;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--yellow);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.filmbar__all:hover { text-decoration: underline; }
+.filmbar__all[aria-expanded="true"] { color: var(--ink-2); }
+
+/* the panel is a plain area now: the box around it was a second frame
+   inside a frame */
+.allfilms { margin-top: 0.8rem; border: 0; background: none; }
+.allfilms.is-headerdriven .allfilms__summary { display: none; }
+.allfilms__body { padding: 0; }
+
+/* tabs stay on one line and scroll sideways instead of stacking two rows */
+.films.is-tabbed .films__tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0.4rem;
+  padding-bottom: 0.2rem;
+}
+.films.is-tabbed .films__tabs::-webkit-scrollbar { display: none; }
+.films.is-tabbed .films__tab {
+  /* the grid layout gave every tab a full-column width; in a scrolling row it
+     has to shrink to its own label */
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+}
+
+/* selection and its button on one strip */
+.filmpick__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1rem;
+}
+.filmpick__foot .film-selection { margin: 0; flex: 1 1 15rem; }
+.filmpick__foot .filmbar__cta { margin: 0; flex: 0 0 auto; }
+@media (max-width: 520px) {
+  .filmpick__foot .filmbar__cta { flex: 1 1 100%; }
+  .filmpick__foot .filmbar__cta .btn { width: 100%; justify-content: center; }
 }

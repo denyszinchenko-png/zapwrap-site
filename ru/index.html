@@ -46,7 +46,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-cyrillic.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=62" />
+  <link rel="stylesheet" href="/styles.css?v=68" />
 </head>
 <body id="top">
 
@@ -74,8 +74,13 @@
     </button>
     <nav class="nav__links" id="nav-links" aria-label="Primary">
       <a href="#work" data-i18n="nav.work">Работы</a>
+      <a class="nav__sub" href="/work/" data-i18n="nav.builds">Все работы</a>
       <a href="#services" data-i18n="nav.services">Услуги</a>
+      <a class="nav__sub" href="/color-change-wrap-naples/" data-i18n="nav.svc1">Смена цвета</a>
+      <a class="nav__sub" href="/chrome-delete-naples/" data-i18n="nav.svc2">Антихром</a>
+      <a class="nav__sub" href="/fleet-wraps-naples/" data-i18n="nav.svc3">Автопарки</a>
       <a href="#visualizer" data-i18n="nav.finishes">Визуализатор</a>
+      <a class="nav__sub" href="/films/" data-i18n="nav.films">Все цвета</a>
       <a href="#faq" data-i18n="nav.faq">Вопросы</a>
       <!-- Звонок и языки живут внутри одного компактного меню на всех экранах. -->
       <a class="nav__call" href="tel:+12394065533" data-i18n="nav.call">Позвонить в студию</a>
@@ -277,10 +282,12 @@
             </select>
           </div>
         <figcaption class="hero__filmbar">
-          <p class="filmbar__pitch" data-i18n="pitch"><strong>Посмотри свою машину в новом цвете.</strong> Выбери ближайшую модель и изучи примеры финишей. На консультации подтвердим подходящие и доступные варианты по живым образцам. <a href="https://wa.me/12394065533?text=Hi%21%20I%20want%20to%20see%20my%20car%20in%20a%20wrap%3A%20" rel="noopener">Нет твоей модели? Отправь её в студию</a></p>
+          <p class="filmbar__pitch" data-i18n="pitch"><a href="https://wa.me/12394065533?text=Hi%21%20I%20want%20to%20see%20my%20car%20in%20a%20wrap%3A%20" rel="noopener">Твоей модели нет? Пришли её в студию</a></p>
           <span class="filmbar__row filmbar__row--head">
             <span class="filmbar__label" data-i18n="filmbar.film">Выбери плёнку</span>
-            <span class="filmbar__hint" data-i18n="filmbar.hint">Реальные коды 3M, Avery, TeckWrap, Oracal, Hexis и KPMF</span>
+            <button class="filmbar__all" id="allfilms-toggle" type="button" aria-expanded="false" aria-controls="allfilms">
+              <span data-i18n="allf.open">Искать во всём каталоге</span> <span aria-hidden="true">&rarr;</span>
+            </button>
           </span>
           <div class="films" id="films">
             <div class="films__tabs" role="tablist" aria-label="Finish class">
@@ -408,10 +415,23 @@
                 <button class="fsw fsw--neonorange" type="button" data-set-film="neonorange" data-film-code="3M VCW17074" title="3M VCW17074 Satin Neon Orange - approx. 6 month outdoor life"><span class="fsw__paint" aria-hidden="true"></span><span class="fsw__name">Satin Neon Orange</span><span class="fsw__code">3M VCW17074</span></button>
               </div>
             </div></div>
-          <button class="films__more" id="films-more" type="button" aria-expanded="false" hidden>
-            <span class="films__more-closed" data-i18n="films.more">Показать все цвета</span>
-            <span class="films__more-open" data-i18n="films.less">Показать популярные</span>
-          </button>
+          <!-- Any film in the catalog, without a wall of buttons: one field, two
+               compact selects, and a strip of matches. The full data set loads
+               only when someone actually starts looking. -->
+          <p class="allfilms__shiftnote" id="film-shift-note" hidden data-i18n="allf.shiftnote">Эта плёнка меняет цвет от угла, и экран честно это не покажет. Позвоните в студию, приложим настоящий образец к вашей краске.</p>
+          <details class="allfilms" id="allfilms">
+            <summary class="allfilms__summary vh-summary" data-i18n="allf.open">Искать во всём каталоге</summary>
+            <div class="allfilms__body">
+              <div class="allfilms__row">
+                <input class="allfilms__input" id="allfilms-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Название цвета или код" data-i18n-ph="allf.ph" aria-label="Search films by color name or code" />
+                <select class="allfilms__sel" id="allfilms-brand" aria-label="Brand"><option value="">All brands</option></select>
+                <select class="allfilms__sel" id="allfilms-finish" aria-label="Finish"><option value="">All finishes</option></select>
+              </div>
+              <ul class="allfilms__results" id="allfilms-results" role="list"></ul>
+              <p class="allfilms__status" id="allfilms-status" role="status" aria-live="polite" data-i18n="allf.start">Начните печатать или выберите бренд, и цвета появятся здесь.</p>
+            </div>
+          </details>
+          <div class="filmpick__foot">
           <div class="film-selection" aria-live="polite" aria-atomic="true">
             <span class="film-selection__paint fsw--shift" id="film-selection-paint" aria-hidden="true"></span>
             <span class="film-selection__copy">
@@ -423,6 +443,7 @@
           <p class="filmbar__cta is-in" id="film-cta">
             <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Получить точную оценку в этом цвете</a>
           </p>
+          </div>
         </figcaption>
       </figure>
       </div>
@@ -552,7 +573,29 @@
             <h3 class="svc__name" data-i18n="svc.ceramic">Керамика <span class="svc__tag">финиш</span></h3>
             <p class="svc__desc" data-i18n="svc.ceramic.d">Керамический слой поверх свежей плёнки: легче мойка, глубже финиш. Только поверх врапа.</p>
           </li>
+          <!-- PPF: listed because the studio does install it on request (owner
+               decision 2026-12-01), deliberately last and unpromoted. Vinyl stays
+               the specialty: no PPF page, no PPF ads, no PPF in social content. -->
+          <li class="svc__row svc__row--addon reveal">
+            <h3 class="svc__name" data-i18n="svc.ppf">Защитная плёнка на ЛКП <span class="svc__tag">по запросу</span></h3>
+            <p class="svc__desc" data-i18n="svc.ppf.d">Прозрачная плёнка на детали, которые ловят камни, обычно передок. Попросите, и посчитаем; винил при этом остаётся тем, чем студия занимается каждый день.</p>
+          </li>
         </ul>
+        <!-- Pricing policy, owner copy 2026-12-01. No figures on purpose: the
+             argument is the method, not a number. Em-dashes from the source draft
+             are deliberately not reproduced (owner rule, 2026-07-28). -->
+        <div class="svc__inspect reveal">
+          <p class="svc__inspect-h" data-i18n="insp.h">Без прайса по шаблону. Считаем под вашу машину.</p>
+          <p class="svc__inspect-lead" data-i18n="insp.lead">Мы не публикуем фиксированные прайс-листы, потому что не бывает двух одинаковых машин и двух одинаковых поверхностей. Цена, названная не глядя, потом оборачивается либо срезанными углами, либо внезапными доплатами.</p>
+          <p class="svc__inspect-lead" data-i18n="insp.four">Каждая письменная смета Zap Wrap опирается на четыре реальных фактора:</p>
+          <ul class="svc__inspect-list" role="list">
+            <li data-i18n="insp.f1"><strong>Размер и сложность кузова.</strong> Количество деталей, аэродинамические воздуховоды, датчики и геометрия трима.</li>
+            <li data-i18n="insp.f2"><strong>Выбор плёнки.</strong> Марка, финиш и специальные линейки: глянец, сатин, мат, color shift или хром.</li>
+            <li data-i18n="insp.f3"><strong>Объём разборки.</strong> Снятие бамперов, зеркал, ручек и трима там, где без этого не сделать чистый подворот кромки.</li>
+            <li data-i18n="insp.f4"><strong>Состояние краски и поверхности.</strong> Заводское ЛКП против перекрашенных деталей, сколов от камней, подсевшего лака и ремонтов, которым нужна дополнительная подготовка.</li>
+          </ul>
+          <p class="svc__inspect-foot" data-i18n="insp.how"><strong>Как считаем.</strong> Пришлите данные машины и чёткие фото для предварительной оценки. До заказа плёнки и до начала работ мы смотрим машину вживую, чтобы подтвердить состояние поверхности, финальный объём и точную письменную цену.</p>
+        </div>
         <p class="svc__quote" data-i18n="svc.quote">Цена зависит от машины, площади, плёнки и состояния поверхности. Отправьте чёткие фото для предварительной оценки; итоговая письменная цена формируется после осмотра и согласования объёма. <a href="#consult-form">Отправить машину</a></p>
       </div>
     </section>
@@ -637,7 +680,7 @@
         </details>
         <details class="qa">
           <summary data-i18n="faq.6.q">Сколько стоит оклейка?</summary>
-          <p data-i18n="faq.6.a">Отправьте год, марку, модель, нужную площадь и чёткие фото для предварительной оценки. Итоговая письменная цена формируется после осмотра, выбора плёнки и согласования объёма. Любое изменение согласуется по цене заранее.</p>
+          <p data-i18n="faq.6.a">Каждая оклейка считается индивидуально, после того как мы посмотрели машину, фото и выбранную плёнку. Вслепую цену не угадываем: итоговая письменная цена зависит от размера машины, сложности кузова, объёма разборки ради чистых кромок, линейки плёнки и реального состояния ЛКП. Если есть перекрашенные детали, сколы или проблемы поверхности, которым нужна дополнительная подготовка, мы находим их заранее на очном осмотре, чтобы по ходу работы сюрпризов не было.</p>
         </details>
         <details class="qa">
           <summary data-i18n="faq.7.q">Какие плёнки ставите?</summary>
@@ -665,54 +708,127 @@
     <section class="book" id="book" aria-labelledby="book-h">
       <div class="wrap book__grid">
         <div class="book__pitch">
-          <h2 id="book-h" class="section__h" data-i18n="book.h">Привози машину<span class="dot">.</span></h2>
-          <p class="section__lead" data-i18n="book.lead">Укажи машину, услугу и желаемый финиш. WhatsApp откроет готовую заявку, затем добавь чёткие фото перед отправкой.</p>
+          <h2 id="book-h" class="section__h" data-i18n="book.h">Заявка на осмотр машины<span class="dot">.</span></h2>
+          <p class="section__lead" data-i18n="book.lead">Пришлите данные машины и чёткие фото. Денис смотрит каждую заявку лично и говорит, нужен ли осмотр вживую для итоговой письменной сметы.</p>
           <ul class="book__contact" role="list">
             <li><span class="book__k" data-i18n="book.call">Телефон</span><span><a href="tel:+12394065533">(239) 406-5533</a> <span class="book__note">&middot; Naples studio line</span></span></li>
             <li><span class="book__k">Messenger</span><a href="https://m.me/ZapWrapNaples" rel="noopener" data-i18n="book.msg">Написать студии</a></li>
             <li><span class="book__k">WhatsApp</span><a href="https://wa.me/12394065533" rel="noopener" data-i18n="book.msg2">Написать студии</a></li>
             <li><span class="book__k" data-i18n="book.studio">Где</span><span data-i18n="book.studio.v">524-A Industrial Blvd, Naples, FL 34104 &middot; по записи</span></li>
             <li><span class="book__k" data-i18n="book.hours">Часы</span><span data-i18n="book.hours.v">Вс-Чт 8:00-20:00 &middot; Пт 8:00-17:00 &middot; Сб выходной</span></li>
-            <li><span class="book__k" data-i18n="book.serving">Работаем</span><span>Naples &middot; Bonita Springs &middot; Marco Island &middot; Fort Myers &middot; Cape Coral</span></li>
+            <li><span class="book__k" data-i18n="book.serving">Работаем</span><span>Naples &middot; <a href="/car-wrap-bonita-springs/">Bonita Springs</a> &middot; <a href="/car-wrap-marco-island/">Marco Island</a> &middot; <a href="/car-wrap-fort-myers-cape-coral/">Fort Myers &amp; Cape Coral</a></span></li>
           </ul>
         </div>
 
         <!-- Submit is handled in app.js: it navigates to WhatsApp with the vehicle,
              service, finish and notes prefilled. Contact details stay in WhatsApp. -->
+        <!-- Submit is handled in quote-form.js. With an upload endpoint configured
+             the form posts the request and the photos straight to the studio inbox;
+             without one (and without JS) it falls back to the prefilled WhatsApp
+             message, which is what the GET action on the form does. -->
         <form class="form" id="consult-form" action="https://wa.me/12394065533" method="get" aria-labelledby="book-h">
           <div class="field">
             <label for="f-car" data-i18n="f.car">Машина</label>
-            <input id="f-car" type="text" required placeholder="Год, марка и модель" data-i18n-ph="ph.car" />
+            <input id="f-car" type="text" required autocomplete="off" placeholder="напр. 2024 Porsche 911 Carrera / 2026 BMW X6 M" data-i18n-ph="ph.car" />
           </div>
           <div class="field">
-            <label for="f-service" data-i18n="f.svc">Что интересует</label>
+            <label for="f-service" data-i18n="f.svc">Что хотите сделать?</label>
             <select id="f-service" required>
               <option value="" selected disabled data-i18n="f.choose">Выбери услугу</option>
               <option value="full-color-change" data-i18n="f.o1">Полная смена цвета</option>
               <option value="chrome-delete" data-i18n="f.o2">Chrome delete</option>
-              <option value="partial-wrap" data-i18n="f.o3">Частичная оклейка / крыша / капот</option>
-              <option value="custom-graphics" data-i18n="f.o4">Графика / леттеринг</option>
+              <option value="partial-wrap" data-i18n="f.o3">Частичная оклейка: крыша, капот, зеркала, акценты</option>
+              <option value="custom-graphics" data-i18n="f.o4">Графика и полосы на заказ</option>
               <option value="fleet" data-i18n="f.o5">Коммерческий / автопарк</option>
               <option value="ceramic-addon" data-i18n="f.o6">Керамический финиш с новой оклейкой</option>
+              <option value="ppf" data-i18n="f.o8">Защитная плёнка на ЛКП</option>
               <option value="advise-me" data-i18n="f.o7">Пока не знаю - посоветуйте</option>
             </select>
           </div>
           <div class="field">
-            <label for="f-finish" data-i18n="f.finish">Желаемый финиш</label>
-            <input id="f-finish" type="text" placeholder="Цвет, финиш или код плёнки" data-i18n-ph="ph.finish" />
+            <label for="f-finish" data-i18n="f.finish">Финиш или код плёнки (необязательно)</label>
+            <input id="f-finish" type="text" autocomplete="off" placeholder="напр. Satin Black, Matte Dark Gray, 3M GP281 или открыт к предложениям" data-i18n-ph="ph.finish" />
           </div>
           <div class="field">
-            <label for="f-notes" data-i18n="f.notes">Что-то ещё</label>
-            <textarea id="f-notes" rows="3" placeholder="Зона оклейки, состояние машины или важные детали..." data-i18n-ph="ph.notes"></textarea>
+            <label for="f-paint" data-i18n="f.paint">Состояние краски сейчас</label>
+            <select id="f-paint">
+              <option value="" selected data-i18n="f.paint.0">С чего начинаем?</option>
+              <option value="factory-good" data-i18n="f.paint.1">Заводская краска в хорошем состоянии</option>
+              <option value="chips-repaint" data-i18n="f.paint.2">Сколы, царапины или перекрашенные детали</option>
+              <option value="unsure" data-i18n="f.paint.3">Не уверен, нужен осмотр вживую</option>
+            </select>
           </div>
-          <button class="btn btn--solid form__submit" type="submit" data-i18n="f.submit">Получить следующий шаг в WhatsApp <span aria-hidden="true">&rarr;</span></button>
+          <div class="field field--photos form__direct">
+            <input class="photos__input" id="f-photos" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple aria-describedby="f-photos-hint" />
+            <label class="photos__pick" for="f-photos">
+              <span aria-hidden="true">+</span>
+              <span data-i18n="f.photos">Загрузите чёткие фото: перед, бок, зад и дефекты краски</span>
+            </label>
+            <p class="field__hint" id="f-photos-hint" data-i18n="f.photos.hint">До 5 фото в JPG, PNG или HEIC. По ним видно сложность деталей и состояние поверхности ещё до записи на осмотр.</p>
+            <ul class="photos" id="photos-list" role="list"></ul>
+          </div>
+          <div class="field field--split form__direct">
+            <div>
+              <label for="f-name" data-i18n="f.name">Как вас зовут</label>
+              <input id="f-name" type="text" autocomplete="name" placeholder="Хватит имени" data-i18n-ph="ph.name" />
+            </div>
+            <div>
+              <label for="f-contact" data-i18n="f.contact">Телефон или почта</label>
+              <input id="f-contact" type="text" inputmode="tel" autocomplete="tel" spellcheck="false" placeholder="(239) 555-0134 или you@email.com" data-i18n-ph="ph.contact" />
+            </div>
+          </div>
+          <div class="field field--pref form__direct">
+            <fieldset class="pref">
+              <legend class="pref__legend" data-i18n="f.pref">Как удобнее связаться</legend>
+              <div class="pref__row">
+                <label class="pref__opt"><input type="radio" name="contact-pref" value="sms" checked /><span data-i18n="f.pref.sms">SMS</span></label>
+                <label class="pref__opt"><input type="radio" name="contact-pref" value="whatsapp" /><span data-i18n="f.pref.wa">WhatsApp</span></label>
+                <label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span data-i18n="f.pref.call">Звонок</span></label>
+                <label class="pref__opt"><input type="radio" name="contact-pref" value="email" /><span data-i18n="f.pref.email">Почта</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="f-notes" data-i18n="f.notes">Что ещё нам стоит знать? (необязательно)</label>
+            <textarea id="f-notes" rows="3" placeholder="Машина в лизинге, желаемые сроки, конкретные зоны..." data-i18n-ph="ph.notes"></textarea>
+          </div>
+          <!-- honeypot: off-screen, hidden from assistive tech, never focusable.
+               A filled value means a bot, and quote-form.js drops the request. -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Website</label>
+            <input id="f-website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button class="btn btn--solid form__submit" id="form-send" type="submit">
+            <span class="form__direct" data-i18n="f.send">Отправить на рассмотрение</span>
+            <span class="form__wa-only" data-i18n="f.submit">Получить следующий шаг в WhatsApp <span aria-hidden="true">&rarr;</span></span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="btn btn--ghost form__second form__direct" id="form-wa" type="submit" data-i18n="f.whatsapp">Привычнее WhatsApp? Открыть готовый чат</button>
+          <p class="form__state" id="form-state" role="status" aria-live="polite"></p>
           <ol class="book__next" role="list">
-            <li data-i18n="book.next.1">Заявка откроется в WhatsApp заполненной. Добавь чёткие фото машины, проверь данные и нажми Отправить.</li>
+            <li class="form__direct" data-i18n="book.next.0">Заявка и фото падают в студию. От вас больше ничего не нужно.</li>
+            <li class="form__wa-only" data-i18n="book.next.1">Заявка откроется в WhatsApp заполненной. Добавь чёткие фото машины, проверь данные и нажми Отправить.</li>
             <li data-i18n="book.next.2">Денис проверит машину, желаемый объём работ и направление по плёнке.</li>
             <li data-i18n="book.next.3">Если нужен осмотр, мы сразу скажем. Финальный объём, письменная оценка и доступные даты следуют после подтверждения.</li>
           </ol>
-          <p class="form__fine" data-i18n="f.fine">После отправки WhatsApp открывает эти данные в готовом сообщении и получает информацию из ссылки. Zap Wrap получает сообщение только после нажатия Отправить. См. <a href="/privacy.html">политику конфиденциальности</a>.</p>
+          <p class="form__fine form__direct" data-i18n="f.nospam">Никаких автоматических смет и продающего спама. Денис смотрит машину сам и отвечает следующим шагом или свободными окнами для осмотра в студии в Нейплсе.</p>
+          <p class="form__fine form__direct" data-i18n="f.fine2">Данные и фото уходят в студию, чтобы посчитать эту машину, и больше никуда. Читайте <a href="/privacy.html">Политику конфиденциальности</a>.</p>
+          <p class="form__fine form__wa-only" data-i18n="f.fine">После отправки WhatsApp открывает эти данные в готовом сообщении и получает информацию из ссылки. Zap Wrap получает сообщение только после нажатия Отправить. См. <a href="/privacy.html">политику конфиденциальности</a>.</p>
           <p class="form__fine" data-i18n="f.alt">Нет WhatsApp? <a href="tel:+12394065533">Позвони (239) 406-5533</a> или <a href="sms:+12394065533">напиши SMS</a> с теми же данными.</p>
+          <div hidden id="form-strings">
+            <span data-i18n="f.msg.sending">Отправляем заявку&hellip;</span>
+            <span data-i18n="f.msg.sent">Готово. Денис смотрит машину и фото и возвращается со следующим шагом.</span>
+            <span data-i18n="f.msg.fail">Не ушло. Попробуйте ещё раз или отправьте в WhatsApp, ничего не потеряется.</span>
+            <span data-i18n="f.msg.err.car">Напишите год, марку и модель машины.</span>
+            <span data-i18n="f.msg.err.service">Выберите, что нужно.</span>
+            <span data-i18n="f.msg.err.contact">Оставьте телефон или почту, иначе ответить некуда.</span>
+            <span data-i18n="f.msg.err.max">Пять фото это предел. Выберите пять, где машина видна лучше всего.</span>
+            <span data-i18n="f.msg.err.type">Это не фото.</span>
+            <span data-i18n="f.msg.err.big">Фото слишком тяжёлое. Возьмите другое.</span>
+            <span data-i18n="f.msg.photos.one">1 фото готово</span>
+            <span data-i18n="f.msg.photos.many">{n} фото готово</span>
+            <span data-i18n="f.msg.remove">Убрать фото</span>
+          </div>
         </form>
       </div>
       <!-- one self-contained, liftable entity statement: what AI answers to
@@ -732,9 +848,16 @@
         <a href="https://www.facebook.com/ZapWrapNaples" rel="noopener">Facebook</a>
       </small>
       <small class="footer__svcs">
+        <a href="/work/">Builds</a>
+        <a href="/films/">Color catalog</a>
         <a href="/color-change-wrap-naples/">Color change wraps</a>
         <a href="/chrome-delete-naples/">Chrome delete</a>
         <a href="/fleet-wraps-naples/">Fleet wraps</a>
+      </small>
+      <small class="footer__svcs">
+        <a href="/car-wrap-bonita-springs/">Bonita Springs</a>
+        <a href="/car-wrap-marco-island/">Marco Island</a>
+        <a href="/car-wrap-fort-myers-cape-coral/">Fort Myers &amp; Cape Coral</a>
       </small>
       <small class="footer__legal">
         <a href="/privacy.html" data-i18n="footer.privacy">Политика конфиденциальности</a>
@@ -752,7 +875,7 @@
   <!-- Cookie notice. Shown only until a choice is stored; Decline is real, it
        revokes Meta consent and flips Consent Mode to denied without a reload. -->
   <div class="consent" id="consent" role="region" aria-label="Cookie notice" hidden>
-    <p class="consent__text" data-i18n="cookie.text">Аналитика и рекламные инструменты загружаются только после вашего согласия. Форма открывает WhatsApp, который обрабатывает заполненное сообщение по своей политике. <a href="/privacy.html">Политика конфиденциальности</a></p>
+    <p class="consent__text" data-i18n="cookie.text">Аналитика и рекламные инструменты загружаются только после вашего согласия. Заявка с сайта уходит в студию; если выбрать WhatsApp, то сообщение обрабатывает WhatsApp по своей политике. <a href="/privacy.html">Политика конфиденциальности</a></p>
     <div class="consent__btns">
       <button type="button" class="consent__btn consent__btn--no" id="consent-no" data-i18n="cookie.no">Отклонить</button>
       <button type="button" class="consent__btn consent__btn--ok" id="consent-ok" data-i18n="cookie.ok">Принять</button>
@@ -783,7 +906,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "AutoBodyShop",
     "@id": "https://zapwrapnaples.com/#studio",
     "name": "Zap Wrap Naples",
     "legalName": "ZAP WRAP LLC",
@@ -817,16 +940,41 @@
       "longitude": -81.75907
     },
     "areaServed": [
-      { "@type": "City", "name": "Naples" },
-      { "@type": "City", "name": "Bonita Springs" },
-      { "@type": "City", "name": "Marco Island" },
-      { "@type": "City", "name": "Fort Myers" },
-      { "@type": "City", "name": "Cape Coral" }
+      {
+        "@type": "City",
+        "name": "Naples"
+      },
+      {
+        "@type": "City",
+        "name": "Bonita Springs"
+      },
+      {
+        "@type": "City",
+        "name": "Estero"
+      },
+      {
+        "@type": "City",
+        "name": "Marco Island"
+      },
+      {
+        "@type": "City",
+        "name": "Fort Myers"
+      },
+      {
+        "@type": "City",
+        "name": "Cape Coral"
+      }
     ],
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "dayOfWeek": [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
+        ],
         "opens": "08:00",
         "closes": "20:00"
       },
@@ -844,12 +992,335 @@
       "https://g.page/r/CYApW4xxv-WLEBM"
     ],
     "makesOffer": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full color change vinyl wrap" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Chrome delete" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Partial wrap: roof, hood and accents" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom graphics and lettering" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial and fleet wraps" } }
-    ]
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Full color change vinyl wrap"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Chrome delete"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Paint protection film, installed on request"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Partial wrap: roof, hood and accents"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Custom graphics and lettering"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Commercial and fleet wraps"
+        }
+      }
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Denys Zinchenko",
+      "jobTitle": "Owner and installer",
+      "knowsAbout": [
+        "Vinyl vehicle wraps",
+        "Color change wraps",
+        "Chrome delete"
+      ]
+    },
+    "employee": {
+      "@type": "Person",
+      "name": "Denys Zinchenko"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Vinyl wrap services in Naples, Florida",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Full color change wrap",
+            "description": "Full vehicle color change in gloss, satin, matte or color-shift vinyl, installed over inspected paint.",
+            "url": "https://zapwrapnaples.com/color-change-wrap-naples/",
+            "provider": {
+              "@id": "https://zapwrapnaples.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Naples"
+              },
+              {
+                "@type": "City",
+                "name": "Bonita Springs"
+              },
+              {
+                "@type": "City",
+                "name": "Estero"
+              },
+              {
+                "@type": "City",
+                "name": "Marco Island"
+              },
+              {
+                "@type": "City",
+                "name": "Fort Myers"
+              },
+              {
+                "@type": "City",
+                "name": "Cape Coral"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Chrome delete",
+            "description": "Window surrounds, grille trim, mirror caps and badges refinished in satin, gloss or matte black vinyl.",
+            "url": "https://zapwrapnaples.com/chrome-delete-naples/",
+            "provider": {
+              "@id": "https://zapwrapnaples.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Naples"
+              },
+              {
+                "@type": "City",
+                "name": "Bonita Springs"
+              },
+              {
+                "@type": "City",
+                "name": "Estero"
+              },
+              {
+                "@type": "City",
+                "name": "Marco Island"
+              },
+              {
+                "@type": "City",
+                "name": "Fort Myers"
+              },
+              {
+                "@type": "City",
+                "name": "Cape Coral"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Partial wrap: roof, hood and accents",
+            "description": "Contrast roof, hood, spoiler or mirrors in vinyl, with edges finished around the panel.",
+            "url": "https://zapwrapnaples.com/color-change-wrap-naples/",
+            "provider": {
+              "@id": "https://zapwrapnaples.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Naples"
+              },
+              {
+                "@type": "City",
+                "name": "Bonita Springs"
+              },
+              {
+                "@type": "City",
+                "name": "Estero"
+              },
+              {
+                "@type": "City",
+                "name": "Marco Island"
+              },
+              {
+                "@type": "City",
+                "name": "Fort Myers"
+              },
+              {
+                "@type": "City",
+                "name": "Cape Coral"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Custom graphics and lettering",
+            "description": "Stripes, liveries and decals planned for the vehicle and installed in the studio.",
+            "url": "https://zapwrapnaples.com/fleet-wraps-naples/",
+            "provider": {
+              "@id": "https://zapwrapnaples.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Naples"
+              },
+              {
+                "@type": "City",
+                "name": "Bonita Springs"
+              },
+              {
+                "@type": "City",
+                "name": "Estero"
+              },
+              {
+                "@type": "City",
+                "name": "Marco Island"
+              },
+              {
+                "@type": "City",
+                "name": "Fort Myers"
+              },
+              {
+                "@type": "City",
+                "name": "Cape Coral"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Commercial and fleet wraps",
+            "description": "Fleet graphics defined per unit and installed one vehicle at a time so the business keeps running.",
+            "url": "https://zapwrapnaples.com/fleet-wraps-naples/",
+            "provider": {
+              "@id": "https://zapwrapnaples.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Naples"
+              },
+              {
+                "@type": "City",
+                "name": "Bonita Springs"
+              },
+              {
+                "@type": "City",
+                "name": "Estero"
+              },
+              {
+                "@type": "City",
+                "name": "Marco Island"
+              },
+              {
+                "@type": "City",
+                "name": "Fort Myers"
+              },
+              {
+                "@type": "City",
+                "name": "Cape Coral"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Ceramic seal over a new wrap",
+            "description": "Ceramic coating applied over freshly installed vinyl as a finishing add-on, never as a standalone service.",
+            "url": "https://zapwrapnaples.com/",
+            "provider": {
+              "@id": "https://zapwrapnaples.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Naples"
+              },
+              {
+                "@type": "City",
+                "name": "Bonita Springs"
+              },
+              {
+                "@type": "City",
+                "name": "Estero"
+              },
+              {
+                "@type": "City",
+                "name": "Marco Island"
+              },
+              {
+                "@type": "City",
+                "name": "Fort Myers"
+              },
+              {
+                "@type": "City",
+                "name": "Cape Coral"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Paint protection film",
+            "description": "Clear protective film installed on request, usually on the front end. Not a promoted service: this studio specialises in vinyl.",
+            "url": "https://zapwrapnaples.com/",
+            "provider": {
+              "@id": "https://zapwrapnaples.com/#business"
+            },
+            "areaServed": [
+              {
+                "@type": "City",
+                "name": "Naples"
+              },
+              {
+                "@type": "City",
+                "name": "Bonita Springs"
+              },
+              {
+                "@type": "City",
+                "name": "Estero"
+              },
+              {
+                "@type": "City",
+                "name": "Marco Island"
+              },
+              {
+                "@type": "City",
+                "name": "Fort Myers"
+              },
+              {
+                "@type": "City",
+                "name": "Cape Coral"
+              }
+            ]
+          }
+        }
+      ]
+    }
   }
   </script>
   <script type="application/ld+json">
@@ -862,7 +1333,7 @@
       { "@type": "Question", "name": "Это правда дешевле перекраса?", "acceptedAnswer": { "@type": "Answer", "text": "Оклейка может быть обратимой альтернативой перекрасу. Реальная стоимость и результат снятия зависят от объёма, плёнки и состояния поверхности." } },
       { "@type": "Question", "name": "Можно оклеить лизинговую машину?", "acceptedAnswer": { "@type": "Answer", "text": "Часто да, но решает договор лизинга. Получите письменное разрешение, если оно требуется, и проверьте ЛКП перед установкой и снятием." } },
       { "@type": "Question", "name": "Как мыть оклеенную машину?", "acceptedAnswer": { "@type": "Answer", "text": "Руками или бесконтактно, без воска по мату и сатину, без прямой струи высокого давления по кромкам. Полный гайд по уходу выдаём при получении." } },
-      { "@type": "Question", "name": "Сколько стоит оклейка?", "acceptedAnswer": { "@type": "Answer", "text": "Отправьте год, марку, модель, нужную площадь и чёткие фото для предварительной оценки. Итоговая письменная цена формируется после осмотра, выбора плёнки и согласования объёма. Любое изменение согласуется по цене заранее." } },
+      { "@type": "Question", "name": "Сколько стоит оклейка?", "acceptedAnswer": { "@type": "Answer", "text": "Каждая оклейка считается индивидуально, после того как мы посмотрели машину, фото и выбранную плёнку. Вслепую цену не угадываем: итоговая письменная цена зависит от размера машины, сложности кузова, объёма разборки ради чистых кромок, линейки плёнки и реального состояния ЛКП. Если есть перекрашенные детали, сколы или проблемы поверхности, которым нужна дополнительная подготовка, мы находим их заранее на очном осмотре, чтобы по ходу работы сюрпризов не было." } },
       { "@type": "Question", "name": "Какие плёнки ставите?", "acceptedAnswer": { "@type": "Answer", "text": "Основные марки: 3M, Avery Dennison и KPMF. Другую профессиональную плёнку рассматриваем под конкретный финиш после проверки наличия, пригодности и рекомендаций производителя." } },
       { "@type": "Question", "name": "Где проходит работа?", "acceptedAnswer": { "@type": "Answer", "text": "Работа выполняется по адресу 524-A Industrial Blvd, Naples, FL 34104, только по записи. К нам приезжают из Bonita Springs, Marco Island, Fort Myers и Cape Coral." } },
       { "@type": "Question", "name": "Оклеиваете экзотики и суперкары?", "acceptedAnswer": { "@type": "Answer", "text": "Да, принимаем экзотические и спортивные автомобили. Низкий клиренс, датчики, карбон и сложные детали требуют осмотра и отдельного плана установки. Разборка и раскрой зависят от конкретной машины и согласованного объёма." } },
@@ -870,7 +1341,7 @@
     ]
   }
   </script>
-  <script src="/i18n.js?v=20" defer></script>
+  <script src="/i18n.js?v=23" defer></script>
   <!-- role=region plus a name so the bar's text sits inside a landmark: it
        lives outside main/footer by design (fixed, revealed on exit intent) and
        axe flags any content that belongs to no landmark. Same pattern as the
@@ -882,6 +1353,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="/app.js?v=59" defer></script>
+  <script src="/app.js?v=66" defer></script>
+  <script src="quote-form.js?v=2" defer></script>
 </body>
 </html>

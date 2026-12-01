@@ -22,7 +22,7 @@
   <!-- Montserrat self-hosted via styles.css: the old link here still loaded the
        retired Anton/Barlow set, so legal headings fell back to system type -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=60" />
+  <link rel="stylesheet" href="styles.css?v=68" />
   <link rel="stylesheet" href="legal.css?v=2" />
   <!-- No Meta Pixel on this page on purpose: we do not track you while you read
        how you are tracked. -->
@@ -46,7 +46,11 @@
     <nav class="nav__links" id="nav-links" aria-label="Primary">
       <a href="/#work">Work</a>
       <a href="/#services">Services</a>
+      <a class="nav__sub" href="/color-change-wrap-naples/" data-i18n="nav.svc1">Color change</a>
+      <a class="nav__sub" href="/chrome-delete-naples/" data-i18n="nav.svc2">Chrome delete</a>
+      <a class="nav__sub" href="/fleet-wraps-naples/" data-i18n="nav.svc3">Fleet wraps</a>
       <a href="/#visualizer">Visualizer</a>
+      <a class="nav__sub" href="/films/" data-i18n="nav.films">All colors</a>
       <a href="/#faq">FAQ</a>
       <a class="nav__call" href="tel:+12394065533">Call the studio</a>
     </nav>
@@ -85,8 +89,10 @@
           <p>
             When you send a message on Instagram, Facebook or WhatsApp, or call
             or text the studio, we receive whatever you choose to share. The
-            consult form prepares a WhatsApp draft; we receive it only after
-            you send it in WhatsApp. In practice, shared details usually include:
+            consult form sends what you fill in straight to us, and it also
+            offers WhatsApp as an alternative, in which case we receive the
+            message only after you send it there. In practice, shared details
+            usually include:
           </p>
           <ul>
             <li>your name or social media handle</li>
@@ -96,12 +102,17 @@
             <li>anything else you write in the message</li>
           </ul>
           <p>
-            The consult form on this site does not run through a server of ours.
-            Submitting it opens a WhatsApp link with the details you typed
-            included so WhatsApp can prefill the message. WhatsApp and Meta
-            therefore receive the link request and its prefilled data when the
-            link opens. Zap Wrap receives the message only after you press Send
-            in WhatsApp.
+            The consult form has two exits and you choose which one. Sending the
+            request directly stores what you typed, and any photos you attached,
+            in our request database hosted by Supabase (United States). That
+            storage is private: the photos are not published, not indexed and
+            not readable from the website, and only the studio can open them. We
+            use them to scope and quote your vehicle, and we keep a request for
+            up to 24 months unless you ask us to delete it sooner. Choosing
+            WhatsApp instead opens a WhatsApp link with the details you typed,
+            so WhatsApp and Meta receive that link request and its prefilled
+            data; Zap Wrap receives the message only after you press Send in
+            WhatsApp.
           </p>
 
           <h3>2. Advertising and analytics data from this website</h3>
@@ -198,8 +209,10 @@
           <p>
             The only parties that touch your data are the service providers we
             need to run a business: the messaging platforms you contacted us on
-            (Meta and WhatsApp), our website host, and, if you become a customer,
-            ordinary business services such as payment processing and accounting.
+            (Meta and WhatsApp), our website host, Supabase, which stores the
+            requests and photos sent through the form on our behalf, and, if you
+            become a customer, ordinary business services such as payment
+            processing and accounting.
             Each handles data under its own agreement with us. We may also
             disclose information where the law requires it.
           </p>

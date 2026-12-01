@@ -9,3 +9,14 @@ __pycache__/
 # Internal brand/positioning spec - the site does not need it and this
 # repository is public. Archived at ~/files/zapwrap-PRODUCT.md
 PRODUCT.md
+
+# 3D studio work in progress: hundreds of MB of GLB sources, Blender files and
+# render logs. Engineering material, not website material, and this repository
+# is public. Keep it on disk, never in git.
+dev/studio/
+docs/
+*.glb
+*.blend
+*.blend1
+/0*.png
+/mobbin-*.png

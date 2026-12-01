@@ -20,6 +20,15 @@ const LANGS = ["es", "ru", "uk", "he"];
    index.html). Listed here so the sitemap covers them; full i18n of these
    pages is a separate task. */
 const SERVICE_PAGES = ["color-change-wrap-naples", "chrome-delete-naples", "fleet-wraps-naples"];
+/* service-area pages: same sitemap treatment, authored by hand like the service pages */
+const AREA_PAGES = ["car-wrap-bonita-springs", "car-wrap-marco-island", "car-wrap-fort-myers-cape-coral"];
+/* portfolio: the catalog plus every published build, read from its own data file */
+const WORK_PAGES = (() => {
+  const file = path.join(ROOT, "work", "projects.json");
+  if (!fs.existsSync(file)) return [];
+  const data = JSON.parse(fs.readFileSync(file, "utf8"));
+  return ["films", "work", ...data.projects.filter((p) => p.published).map((p) => "work/" + p.slug)];
+})();
 const RTL = { he: true };
 const OG_LOCALE = { en: "en_US", es: "es_US", ru: "ru_RU", uk: "uk_UA", he: "he_IL" };
 /* cyrillic pages preload the cyrillic subset on top of latin (codes/badges stay latin) */
@@ -193,7 +202,7 @@ ${cluster}
     <changefreq>weekly</changefreq>
     <priority>${l === "en" ? "1.0" : "0.8"}</priority>
   </url>`).join("\n");
-  const services = SERVICE_PAGES.map((slug) => `  <url>
+  const services = [...SERVICE_PAGES, ...AREA_PAGES, ...WORK_PAGES].map((slug) => `  <url>
     <loc>${ORIGIN}/${slug}/</loc>
     <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
@@ -250,4 +259,4 @@ for (const lang of LANGS) {
 
 const today = process.argv[2] || new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap(today));
-console.log("sitemap.xml written (" + (LANGS.length + SERVICE_PAGES.length + 3) + " URLs)");
+console.log("sitemap.xml written (" + (LANGS.length + SERVICE_PAGES.length + AREA_PAGES.length + WORK_PAGES.length + 4) + " URLs)");

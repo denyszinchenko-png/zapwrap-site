@@ -112,6 +112,12 @@
       if (e.animationName === "filmwipe") {
         var next = heroCar.getAttribute("data-film-next");
         if (next) heroCar.setAttribute("data-film", next);
+        // a catalog film carries its colour inline, so the incoming values
+        // become the standing ones once the wipe has landed
+        if (next === "custom") {
+          heroCar.style.setProperty("--film", heroCar.style.getPropertyValue("--film-next"));
+          heroCar.style.setProperty("--shade-amt", heroCar.style.getPropertyValue("--shade-amt-next") || "0");
+        }
         heroCar.removeAttribute("data-film-next");
         heroCar.classList.remove("is-wiping");
       }
@@ -548,6 +554,14 @@
       filmSelectionEffect.setAttribute("data-i18n", finishKey);
       filmSelectionEffect.textContent = heading ? heading.textContent.trim() : "Color shift";
     }
+    // A flip film does not have one colour, it has a sweep. The paint layer is
+    // already a gradient, so the car can show the shift by moving that gradient
+    // instead of shipping a video per film. CSS honours prefers-reduced-motion.
+    var carEl = document.querySelector(".car");
+    if (carEl) {
+      var effect = panel && panel.id.indexOf("fp-") === 0 ? panel.id.slice(3) : "shift";
+      carEl.setAttribute("data-effect", effect);
+    }
   };
   var updateCtaLink = function () {
     if (!filmCtaLink) return;
@@ -661,6 +675,11 @@
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      // With an upload endpoint configured quote-form.js owns the primary
+      // button and posts the request directly; this handler then serves only
+      // the explicit "send it in WhatsApp instead" button.
+      var submitter = e.submitter || document.activeElement;
+      if (form.classList.contains("form--direct") && !(submitter && submitter.id === "form-wa")) return;
       var v = function (id) {
         var el = document.getElementById(id);
         return el && el.value ? el.value.trim() : "";
@@ -675,11 +694,24 @@
         var text = opt.textContent.trim();
         return opt.value ? text + " (" + opt.value + ")" : text;
       };
+      var paintLabel = function () {
+        var el = document.getElementById("f-paint");
+        var opt = el && el.selectedOptions ? el.selectedOptions[0] : null;
+        return opt && opt.value ? opt.textContent.trim() : "";
+      };
+      var prefLabel = function () {
+        var picked = form.querySelector('input[name="contact-pref"]:checked');
+        if (!picked) return "";
+        var label = picked.closest("label");
+        return label ? label.textContent.trim() : picked.value;
+      };
       var lines = [
         "Consult request from zapwrapnaples site",
         "Car: " + v("f-car"),
         "Service: " + service(),
         v("f-finish") ? "Preferred finish: " + v("f-finish") : "",
+        paintLabel() ? "Paint condition: " + paintLabel() : "",
+        prefLabel() ? "Preferred contact: " + prefLabel() : "",
         v("f-notes") ? "Notes: " + v("f-notes") : ""
       ].filter(Boolean);
       var campaign = new URLSearchParams(window.location.search);
@@ -879,6 +911,354 @@
       mbarBookIO.observe(bookSection);
     }
   }
+
+  /* ---- Service pages link in with ?service=..., so the form opens on the
+     right option instead of making the visitor pick it twice ---- */
+  (function () {
+    var sel = document.getElementById("f-service");
+    if (!sel) return;
+    var wanted = null;
+    try { wanted = new URLSearchParams(location.search).get("service"); } catch (e) { return; }
+    if (!wanted) return;
+    var match = Array.prototype.filter.call(sel.options, function (o) { return o.value === wanted; })[0];
+    if (!match) return;
+    sel.value = wanted;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+  })();
+
+  /* ---- A build card links in with the film it used, so the finish field
+     arrives filled in. The visitor can still overwrite it. ---- */
+  (function () {
+    var finish = document.getElementById("f-finish");
+    if (!finish || finish.value) return;
+    var film = null;
+    try { film = new URLSearchParams(location.search).get("film"); } catch (e) { return; }
+    if (!film) return;
+    finish.value = film.slice(0, 120);
+    finish.dataset.manual = "true";
+  })();
+
+  /* ---- Visualizer: paint the car with any film in the catalog ----
+     The picker keeps the popular films as one-tap buttons. Everything else
+     lives behind a search that loads data/films.json on first use, so the
+     page does not carry 160 KB of colours nobody opened. ---- */
+  (function () {
+    var box = document.getElementById("allfilms");
+    var car = document.querySelector(".car");
+    if (!box || !car) return;
+    var q = document.getElementById("allfilms-q");
+    var brandSel = document.getElementById("allfilms-brand");
+    var finishSel = document.getElementById("allfilms-finish");
+    var out = document.getElementById("allfilms-results");
+    var status = document.getElementById("allfilms-status");
+    var nameOut = document.getElementById("film-selection-name");
+    var codeOut = document.getElementById("film-selection-code");
+    var effectOut = document.getElementById("film-selection-effect");
+    var paintOut = document.getElementById("film-selection-paint");
+    var LIMIT = 24;
+    var films = null, loading = false;
+
+    var luminance = function (hex) {
+      var h = (hex || "").replace("#", "");
+      if (h.length !== 6) return 0.5;
+      var c = [0, 2, 4].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    /* A light film multiplied over a white template loses the factory shading,
+       so bright colours bring the car photo back as a shading pass. Same
+       mechanism the hand-tuned films use, just computed. */
+    var shadeFor = function (hex) {
+      var L = luminance(hex);
+      if (L < 0.45) return 0;
+      return Math.min(0.66, (L - 0.45) / 0.55 * 0.66).toFixed(2);
+    };
+
+    /* 56 films are hand tuned in CSS, gradients and shading included. If the
+       catalog pick is one of them, hand it to its own button: a measured
+       gradient beats a sampled hex every time. */
+    var curated = {};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-film-code]"), function (btn) {
+      curated[(btn.getAttribute("data-film-code") || "").toUpperCase().replace(/\s+/g, " ").trim()] = btn;
+    });
+    var curatedFor = function (film) {
+      var keys = [
+        (film.brand + " " + film.code).toUpperCase(),
+        (film.brand.split(" ")[0] + " " + film.code).toUpperCase(),
+      ];
+      for (var i = 0; i < keys.length; i++) if (curated[keys[i]]) return curated[keys[i]];
+      return null;
+    };
+
+    /* A flip film with no measured sweep still must not read as flat paint.
+       We rotate the sampled hue both ways to suggest the movement, and the
+       caveat under the car says plainly that the real thing is confirmed on a
+       physical sample. An honest approximation beats a lie in either direction. */
+    var hexToHsl = function (hex) {
+      var h = (hex || "").replace("#", "");
+      if (h.length !== 6) return null;
+      var r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+      var mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, s = 0, hu = 0;
+      if (mx !== mn) {
+        var d = mx - mn;
+        s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+        hu = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        hu *= 60;
+      }
+      return [hu, s, l];
+    };
+    var sweepFrom = function (hex) {
+      var hsl = hexToHsl(hex);
+      if (!hsl) return null;
+      var hu = hsl[0], s = Math.max(0.35, hsl[1]), l = Math.min(0.62, Math.max(0.22, hsl[2]));
+      var at = function (dh, dl) {
+        return "hsl(" + ((hu + dh + 360) % 360).toFixed(0) + " " + (s * 100).toFixed(0) + "% " + ((l + dl) * 100).toFixed(0) + "%)";
+      };
+      return "linear-gradient(115deg, " + at(-38, -0.06) + " 6%, " + at(0, 0.04) + " 48%, " + at(46, -0.02) + " 92%)";
+    };
+
+    var paint = function (film) {
+      var hand = curatedFor(film);
+      if (hand) {
+        var handNote = document.getElementById("film-shift-note");
+        if (handNote) handNote.hidden = true;   // a hand-tuned film needs no caveat
+        hand.click();
+        return;
+      }
+      var value = film.stops && film.stops.length > 1
+        ? "linear-gradient(115deg, " + film.stops.join(", ") + ")"
+        : (film.finish === "color-shift" && sweepFrom(film.hex)) || film.hex || "#6c6f75";
+      var light = film.stops && film.stops.length ? film.stops[0] : film.hex;
+      car.style.setProperty("--film-next", value);
+      car.style.setProperty("--shade-amt-next", shadeFor(light));
+      // the car's animation hooks speak "shift", the catalog says "color-shift"
+      var effect = film.finish === "color-shift" ? "shift" : (film.finish || "");
+      car.setAttribute("data-effect", film.stops ? "shift" : effect);
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        car.style.setProperty("--film", value);
+        car.style.setProperty("--shade-amt", shadeFor(light));
+        car.setAttribute("data-film", "custom");
+      } else {
+        car.setAttribute("data-film-next", "custom");
+        car.classList.add("is-wiping");
+      }
+      if (nameOut) { nameOut.removeAttribute("data-i18n"); nameOut.textContent = film.name; }
+      if (codeOut) codeOut.textContent = film.brand + " " + film.code;
+      if (effectOut) {
+        effectOut.removeAttribute("data-i18n");
+        effectOut.textContent = film.finish ? film.finish.replace("-", " ") : "color";
+      }
+      if (paintOut) {
+        paintOut.className = "film-selection__paint";
+        paintOut.style.background = value;
+      }
+      var cta = document.getElementById("film-cta-link");
+      if (cta) {
+        cta.href = "https://wa.me/12394065533?text=" + encodeURIComponent(
+          "Hi! I would like a quote for " + film.brand + " " + film.name + " (" + film.code + ")."
+        );
+      }
+      var finish = document.getElementById("f-finish");
+      if (finish) { finish.value = film.brand + " " + film.name + " (" + film.code + ")"; finish.dataset.manual = "true"; }
+      // a flip film we have no measured sweep for gets an honest caveat
+      var shiftNote = document.getElementById("film-shift-note");
+      if (shiftNote) shiftNote.hidden = !(film.finish === "color-shift" && !film.stops);
+    };
+
+    var render = function () {
+      if (!films) return;
+      var term = (q.value || "").trim().toLowerCase();
+      var brand = brandSel.value, finish = finishSel.value;
+      if (!term && !brand && !finish) {
+        out.textContent = "";
+        status.textContent = status.getAttribute("data-empty") || "Start typing, or pick a brand, to see colors here.";
+        return;
+      }
+      var hits = films.filter(function (f) {
+        return (!brand || f.brand === brand) &&
+               (!finish || f.finish === finish) &&
+               (!term || (f.name + " " + f.code + " " + f.brand).toLowerCase().indexOf(term) !== -1);
+      });
+      out.textContent = "";
+      hits.slice(0, LIMIT).forEach(function (f) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "allfilms__pick";
+        var chip = document.createElement("span");
+        chip.className = "allfilms__chip" + (f.stops ? " allfilms__chip--shift" : "");
+        if (f.stops) chip.style.setProperty("--sweep", "linear-gradient(115deg, " + f.stops.join(", ") + ")");
+        else chip.style.setProperty("--chip", f.hex || "#4a4d52");
+        var label = document.createElement("span");
+        label.className = "allfilms__label";
+        label.textContent = f.name;
+        var code = document.createElement("span");
+        code.className = "allfilms__code";
+        code.textContent = f.brand + " " + f.code;
+        btn.appendChild(chip); btn.appendChild(label); btn.appendChild(code);
+        btn.addEventListener("click", function () { paint(f); });
+        li.appendChild(btn);
+        out.appendChild(li);
+      });
+      status.textContent = hits.length > LIMIT
+        ? "Showing " + LIMIT + " of " + hits.length + " colors. Keep typing to narrow it down."
+        : hits.length + (hits.length === 1 ? " color" : " colors");
+    };
+
+    var load = function () {
+      if (films || loading) return;
+      loading = true;
+      status.textContent = "Loading the catalog\u2026";
+      fetch("/data/films.json").then(function (r) { return r.json(); }).then(function (data) {
+        films = data.films || [];
+        [["brand", brandSel], ["finish", finishSel]].forEach(function (pair) {
+          var values = [];
+          films.forEach(function (f) { if (f[pair[0]] && values.indexOf(f[pair[0]]) === -1) values.push(f[pair[0]]); });
+          values.sort().forEach(function (v) {
+            var o = document.createElement("option");
+            o.value = v;
+            o.textContent = v.replace("-", " ");
+            pair[1].appendChild(o);
+          });
+        });
+        status.setAttribute("data-empty", status.textContent = "Start typing, or pick a brand, to see colors here.");
+        render();
+      }).catch(function () {
+        status.textContent = "The catalog did not load. Call the studio and we will go through colors together.";
+      });
+    };
+
+    box.classList.add("is-headerdriven");
+    box.addEventListener("toggle", function () { if (box.open) load(); });
+    // the catalog is opened from the picker header, so the panel itself needs
+    // no second heading of its own
+    var toggle = document.getElementById("allfilms-toggle");
+    if (toggle) {
+      toggle.addEventListener("click", function () {
+        box.classList.add("is-headerdriven");   // its own summary is redundant now
+        box.open = !box.open;
+        toggle.setAttribute("aria-expanded", box.open ? "true" : "false");
+        if (box.open && q) q.focus();
+      });
+    }
+    var timer = null;
+    q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
+    brandSel.addEventListener("change", render);
+    finishSel.addEventListener("change", render);
+  })();
+
+  /* ---- /films: search and filter 1000+ colours entirely client-side.
+     Cards are already in the DOM, so this only toggles [hidden]: no fetch,
+     no re-render, and the page works for a crawler with JS switched off. ---- */
+  (function () {
+    var grid = document.getElementById("films-grid");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.children);
+    var search = document.getElementById("film-search");
+    var count = document.getElementById("film-count");
+    var empty = document.getElementById("films-empty");
+    var brandTabs = Array.prototype.slice.call(document.querySelectorAll("[data-brand-filter]"));
+    var finishTabs = Array.prototype.slice.call(document.querySelectorAll("[data-finish-filter]"));
+    var state = { brand: "all", finish: "all", q: "" };
+
+    var sync = function () {
+      if (!history.replaceState) return;
+      try {
+        var sp = new URLSearchParams(location.search);
+        ["brand", "finish", "q"].forEach(function (k) {
+          if (state[k] && state[k] !== "all") sp.set(k, state[k]); else sp.delete(k);
+        });
+        var qs = sp.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+      } catch (e) { /* sandboxed */ }
+    };
+
+    var apply = function (push) {
+      var shown = 0;
+      var q = state.q.trim().toLowerCase();
+      for (var i = 0; i < cards.length; i++) {
+        var card = cards[i];
+        var ok = (state.brand === "all" || card.getAttribute("data-brand") === state.brand) &&
+                 (state.finish === "all" || card.getAttribute("data-finish") === state.finish) &&
+                 (!q || card.getAttribute("data-find").indexOf(q) !== -1);
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      if (count) count.textContent = shown === 1 ? "1 color" : shown + " colors";
+      if (empty) empty.hidden = shown !== 0;
+      if (push) sync();
+    };
+
+    var bind = function (tabs, key) {
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          state[key] = tab.getAttribute("data-" + key + "-filter");
+          tabs.forEach(function (t) {
+            var on = t === tab;
+            t.classList.toggle("is-on", on);
+            t.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          apply(true);
+        });
+      });
+    };
+    bind(brandTabs, "brand");
+    bind(finishTabs, "finish");
+
+    if (search) {
+      var timer = null;
+      search.addEventListener("input", function () {
+        state.q = search.value;
+        clearTimeout(timer);
+        timer = setTimeout(function () { apply(true); }, 120);
+      });
+    }
+
+    try {
+      var sp = new URLSearchParams(location.search);
+      ["brand", "finish", "q"].forEach(function (k) { if (sp.get(k)) state[k] = sp.get(k); });
+    } catch (e) { /* ignore */ }
+    if (state.q && search) search.value = state.q;
+    [[brandTabs, "brand"], [finishTabs, "finish"]].forEach(function (pair) {
+      pair[0].forEach(function (t) {
+        var on = t.getAttribute("data-" + pair[1] + "-filter") === state[pair[1]];
+        t.classList.toggle("is-on", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    if (state.brand !== "all" || state.finish !== "all" || state.q) apply(false);
+  })();
+
+  /* ---- /work: filter the grid and mirror the choice in ?type= ---- */
+  (function () {
+    var grid = document.getElementById("work-grid");
+    if (!grid) return;
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".work__tab"));
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".work__card"));
+    var show = function (key, push) {
+      cards.forEach(function (card) {
+        var cats = (card.getAttribute("data-cats") || "").split(" ");
+        card.hidden = key !== "all" && cats.indexOf(key) === -1;
+      });
+      tabs.forEach(function (tab) {
+        var on = tab.getAttribute("data-filter") === key;
+        tab.classList.toggle("is-on", on);
+        tab.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!push || !history.replaceState) return;
+      try {
+        var sp = new URLSearchParams(location.search);
+        if (key === "all") sp.delete("type"); else sp.set("type", key);
+        var qs = sp.toString();
+        history.replaceState(null, "", location.pathname + (qs ? "?" + qs : ""));
+      } catch (e) { /* sandboxed */ }
+    };
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () { show(tab.getAttribute("data-filter"), true); });
+    });
+    var initial = null;
+    try { initial = new URLSearchParams(location.search).get("type"); } catch (e) { /* ignore */ }
+    if (initial && tabs.some(function (t) { return t.getAttribute("data-filter") === initial; })) show(initial, false);
+  })();
 
   /* ---- v28: the submit button charges as required fields fill ---- */
   var form = document.getElementById("consult-form");
@@ -1103,7 +1483,10 @@
 
   document.addEventListener("submit", function (e) {
     if (!e.target || e.target.id !== "consult-form") return;
-    trackContact("Contact", "whatsapp_form", "consult-form");
+    // the same form has two exits now: the studio inbox and WhatsApp
+    var submitter = e.submitter || document.activeElement;
+    var direct = e.target.classList.contains("form--direct") && !(submitter && submitter.id === "form-wa");
+    trackContact("Contact", direct ? "site_form" : "whatsapp_form", "consult-form");
   }, true);
 
   document.addEventListener("click", function (e) {

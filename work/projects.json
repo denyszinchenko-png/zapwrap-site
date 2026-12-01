@@ -1,0 +1,108 @@
+{
+  "_comment": "Source of truth for /work. Only entries with published:true are built into pages. Never invent a vehicle, a film code or a turnaround: a card ships when the owner has confirmed the facts and the photos exist in assets/.",
+  "projects": [
+    {
+      "slug": "2026-bmw-x6-m-matte-dark-gray-wrap-naples",
+      "published": true,
+      "year": 2026,
+      "make": "BMW",
+      "model": "X6 M Competition",
+      "service": "Full color change",
+      "serviceKey": "full-color-change",
+      "categories": [
+        "full-color-change",
+        "exotics-luxury"
+      ],
+      "filmBrand": "3M 2080",
+      "filmName": "Matte Dark Gray",
+      "filmCode": "M261",
+      "originalFinish": "Factory gloss white, OEM paint inspected before film was ordered",
+      "scope": [
+        "Full exterior color change",
+        "Controlled panel, badge and trim removal where a clean tucked edge demanded it",
+        "Edge post-heating on corners, curves and deep recesses"
+      ],
+      "addOn": "",
+      "turnaround": "4 working days",
+      "clientCity": "Naples",
+      "summary": "This X6 M Competition arrived in factory gloss white and left in matte dark gray. The OEM paint was inspected before any material was ordered, then panels came off where the edge demanded it, so the film wraps behind the corners instead of stopping on top of them.",
+      "photos": [
+        {
+          "file": "x6-front",
+          "w": 900,
+          "alt": "2026 BMW X6 M Competition wrapped in matte dark gray vinyl by Zap Wrap Naples FL, front three-quarter view"
+        },
+        {
+          "file": "x6-profile",
+          "w": 900,
+          "alt": "2026 BMW X6 M Competition in matte dark gray wrap by Zap Wrap Naples FL, full profile"
+        },
+        {
+          "file": "x6-palm",
+          "w": 640,
+          "alt": "2026 BMW X6 M Competition matte dark gray wrap by Zap Wrap Naples FL, head-on under a Florida palm"
+        },
+        {
+          "file": "x6-rear",
+          "w": 640,
+          "alt": "2026 BMW X6 M Competition matte dark gray wrap by Zap Wrap Naples FL, rear quarter and badge detail"
+        },
+        {
+          "file": "x6-wheel",
+          "w": 640,
+          "alt": "2026 BMW X6 M Competition matte dark gray wrap by Zap Wrap Naples FL, wheel arch and lower edge detail"
+        }
+      ]
+    },
+    {
+      "slug": "tesla-cybertruck-lizard-grey-wrap-naples",
+      "published": false,
+      "_pending": "Owner shoot 2026-12-01: needs stills (three-quarter finished, before, edge close-up, process) plus turnaround and client city before it can be published.",
+      "year": null,
+      "make": "Tesla",
+      "model": "Cybertruck",
+      "service": "Full color change",
+      "serviceKey": "full-color-change",
+      "categories": [
+        "full-color-change",
+        "exotics-luxury"
+      ],
+      "filmBrand": "TeckWrap",
+      "filmName": "Lizard Grey",
+      "filmCode": "SCM23",
+      "originalFinish": "",
+      "scope": [],
+      "addOn": "",
+      "turnaround": "",
+      "clientCity": "",
+      "summary": "",
+      "photos": []
+    },
+    {
+      "slug": "ford-bronco-strawberry-milk-wrap-naples",
+      "published": false,
+      "_pending": "Order ZW-2026-103. Needs stills plus turnaround before publishing. Client name and price stay off the site.",
+      "year": null,
+      "make": "Ford",
+      "model": "Bronco",
+      "service": "Full color change",
+      "serviceKey": "full-color-change",
+      "categories": [
+        "full-color-change"
+      ],
+      "filmBrand": "TeckWrap",
+      "filmName": "Color Gloss Strawberry Milk",
+      "filmCode": "CG50-HD",
+      "originalFinish": "",
+      "scope": [
+        "Full exterior color change including handles, mirror caps and hinges",
+        "Interior door jambs and sport bar"
+      ],
+      "addOn": "",
+      "turnaround": "",
+      "clientCity": "",
+      "summary": "",
+      "photos": []
+    }
+  ]
+}
