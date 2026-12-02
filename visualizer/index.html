@@ -26,7 +26,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=71" />
+  <link rel="stylesheet" href="/styles.css?v=73" />
   <link rel="stylesheet" href="/service.css?v=5" />
 </head>
 <body id="top">
@@ -85,6 +85,11 @@
           <div class="car__squeegee" aria-hidden="true"></div>
           <div class="car__floor" aria-hidden="true"></div>
           <div class="car__toast" id="car-toast" aria-hidden="true"></div>
+          <!-- iPhone hands over the motion sensor only after a tap; Android and
+               desktop need no button and this stays hidden there -->
+          <button class="tilt-btn" id="tilt-btn" type="button" hidden>
+            <span aria-hidden="true">&#8634;</span> <span data-i18n="tilt.btn">Tilt your phone to see the flip</span>
+          </button>
         </div>
           <div class="car__picker" id="car-picker">
             <label class="car__picker-label" for="car-select" data-i18n="filmbar.car">Pick your car</label>
@@ -509,6 +514,6 @@
     ]
   }
   </script>
-  <script src="/app.js?v=66" defer></script>
+  <script src="/app.js?v=67" defer></script>
 </body>
 </html>

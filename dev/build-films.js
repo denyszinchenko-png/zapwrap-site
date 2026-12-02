@@ -200,7 +200,7 @@ ${films.map(card).join("\n")}
     .map((o) => '  <script type="application/ld+json">\n  ' + JSON.stringify(o, null, 2).replace(/\n/g, "\n  ") + "\n  </script>\n")
     .join("");
 
-  return head + body + FOOTER + ld + '  <script src="/app.js?v=60" defer></script>\n</body>\n</html>\n';
+  return head + body + FOOTER + ld + '  <script src="/app.js?v=67" defer></script>\n</body>\n</html>\n';
 }
 
 const argv = process.argv.slice(2);

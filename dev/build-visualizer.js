@@ -122,7 +122,7 @@ const ld = [
 
 const page =
   head + intro + block + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=66" defer></script>\n</body>\n</html>\n';
+  '  <script src="/app.js?v=67" defer></script>\n</body>\n</html>\n';
 
 fs.mkdirSync(path.join(ROOT, "visualizer"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "visualizer", "index.html"), page);

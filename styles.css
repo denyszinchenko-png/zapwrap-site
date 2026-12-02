@@ -1816,7 +1816,46 @@ p { text-wrap: pretty; }
     background-size: 240% 240%;
     animation: filmflip 6s var(--ease) infinite alternate;
   }
+  /* a mouse user is not walking around the car, so the sweep runs quicker */
+  @media (hover: hover) and (pointer: fine) {
+    .car:not(.is-wiping)[data-effect="shift"] .car__film,
+    .car:not(.is-wiping)[data-effect="pearl"] .car__film { animation-duration: 5s; }
+    .car:not(.is-wiping)[data-effect="chrome"] .car__film { animation-duration: 3.5s; }
+  }
 }
+/* Tilt mode: the phone's angle (or the mouse on desktop) drives the sweep
+   directly, the way a flip film answers the viewing angle. The timer pauses
+   and the band follows --tilt-pos; app.js eases the value between readings. */
+/* the selector carries [data-effect] too, so it outranks the timer rules
+   above, which would otherwise keep the band moving on their own */
+.car:not(.is-wiping)[data-effect][data-tilt="on"] .car__film,
+.car[data-tilt="on"] .car__film {
+  animation-play-state: paused;
+  background-size: 280% 280%;
+  background-position: var(--tilt-pos, 50%) 50%;
+  transition: background-position 120ms linear;
+}
+.tilt-btn {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  inset-block-end: 0.75rem;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.5em 0.85em;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: oklch(0.105 0 0 / 0.78);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tilt-btn.is-offered { display: inline-flex; }
+.tilt-btn:hover { border-color: var(--yellow); }
 
 /* ---------- Why ---------- */
 .why__list {

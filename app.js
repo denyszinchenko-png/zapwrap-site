@@ -1146,6 +1146,78 @@
     finishSel.addEventListener("change", render);
   })();
 
+  /* ---- Tilt: the viewing angle drives the flip ----
+     A colour-shift film changes with the angle you look from. On a phone the
+     device orientation sensor stands in for walking around the car: tilt left
+     and right and the sweep follows. On desktop the mouse over the car does the
+     same job. iPhone only hands the sensor over after a tap, hence the button.
+     While no reading arrives for a few seconds the timer sweep takes over again. */
+  (function () {
+    var car = document.querySelector(".car");
+    var btn = document.getElementById("tilt-btn");
+    if (!car) return;
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var target = 50, shown = 50, raf = null, idleTimer = null, active = false;
+    var RANGE = 28;   // degrees of tilt that cover the whole sweep
+
+    var paint = function () {
+      raf = null;
+      shown += (target - shown) * 0.18;
+      car.style.setProperty("--tilt-pos", shown.toFixed(1) + "%");
+      if (Math.abs(target - shown) > 0.2) raf = requestAnimationFrame(paint);
+    };
+    var setPos = function (pct) {
+      target = Math.max(8, Math.min(92, pct));
+      if (!active) { active = true; car.setAttribute("data-tilt", "on"); }
+      if (!raf) raf = requestAnimationFrame(paint);
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(function () {
+        active = false;
+        car.removeAttribute("data-tilt");   // hands the sweep back to the timer
+      }, 4000);
+    };
+
+    var onOrientation = function (e) {
+      // portrait: gamma is left/right roll; landscape: beta plays that role
+      var landscape = Math.abs(window.orientation || 0) === 90 ||
+        (screen.orientation && /landscape/.test(screen.orientation.type));
+      var angle = landscape ? e.beta : e.gamma;
+      if (angle == null) return;
+      var clamped = Math.max(-RANGE, Math.min(RANGE, angle));
+      setPos(50 + (clamped / RANGE) * 42);
+    };
+
+    var startSensor = function () {
+      window.addEventListener("deviceorientation", onOrientation, { passive: true });
+      if (btn) btn.hidden = true;
+    };
+
+    if (coarse && window.DeviceOrientationEvent) {
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        // iOS: the sensor is gated behind a user gesture
+        if (btn) {
+          btn.hidden = false;
+          btn.classList.add("is-offered");
+          btn.addEventListener("click", function () {
+            DeviceOrientationEvent.requestPermission().then(function (state) {
+              if (state === "granted") startSensor();
+              else btn.hidden = true;
+            }).catch(function () { btn.hidden = true; });
+          });
+        }
+      } else {
+        startSensor();
+      }
+    } else if (!coarse) {
+      // desktop: the pointer over the car is the viewing angle
+      car.addEventListener("pointermove", function (e) {
+        var r = car.getBoundingClientRect();
+        if (!r.width) return;
+        setPos(8 + ((e.clientX - r.left) / r.width) * 84);
+      }, { passive: true });
+    }
+  })();
+
   /* ---- /films: search and filter 1000+ colours entirely client-side.
      Cards are already in the DOM, so this only toggles [hidden]: no fetch,
      no re-render, and the page works for a crawler with JS switched off. ---- */
