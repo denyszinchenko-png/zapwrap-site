@@ -14,11 +14,20 @@ cd "$(git rev-parse --show-toplevel)"
 staged="$(git diff --cached --name-only)"
 src_re='^(index\.html|i18n\.js|dev/build-i18n\.js)$'
 gen_re='^((es|ru|uk|he)/index\.html|sitemap\.xml)$'
+tool_gen_re='^es/(visualizer|films)/index\.html$'
+tool_src_re='^(index\.html|i18n\.js|dev/build-(visualizer|films|i18n)\.js|dev/lib/.*\.js|chrome-delete-naples/index\.html|data/films\.json)$'
 
 if printf '%s\n' "$staged" | grep -qE "$gen_re" && \
    ! printf '%s\n' "$staged" | grep -qE "$src_re"; then
   echo "[pre-commit] BLOCKED: es/ ru/ uk/ he/ and sitemap.xml are generated." >&2
   echo "[pre-commit] Edit index.html or i18n.js, then run: node dev/build-i18n.js" >&2
+  exit 1
+fi
+
+if printf '%s\n' "$staged" | grep -qE "$tool_gen_re" && \
+   ! printf '%s\n' "$staged" | grep -qE "$tool_src_re"; then
+  echo "[pre-commit] BLOCKED: es/visualizer/ and es/films/ are generated." >&2
+  echo "[pre-commit] Edit the generator or its sources, then run: node dev/build-visualizer.js && node dev/build-films.js" >&2
   exit 1
 fi
 

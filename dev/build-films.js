@@ -16,6 +16,9 @@
 const fs = require("fs");
 const path = require("path");
 
+const { loadDict } = require("./lib/i18n-tools");
+const { toSpanish, withHreflang } = require("./lib/es-shell");
+
 const ROOT = path.resolve(__dirname, "..");
 const ORIGIN = "https://zapwrapnaples.com";
 const DEFAULT_SOURCE = path.resolve(ROOT, "..", "..", "zapwrap-app", "data", "catalog-colors.json");
@@ -33,6 +36,52 @@ const FINISHES = [
   ["carbon", "Carbon"],
   ["texture", "Texture"],
 ];
+
+const FINISHES_ES = {
+  all: "Todos los acabados", gloss: "Brillante", satin: "Satinado", matte: "Mate", metallic: "Met&aacute;lico",
+  "color-shift": "Color-shift", pearl: "Perla", chrome: "Cromo", carbon: "Carbono", texture: "Textura",
+};
+
+/* every word on the page lives here, so the Spanish twin is the same
+   template with another table, never a second copy of the markup */
+const EN = {
+  lang: "en", url: `${ORIGIN}/films/`,
+  title: "Wrap Color Catalog Naples FL | 3M, Avery, KPMF, TeckWrap",
+  desc: (n, b) => `Search ${n} wrap colors by name, code or finish across ${b} brands we install in Naples, FL. Pick one and the request form opens with it filled in.`,
+  crumb: "Film catalog",
+  eyebrow: (n, b) => `Naples, FL &middot; ${n} colors &middot; ${b} brands`,
+  h1: "Every color we can put on your car",
+  lead: "Search by color name, by film code or by finish. Pick one and the request form opens with that exact film already filled in.",
+  note: "Color-shift films are shown as a moving sweep between the hues they actually flip through, not as one flat square. This list is not everything we can order: a colour whose sample we cannot reproduce honestly on a screen is left out and shown as a real swatch at the studio instead. Ask for anything you do not see here. Screens lie about color, so shortlist here and confirm against your own paint before anything is ordered.",
+  h2: "Film catalog", searchLabel: "Search by color or code", ph: "satin black, M261, chameleon...",
+  count: (n) => `${n} colors`, ariaBrand: "Filter by brand", ariaFinish: "Filter by finish", allBrands: "All brands",
+  finish: (k, label) => label,
+  empty: "Nothing matches that. Try a shorter word, or the film code on its own.",
+  note2: 'Want to see a color on your own body style instead of a flat swatch? The <a href="/visualizer/">visualizer</a> puts the popular finishes on the car. Availability changes: a color is confirmed when the roll is in hand, not when it is picked on a screen.',
+  ctaH: "Found the one", ctaP: "Send the car and the color. We confirm availability, inspect the paint and put the scope in writing before any film is ordered.",
+  btn1: "Request a vehicle review", btn2: "See finished builds",
+  cardTitle: "Start a request with", ldName: "Vinyl wrap color catalog",
+};
+const ES = {
+  lang: "es", url: `${ORIGIN}/es/films/`,
+  title: "Cat&aacute;logo de colores para wrap | Zap Wrap Naples",
+  desc: (n, b) => `Busca ${n} colores de vinilo por nombre, c&oacute;digo o acabado en ${b} marcas que instalamos en Naples, FL. Elige uno y el formulario se abre con esa pel&iacute;cula cargada.`,
+  crumb: "Cat&aacute;logo de pel&iacute;culas",
+  eyebrow: (n, b) => `Naples, FL &middot; ${n} colores &middot; ${b} marcas`,
+  h1: "Todos los colores que podemos poner en tu auto",
+  lead: "Busca por nombre de color, por c&oacute;digo de pel&iacute;cula o por acabado. Elige uno y el formulario de solicitud se abre con esa pel&iacute;cula ya cargada.",
+  note: "Las pel&iacute;culas color-shift se muestran como un barrido en movimiento entre los tonos por los que realmente cambian, no como un cuadrado plano. Esta lista no es todo lo que podemos pedir: un color cuya muestra no podemos reproducir con honestidad en pantalla queda fuera y se ense&ntilde;a como muestra real en el estudio. Pregunta por cualquier color que no veas aqu&iacute;. Las pantallas mienten con el color: haz tu lista corta aqu&iacute; y conf&iacute;rmala sobre tu propia pintura antes de pedir nada.",
+  h2: "Cat&aacute;logo de pel&iacute;culas", searchLabel: "Busca por color o c&oacute;digo", ph: "negro satinado, M261, camale&oacute;n...",
+  count: (n) => `${n} colores`, ariaBrand: "Filtrar por marca", ariaFinish: "Filtrar por acabado", allBrands: "Todas las marcas",
+  finish: (k, label) => FINISHES_ES[k] || label,
+  empty: "Nada coincide con eso. Prueba una palabra m&aacute;s corta o solo el c&oacute;digo de la pel&iacute;cula.",
+  note2: '&iquest;Quieres ver un color sobre tu propia carrocer&iacute;a en vez de una muestra plana? El <a href="/visualizer/">visualizador</a> pone los acabados populares sobre el auto. La disponibilidad cambia: un color se confirma cuando el rollo est&aacute; en mano, no cuando se elige en pantalla.',
+  ctaH: "&iquest;Encontraste el tuyo", ctaP: "Env&iacute;anos el auto y el color. Confirmamos disponibilidad, inspeccionamos la pintura y dejamos el alcance por escrito antes de pedir pel&iacute;cula.",
+  btn1: "Solicitar revisi&oacute;n del veh&iacute;culo", btn2: "Ver trabajos terminados",
+  cardTitle: "Iniciar una solicitud con", ldName: "Cat&aacute;logo de colores de vinilo",
+};
+const plain = (s) => String(s).replace(/&aacute;/g, "á").replace(/&eacute;/g, "é").replace(/&iacute;/g, "í").replace(/&oacute;/g, "ó")
+  .replace(/&uacute;/g, "ú").replace(/&ntilde;/g, "ñ").replace(/&iquest;/g, "¿").replace(/&middot;/g, "·").replace(/&amp;/g, "&");
 
 const esc = (s) =>
   String(s == null ? "" : s)
@@ -67,12 +116,12 @@ function sync(sourcePath) {
   return films;
 }
 
-function card(f) {
+function card(f, L) {
   const label = `${f.brand} ${f.code} ${f.name}`;
   const query = encodeURIComponent(`${f.brand} ${f.name} (${f.code})`);
   return (
     `<li class="film" data-brand="${esc(f.brand.toLowerCase().split(" ")[0])}" data-finish="${esc(f.finish)}" data-find="${esc(label.toLowerCase())}">` +
-    `<a class="film__link" href="/?service=full-color-change&amp;film=${query}#book" title="Start a request with ${esc(label)}">` +
+    `<a class="film__link" href="/?service=full-color-change&amp;film=${query}#book" title="${L.cardTitle} ${esc(label)}">` +
     (f.stops
       ? `<span class="film__chip film__chip--shift" style="--sweep:linear-gradient(115deg, ${f.stops.map(esc).join(", ")})" aria-hidden="true"></span>`
       : f.hex
@@ -84,16 +133,16 @@ function card(f) {
   );
 }
 
-function page(films, shell) {
+function page(films, shell, L) {
   const HEAD = shell.slice(0, shell.indexOf('    <section class="sp-hero'));
   const FOOTER = shell.slice(
     shell.indexOf('  <footer class="footer">'),
     shell.indexOf('  <script type="application/ld+json">')
   );
-  const url = `${ORIGIN}/films/`;
+  const url = L.url;
   const brands = [...new Set(films.map((f) => f.brand))].sort();
-  const title = "Wrap Color Catalog Naples FL | 3M, Avery, KPMF, TeckWrap";
-  const desc = `Search ${films.length} wrap colors by name, code or finish across ${brands.length} brands we install in Naples, FL. Pick one and the request form opens with it filled in.`;
+  const title = L.title;
+  const desc = L.desc(films.length, brands.length);
 
   const head = HEAD.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)
@@ -107,7 +156,7 @@ function page(films, shell) {
   const brandTabs = ["all", ...brands]
     .map((b) => {
       const key = b === "all" ? "all" : b.toLowerCase().split(" ")[0];
-      const label = b === "all" ? "All brands" : b;
+      const label = b === "all" ? L.allBrands : b;
       const count = b === "all" ? films.length : films.filter((f) => f.brand === b).length;
       return `            <button class="work__tab${key === "all" ? " is-on" : ""}" type="button" data-brand-filter="${key}" aria-pressed="${key === "all"}">${label} <span class="film__count">${count}</span></button>`;
     })
@@ -115,7 +164,7 @@ function page(films, shell) {
 
   const finishTabs = FINISHES.filter(([k]) => k === "all" || films.some((f) => f.finish === k))
     .map(([k, label]) =>
-      `            <button class="work__tab${k === "all" ? " is-on" : ""}" type="button" data-finish-filter="${k}" aria-pressed="${k === "all"}">${label}</button>`
+      `            <button class="work__tab${k === "all" ? " is-on" : ""}" type="button" data-finish-filter="${k}" aria-pressed="${k === "all"}">${L.finish(k, label)}</button>`
     )
     .join("\n");
 
@@ -123,50 +172,50 @@ function page(films, shell) {
 `    <section class="sp-hero" aria-labelledby="sp-h">
       <div class="wrap">
         <nav class="sp-crumbs" aria-label="Breadcrumb">
-          <a href="/">Zap Wrap Naples</a><span class="sp-crumbs__sep" aria-hidden="true">/</span><span>Film catalog</span>
+          <a href="/">Zap Wrap Naples</a><span class="sp-crumbs__sep" aria-hidden="true">/</span><span>${L.crumb}</span>
         </nav>
-        <p class="sp-hero__eyebrow">Naples, FL &middot; ${films.length} colors &middot; ${brands.length} brands</p>
-        <h1 id="sp-h" class="sp-hero__h">Every color we can put on your car<span class="dot">.</span></h1>
-        <p class="sp-hero__lead">Search by color name, by film code or by finish. Pick one and the request form opens with that exact film already filled in. <strong class="sp-tag">No shortcuts.</strong></p>
-        <p class="sp-hero__note">Color-shift films are shown as a moving sweep between the hues they actually flip through, not as one flat square. This list is not everything we can order: a colour whose sample we cannot reproduce honestly on a screen is left out and shown as a real swatch at the studio instead. Ask for anything you do not see here. Screens lie about color, so shortlist here and confirm against your own paint before anything is ordered.</p>
+        <p class="sp-hero__eyebrow">${L.eyebrow(films.length, brands.length)}</p>
+        <h1 id="sp-h" class="sp-hero__h">${L.h1}<span class="dot">.</span></h1>
+        <p class="sp-hero__lead">${L.lead} <strong class="sp-tag">No shortcuts.</strong></p>
+        <p class="sp-hero__note">${L.note}</p>
       </div>
     </section>
 
     <section class="sp-section" aria-labelledby="films-h">
       <div class="wrap">
-        <h2 id="films-h" class="section__h">Film catalog<span class="dot">.</span></h2>
+        <h2 id="films-h" class="section__h">${L.h2}<span class="dot">.</span></h2>
 
         <div class="films-find">
-          <label class="films-find__label" for="film-search">Search by color or code</label>
-          <input class="films-find__input" id="film-search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="satin black, M261, chameleon..." aria-describedby="film-count" />
-          <p class="films-find__count" id="film-count" role="status" aria-live="polite">${films.length} colors</p>
+          <label class="films-find__label" for="film-search">${L.searchLabel}</label>
+          <input class="films-find__input" id="film-search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="${L.ph}" aria-describedby="film-count" />
+          <p class="films-find__count" id="film-count" role="status" aria-live="polite">${L.count(films.length)}</p>
         </div>
 
         <div class="films-find__row">
-          <div class="work__tabs" role="group" aria-label="Filter by brand">
+          <div class="work__tabs" role="group" aria-label="${L.ariaBrand}">
 ${brandTabs}
           </div>
-          <div class="work__tabs" role="group" aria-label="Filter by finish">
+          <div class="work__tabs" role="group" aria-label="${L.ariaFinish}">
 ${finishTabs}
           </div>
         </div>
 
         <ul class="films-grid" id="films-grid" role="list">
-${films.map(card).join("\n")}
+${films.map((x) => card(x, L)).join("\n")}
         </ul>
-        <p class="films-empty" id="films-empty" hidden>Nothing matches that. Try a shorter word, or the film code on its own.</p>
+        <p class="films-empty" id="films-empty" hidden>${L.empty}</p>
 
-        <p class="sp-prose films-note">Want to see a color on your own body style instead of a flat swatch? The <a href="/#visualizer">visualizer</a> puts the popular finishes on the car. Availability changes: a color is confirmed when the roll is in hand, not when it is picked on a screen.</p>
+        <p class="sp-prose films-note">${L.note2}</p>
       </div>
     </section>
 
     <section class="sp-section sp-cta" aria-labelledby="cta-h">
       <div class="wrap">
-        <h2 id="cta-h" class="section__h">Found the one<span class="dot">?</span></h2>
-        <p class="sp-prose">Send the car and the color. We confirm availability, inspect the paint and put the scope in writing before any film is ordered.</p>
+        <h2 id="cta-h" class="section__h">${L.ctaH}<span class="dot">?</span></h2>
+        <p class="sp-prose">${L.ctaP}</p>
         <div class="sp-hero__cta">
-          <a class="btn btn--solid" href="/#book">Request a vehicle review <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn--ghost" href="/work/">See finished builds</a>
+          <a class="btn btn--solid" href="/#book">${L.btn1} <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="/work/">${L.btn2}</a>
         </div>
       </div>
     </section>
@@ -179,9 +228,10 @@ ${films.map(card).join("\n")}
       "@context": "https://schema.org",
       "@type": "CollectionPage",
       "@id": url + "#catalog",
-      name: "Vinyl wrap color catalog",
+      name: plain(L.ldName),
       url,
-      description: desc,
+      inLanguage: L.lang,
+      description: plain(desc),
       about: { "@id": ORIGIN + "/#business" },
       numberOfItems: films.length,
       keywords: brands.join(", "),
@@ -190,8 +240,8 @@ ${films.map(card).join("\n")}
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Zap Wrap Naples", item: ORIGIN + "/" },
-        { "@type": "ListItem", position: 2, name: "Film catalog", item: url },
+        { "@type": "ListItem", position: 1, name: "Zap Wrap Naples", item: L.lang === "es" ? ORIGIN + "/es/" : ORIGIN + "/" },
+        { "@type": "ListItem", position: 2, name: plain(L.crumb), item: url },
       ],
     },
   ];
@@ -200,7 +250,7 @@ ${films.map(card).join("\n")}
     .map((o) => '  <script type="application/ld+json">\n  ' + JSON.stringify(o, null, 2).replace(/\n/g, "\n  ") + "\n  </script>\n")
     .join("");
 
-  return head + body + FOOTER + ld + '  <script src="/app.js?v=67" defer></script>\n</body>\n</html>\n';
+  return head + body + FOOTER + ld + '  <script src="/app.js?v=68" defer></script>\n</body>\n</html>\n';
 }
 
 const argv = process.argv.slice(2);
@@ -218,6 +268,11 @@ if (fs.existsSync(source)) {
 
 const shell = fs.readFileSync(path.join(ROOT, "chrome-delete-naples", "index.html"), "utf8");
 fs.mkdirSync(path.join(ROOT, "films"), { recursive: true });
-fs.writeFileSync(path.join(ROOT, "films", "index.html"), page(films, shell));
+fs.writeFileSync(path.join(ROOT, "films", "index.html"), withHreflang(page(films, shell, EN), EN.url, ES.url));
 const kb = (fs.statSync(path.join(ROOT, "films", "index.html")).size / 1024).toFixed(0);
 console.log(`films/index.html written (${films.length} colors, ${kb} KB)`);
+
+const esPage = toSpanish(page(films, shell, ES), loadDict().es, { enUrl: EN.url, esUrl: ES.url, title: ES.title, desc: ES.desc(films.length, [...new Set(films.map((x) => x.brand))].length) });
+fs.mkdirSync(path.join(ROOT, "es", "films"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "es", "films", "index.html"), esPage);
+console.log(`es/films/index.html written (${(esPage.length / 1024).toFixed(0)} KB)`);

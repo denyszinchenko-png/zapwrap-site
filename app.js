@@ -4,6 +4,31 @@
 (function () {
   "use strict";
 
+  /* "12 colors" on /films and in the catalog search follows the page language;
+     the Spanish twins are baked with lang="es" */
+  var COLOR_WORDS = (document.documentElement.lang || "en").slice(0, 2) === "es" ? ["color", "colores"] : ["color", "colors"];
+  function colorWord(n) { return n === 1 ? COLOR_WORDS[0] : COLOR_WORDS[1]; }
+  /* Search matches every word of the query, in any order, and understands the
+     Spanish words a visitor on /es/ is likely to type for a colour or finish.
+     Film names stay English (they are the manufacturers' names). */
+  var ES_WORDS = {
+    negro: "black", blanco: "white", rojo: "red", azul: "blue", verde: "green", gris: "gray", plata: "silver", plateado: "silver",
+    dorado: "gold", oro: "gold", morado: "purple", purpura: "purple", violeta: "purple", rosa: "pink", rosado: "pink", naranja: "orange",
+    amarillo: "yellow", marron: "brown", cafe: "brown", turquesa: "teal", bronce: "bronze", cobre: "copper", champan: "champagne",
+    satinado: "satin", satinada: "satin", mate: "matte", brillante: "gloss", brillo: "gloss", metalico: "metallic", metalica: "metallic",
+    perla: "pearl", perlado: "pearl", cromo: "chrome", cromado: "chrome", carbono: "carbon", camaleon: "shift", textura: "texture",
+    cepillado: "brushed", oscuro: "dark", claro: "light", medianoche: "midnight"
+  };
+  function searchTerms(query) {
+    var plain = String(query || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return plain.split(/[\s,]+/).filter(Boolean).map(function (w) { return ES_WORDS[w] || w; });
+  }
+  function matchesAll(haystack, terms) {
+    var h = String(haystack || "").toLowerCase();
+    for (var i = 0; i < terms.length; i++) { if (h.indexOf(terms[i]) === -1) return false; }
+    return true;
+  }
+
   /* ---- Consent-first analytics.
      Google Analytics and Meta are not requested until the visitor accepts.
      A local gtag queue is created so Consent Mode can default to denied, but
@@ -1076,7 +1101,7 @@
       var hits = films.filter(function (f) {
         return (!brand || f.brand === brand) &&
                (!finish || f.finish === finish) &&
-               (!term || (f.name + " " + f.code + " " + f.brand).toLowerCase().indexOf(term) !== -1);
+               (!term || matchesAll(f.name + " " + f.code + " " + f.brand + " " + (f.finish || ""), searchTerms(term)));
       });
       out.textContent = "";
       hits.slice(0, LIMIT).forEach(function (f) {
@@ -1101,7 +1126,7 @@
       });
       status.textContent = hits.length > LIMIT
         ? "Showing " + LIMIT + " of " + hits.length + " colors. Keep typing to narrow it down."
-        : hits.length + (hits.length === 1 ? " color" : " colors");
+        : hits.length + " " + colorWord(hits.length);
     };
 
     var load = function () {
@@ -1246,16 +1271,16 @@
 
     var apply = function (push) {
       var shown = 0;
-      var q = state.q.trim().toLowerCase();
+      var terms = searchTerms(state.q);
       for (var i = 0; i < cards.length; i++) {
         var card = cards[i];
         var ok = (state.brand === "all" || card.getAttribute("data-brand") === state.brand) &&
                  (state.finish === "all" || card.getAttribute("data-finish") === state.finish) &&
-                 (!q || card.getAttribute("data-find").indexOf(q) !== -1);
+                 (!terms.length || matchesAll(card.getAttribute("data-find") + " " + card.getAttribute("data-finish"), terms));
         card.hidden = !ok;
         if (ok) shown++;
       }
-      if (count) count.textContent = shown === 1 ? "1 color" : shown + " colors";
+      if (count) count.textContent = shown + " " + colorWord(shown);
       if (empty) empty.hidden = shown !== 0;
       if (push) sync();
     };

@@ -79,7 +79,7 @@
       <a class="nav__sub" href="/chrome-delete-naples/" data-i18n="nav.svc2">Quitar cromo</a>
       <a class="nav__sub" href="/fleet-wraps-naples/" data-i18n="nav.svc3">Flotas</a>
       <a href="#visualizer" data-i18n="nav.finishes">Visualizador</a>
-      <a class="nav__sub" href="/films/" data-i18n="nav.films">Todos los colores</a>
+      <a class="nav__sub" href="/es/films/" data-i18n="nav.films">Todos los colores</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
       <!-- Звонок и языки живут внутри одного компактного меню на всех экранах. -->
       <a class="nav__call" href="tel:+12394065533" data-i18n="nav.call">Llamar al estudio</a>
@@ -428,15 +428,15 @@
             <div class="allfilms__body">
               <div class="allfilms__row">
                 <input class="allfilms__input" id="allfilms-q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Nombre del color o c&oacute;digo" data-i18n-ph="allf.ph" aria-label="Search films by color name or code" />
-                <select class="allfilms__sel" id="allfilms-brand" aria-label="Brand"><option value="">All brands</option></select>
-                <select class="allfilms__sel" id="allfilms-finish" aria-label="Finish"><option value="">All finishes</option></select>
+                <select class="allfilms__sel" id="allfilms-brand" aria-label="Brand"><option value="" data-i18n="allf.brands">Todas las marcas</option></select>
+                <select class="allfilms__sel" id="allfilms-finish" aria-label="Finish"><option value="" data-i18n="allf.finishes">Todos los acabados</option></select>
               </div>
               <ul class="allfilms__results" id="allfilms-results" role="list"></ul>
               <p class="allfilms__status" id="allfilms-status" role="status" aria-live="polite" data-i18n="allf.start">Escribe algo, o elige una marca, y los colores aparecen aqu&iacute;.</p>
             </div>
           </details>
           <p class="viz-more">
-            <a class="btn btn--ghost" href="/visualizer/" data-i18n="viz.more">Abre el visualizador completo: todos los acabados y el cat&aacute;logo entero <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="/es/visualizer/" data-i18n="viz.more">Abre el visualizador completo: todos los acabados y el cat&aacute;logo entero <span aria-hidden="true">&rarr;</span></a>
           </p>
           <div class="filmpick__foot">
           <div class="film-selection" aria-live="polite" aria-atomic="true">
@@ -856,8 +856,8 @@
       </small>
       <small class="footer__svcs">
         <a href="/work/">Builds</a>
-        <a href="/films/">Color catalog</a>
-        <a href="/visualizer/">Visualizer</a>
+        <a href="/es/films/">Color catalog</a>
+        <a href="/es/visualizer/">Visualizer</a>
         <a href="/color-change-wrap-naples/">Color change wraps</a>
         <a href="/chrome-delete-naples/">Chrome delete</a>
         <a href="/fleet-wraps-naples/">Fleet wraps</a>
@@ -1361,7 +1361,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="/app.js?v=67" defer></script>
+  <script src="/app.js?v=68" defer></script>
   <script src="quote-form.js?v=2" defer></script>
 </body>
 </html>

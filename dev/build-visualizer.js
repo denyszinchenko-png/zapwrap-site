@@ -14,9 +14,13 @@
 const fs = require("fs");
 const path = require("path");
 
+const { loadDict } = require("./lib/i18n-tools");
+const { toSpanish, withHreflang } = require("./lib/es-shell");
+
 const ROOT = path.resolve(__dirname, "..");
 const ORIGIN = "https://zapwrapnaples.com";
 const URL = ORIGIN + "/visualizer/";
+const URL_ES = ORIGIN + "/es/visualizer/";
 
 const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 /* the catalog changes, so the number must come from the data, never from prose */
@@ -40,9 +44,36 @@ block = block
   .replace(/\n\s*<header class="visualizer__head">[\s\S]*?<\/header>/, "")
   .replace(/aria-labelledby="visualizer-h"/, 'aria-label="Wrap visualizer"');
 
-const title = "Car Wrap Color Visualizer | Zap Wrap Naples";
-const desc =
-  `Put any of ${filmCount} wrap colors on your car before booking. Pick the body, search films by name or code, tilt your phone to see color-shift films flip. Naples, FL.`;
+const EN = {
+  title: "Car Wrap Color Visualizer | Zap Wrap Naples",
+  desc: `Put any of ${filmCount} wrap colors on your car before booking. Pick the body, search films by name or code, tilt your phone to see color-shift films flip. Naples, FL.`,
+  crumb: "Visualizer",
+  h1: "Wrap color visualizer",
+  lead: "Pick the body closest to your car, then try finishes on it. Every swatch carries the real film code, and the whole catalog is one search away.",
+  note: "A screen is a preview, not a match. The color is confirmed against your own paint with a physical sample before anything is ordered.",
+  ctaH: "Found a color worth seeing in person", ctaMark: "?",
+  ctaP: "Send the car and the film you landed on. We confirm availability, inspect the paint and put the scope in writing before any material is ordered.",
+  btn1: "Request a vehicle review", btn2: "Browse the full color catalog",
+  ariaTool: "Wrap visualizer",
+  ldName: "Zap Wrap Naples car wrap color visualizer", lang: "en",
+  features: ["Preview wrap colors on a car body", `Search ${filmCount} films by colour name or film code`, "Filter by brand and finish", "Animated preview of colour-shift films"],
+};
+const ES = {
+  title: "Visualizador de colores para wrap | Zap Wrap Naples",
+  desc: `Prueba cualquiera de los ${filmCount} colores de vinilo en tu auto antes de reservar. Elige la carrocer&iacute;a, busca por nombre o c&oacute;digo e inclina el tel&eacute;fono para ver los color-shift. Naples, FL.`,
+  crumb: "Visualizador",
+  h1: "Visualizador de colores para tu wrap",
+  lead: "Elige la carrocer&iacute;a m&aacute;s parecida a tu auto y prueba acabados encima. Cada muestra lleva el c&oacute;digo real de la pel&iacute;cula y el cat&aacute;logo completo est&aacute; a una b&uacute;squeda de distancia.",
+  note: "Una pantalla es una vista previa, no una coincidencia exacta. El color se confirma sobre tu propia pintura con una muestra f&iacute;sica antes de pedir nada.",
+  ctaH: "&iquest;Encontraste un color que vale la pena ver en persona", ctaMark: "?",
+  ctaP: "Env&iacute;anos el auto y la pel&iacute;cula que elegiste. Confirmamos disponibilidad, inspeccionamos la pintura y dejamos el alcance por escrito antes de pedir material.",
+  btn1: "Solicitar revisi&oacute;n del veh&iacute;culo", btn2: "Ver el cat&aacute;logo completo de colores",
+  ariaTool: "Visualizador de wrap",
+  ldName: "Visualizador de colores para wrap de Zap Wrap Naples", lang: "es",
+  features: ["Vista previa de colores de vinilo sobre una carrocer&iacute;a", `B&uacute;squeda de ${filmCount} pel&iacute;culas por nombre de color o c&oacute;digo`, "Filtro por marca y acabado", "Vista animada de las pel&iacute;culas color-shift"],
+};
+const title = EN.title;
+const desc = EN.desc;
 
 const head = shell
   .slice(0, shell.indexOf('    <section class="sp-hero'))
@@ -55,20 +86,24 @@ const head = shell
   .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`)
   .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${desc}$2`);
 
+function render(L) {
+
 const footer = shell.slice(
   shell.indexOf('  <footer class="footer">'),
   shell.indexOf('  <script type="application/ld+json">')
 );
 
+const pageUrl = L.lang === "es" ? URL_ES : URL;
+const homeUrl = L.lang === "es" ? ORIGIN + "/es/" : ORIGIN + "/";
 const intro =
 `    <section class="sp-hero sp-hero--tight" aria-labelledby="sp-h">
       <div class="wrap">
         <nav class="sp-crumbs" aria-label="Breadcrumb">
-          <a href="/">Zap Wrap Naples</a><span class="sp-crumbs__sep" aria-hidden="true">/</span><span>Visualizer</span>
+          <a href="/">Zap Wrap Naples</a><span class="sp-crumbs__sep" aria-hidden="true">/</span><span>${L.crumb}</span>
         </nav>
-        <h1 id="sp-h" class="sp-hero__h">Wrap color visualizer<span class="dot">.</span></h1>
-        <p class="sp-hero__lead">Pick the body closest to your car, then try finishes on it. Every swatch carries the real film code, and the whole catalog is one search away. <strong class="sp-tag">No shortcuts.</strong></p>
-        <p class="sp-hero__note">A screen is a preview, not a match. The color is confirmed against your own paint with a physical sample before anything is ordered.</p>
+        <h1 id="sp-h" class="sp-hero__h">${L.h1}<span class="dot">.</span></h1>
+        <p class="sp-hero__lead">${L.lead} <strong class="sp-tag">No shortcuts.</strong></p>
+        <p class="sp-hero__note">${L.note}</p>
       </div>
     </section>
 
@@ -77,11 +112,11 @@ const intro =
 const outro =
 `    <section class="sp-section sp-cta" aria-labelledby="cta-h">
       <div class="wrap">
-        <h2 id="cta-h" class="section__h">Found a color worth seeing in person<span class="dot">?</span></h2>
-        <p class="sp-prose">Send the car and the film you landed on. We confirm availability, inspect the paint and put the scope in writing before any material is ordered.</p>
+        <h2 id="cta-h" class="section__h">${L.ctaH}<span class="dot">${L.ctaMark}</span></h2>
+        <p class="sp-prose">${L.ctaP}</p>
         <div class="sp-hero__cta">
-          <a class="btn btn--solid" href="/#book">Request a vehicle review <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn--ghost" href="/films/">Browse the full color catalog</a>
+          <a class="btn btn--solid" href="/#book">${L.btn1} <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="/films/">${L.btn2}</a>
         </div>
       </div>
     </section>
@@ -93,37 +128,46 @@ const ld = [
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "@id": URL + "#tool",
-    name: "Zap Wrap Naples car wrap color visualizer",
-    url: URL,
-    description: desc,
+    "@id": pageUrl + "#tool",
+    name: L.ldName,
+    url: pageUrl,
+    inLanguage: L.lang,
+    description: plain(L.desc),
     applicationCategory: "DesignApplication",
     operatingSystem: "Any browser",
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     provider: { "@id": ORIGIN + "/#business" },
-    featureList: [
-      "Preview wrap colors on a car body",
-      `Search ${filmCount} films by colour name or film code`,
-      "Filter by brand and finish",
-      "Animated preview of colour-shift films",
-    ],
+    featureList: L.features.map(plain),
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Zap Wrap Naples", item: ORIGIN + "/" },
-      { "@type": "ListItem", position: 2, name: "Visualizer", item: URL },
+      { "@type": "ListItem", position: 1, name: "Zap Wrap Naples", item: homeUrl },
+      { "@type": "ListItem", position: 2, name: L.crumb, item: pageUrl },
     ],
   },
 ].map((o) => '  <script type="application/ld+json">\n  ' + JSON.stringify(o, null, 2).replace(/\n/g, "\n  ") + "\n  </script>\n").join("");
 
-const page =
-  head + intro + block + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=67" defer></script>\n</body>\n</html>\n';
+const blockFor = L.lang === "es" ? block.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : block;
+return head + intro + blockFor + "\n\n" + outro + footer + ld +
+  '  <script src="/app.js?v=68" defer></script>\n</body>\n</html>\n';
+}
 
+/* schema wants plain text, the page wants entities */
+function plain(s) {
+  return String(s).replace(/&aacute;/g, "á").replace(/&eacute;/g, "é").replace(/&iacute;/g, "í").replace(/&oacute;/g, "ó")
+    .replace(/&uacute;/g, "ú").replace(/&ntilde;/g, "ñ").replace(/&iquest;/g, "¿").replace(/&amp;/g, "&");
+}
+
+const page = withHreflang(render(EN), URL, URL_ES);
 fs.mkdirSync(path.join(ROOT, "visualizer"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "visualizer", "index.html"), page);
 console.log(`visualizer/index.html written (${(page.length / 1024).toFixed(0)} KB, block ${(block.length / 1024).toFixed(0)} KB)`);
+
+const es = toSpanish(render(ES), loadDict().es, { enUrl: URL, esUrl: URL_ES, title: ES.title, desc: ES.desc });
+fs.mkdirSync(path.join(ROOT, "es", "visualizer"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "es", "visualizer", "index.html"), es);
+console.log(`es/visualizer/index.html written (${(es.length / 1024).toFixed(0)} KB)`);
