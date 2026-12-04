@@ -92,8 +92,8 @@ function page(films, shell) {
   );
   const url = `${ORIGIN}/films/`;
   const brands = [...new Set(films.map((f) => f.brand))].sort();
-  const title = "Vinyl Wrap Color Catalog | 3M, Avery, Hexis, KPMF, Oracal, TeckWrap, Vinyl Frog | Zap Wrap Naples";
-  const desc = `Search ${films.length} wrap colors by name, code or finish across ${brands.length} film brands installed at Zap Wrap Naples. Pick a color and the request form opens with it filled in.`;
+  const title = "Wrap Color Catalog Naples FL | 3M, Avery, KPMF, TeckWrap";
+  const desc = `Search ${films.length} wrap colors by name, code or finish across ${brands.length} brands we install in Naples, FL. Pick one and the request form opens with it filled in.`;
 
   const head = HEAD.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)

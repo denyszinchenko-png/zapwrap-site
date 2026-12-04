@@ -66,6 +66,14 @@ function title(p) {
   return film ? `${vehicleName(p)}: ${p.service} in ${film}` : `${vehicleName(p)}: ${p.service}`;
 }
 
+/* the <title> tag is read in a 60-character search snippet, so it drops the
+   model trim, the film code and the series number that the h1 keeps */
+function seoTitle(p) {
+  const vehicle = [p.year, p.make, p.model.split(" ").slice(0, 2).join(" ")].filter(Boolean).join(" ");
+  const film = [p.filmBrand ? p.filmBrand.split(" ")[0] : "", p.filmName].filter(Boolean).join(" ");
+  return `${vehicle} Wrap${film ? " in " + film : ""} | Zap Wrap Naples`;
+}
+
 function metaLine(p) {
   const bits = [`Service: ${p.service}`];
   if (p.turnaround) bits.push(`Turnaround: ${p.turnaround}`);
@@ -98,7 +106,7 @@ function specList(p) {
 function projectPage(p) {
   const url = `${ORIGIN}/work/${p.slug}/`;
   const t = title(p);
-  const desc = `${vehicleName(p)} ${p.service.toLowerCase()}${filmLabel(p) ? " in " + filmLabel(p) : ""}, installed at Zap Wrap Naples. Paint inspected first, panels off where a clean tucked edge demanded it.`;
+  const desc = `${p.service} on a ${vehicleName(p)}${filmLabel(p) ? " in " + filmLabel(p) : ""} at Zap Wrap Naples. Paint inspected first, panels off for tucked edges.`;
   const finishParam = encodeURIComponent(filmLabel(p) || "");
   const cta = `/?service=${p.serviceKey}${finishParam ? "&amp;film=" + finishParam : ""}#book`;
 
@@ -190,14 +198,14 @@ ${gallery}
     },
   ];
 
-  return head(t + " | Zap Wrap Naples", desc, url) + body + FOOTER + schema.map(ldjson).join("") + CLOSING;
+  return head(seoTitle(p), desc, url) + body + FOOTER + schema.map(ldjson).join("") + CLOSING;
 }
 
 function catalogPage(published) {
   const url = `${ORIGIN}/work/`;
   const t = "Wrap Builds and Case Studies | Zap Wrap Naples";
   const desc =
-    "Vinyl wrap builds installed at Zap Wrap Naples: vehicle, exact film, scope and turnaround on every job. Full color changes, chrome delete and commercial work in Naples, FL.";
+    "Vinyl wrap builds from Zap Wrap Naples: the vehicle, the exact film, scope and turnaround on every job. Color changes, chrome delete and commercial work.";
 
   const tabs = CATEGORIES.map(
     (c) =>

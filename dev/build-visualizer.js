@@ -40,9 +40,9 @@ block = block
   .replace(/\n\s*<header class="visualizer__head">[\s\S]*?<\/header>/, "")
   .replace(/aria-labelledby="visualizer-h"/, 'aria-label="Wrap visualizer"');
 
-const title = "Car Wrap Color Visualizer | See Any Film on Your Car | Zap Wrap Naples";
+const title = "Car Wrap Color Visualizer | Zap Wrap Naples";
 const desc =
-  `Put any of ${filmCount} wrap colors on your car before booking. Pick the body, search films by name or code, watch color-shift films sweep. Naples, FL vinyl studio.`;
+  `Put any of ${filmCount} wrap colors on your car before booking. Pick the body, search films by name or code, tilt your phone to see color-shift films flip. Naples, FL.`;
 
 const head = shell
   .slice(0, shell.indexOf('    <section class="sp-hero"'))
