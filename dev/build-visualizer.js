@@ -45,7 +45,7 @@ const desc =
   `Put any of ${filmCount} wrap colors on your car before booking. Pick the body, search films by name or code, tilt your phone to see color-shift films flip. Naples, FL.`;
 
 const head = shell
-  .slice(0, shell.indexOf('    <section class="sp-hero"'))
+  .slice(0, shell.indexOf('    <section class="sp-hero'))
   .replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
   .replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)
   .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${URL}$2`)

@@ -85,7 +85,7 @@ function card(f) {
 }
 
 function page(films, shell) {
-  const HEAD = shell.slice(0, shell.indexOf('    <section class="sp-hero"'));
+  const HEAD = shell.slice(0, shell.indexOf('    <section class="sp-hero'));
   const FOOTER = shell.slice(
     shell.indexOf('  <footer class="footer">'),
     shell.indexOf('  <script type="application/ld+json">')

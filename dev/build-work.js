@@ -26,7 +26,7 @@ const CATEGORIES = [
 ];
 
 const shell = fs.readFileSync(SHELL, "utf8");
-const HEAD = shell.slice(0, shell.indexOf('    <section class="sp-hero"'));
+const HEAD = shell.slice(0, shell.indexOf('    <section class="sp-hero'));
 const FOOTER = shell.slice(
   shell.indexOf('  <footer class="footer">'),
   shell.indexOf('  <script type="application/ld+json">')
@@ -309,4 +309,54 @@ for (const p of published) {
 }
 
 fs.writeFileSync(path.join(ROOT, "work", "index.html"), catalogPage(published));
+
+/* ---- "Recent builds" strip on the hand-authored service and area pages ----
+   Those pages are not build output, so the strip lives between two marker
+   comments and only that block is rewritten here. New builds appear on all
+   six pages the moment they are published; nothing is typed by hand. */
+const STRIP_PAGES = [
+  "color-change-wrap-naples", "chrome-delete-naples", "fleet-wraps-naples",
+  "car-wrap-bonita-springs", "car-wrap-marco-island", "car-wrap-fort-myers-cape-coral",
+];
+function strip(list) {
+  if (!list.length) return "";
+  const cards = list.slice(0, 3).map((p) => {
+    const first = p.photos[0];
+    return `          <li class="work__card reveal">
+            <a class="work__link" href="/work/${p.slug}/">
+              ${first ? picture(first, false) : ""}
+              <span class="work__meta">${p.service}${p.turnaround ? " &middot; " + p.turnaround : ""}</span>
+              <span class="work__title">${title(p)}</span>${list.length === 1 && p.summary ? `
+              <span class="work__sum">${esc(p.summary)}</span>` : ""}
+            </a>
+          </li>`;
+  }).join("\n");
+  return `
+    <section class="sp-section sp-recent${list.length === 1 ? " sp-recent--one" : ""}" aria-labelledby="recent-h">
+      <div class="wrap">
+        <div class="sp-recent__head">
+          <h2 id="recent-h" class="section__h">Recent builds<span class="dot">.</span></h2>
+          <a class="sp-recent__all" href="/work/">All builds <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="work__grid" role="list">
+${cards}
+        </ul>
+      </div>
+    </section>
+`;
+}
+const START = "<!-- recent-builds:start -->";
+const END = "<!-- recent-builds:end -->";
+let stripped = 0;
+for (const page of STRIP_PAGES) {
+  const file = path.join(ROOT, page, "index.html");
+  if (!fs.existsSync(file)) continue;
+  const html = fs.readFileSync(file, "utf8");
+  const a = html.indexOf(START);
+  const b = html.indexOf(END);
+  if (a === -1 || b === -1) continue;
+  const next = html.slice(0, a + START.length) + strip(published) + "    " + html.slice(b);
+  if (next !== html) { fs.writeFileSync(file, next); stripped++; }
+}
+console.log(`recent builds strip refreshed on ${stripped} page(s)`);
 console.log(`work/index.html written (${published.length} published, ${data.projects.length - published.length} waiting on photos)`);
