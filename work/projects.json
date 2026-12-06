@@ -57,7 +57,7 @@
     {
       "slug": "tesla-cybertruck-lizard-grey-wrap-naples",
       "published": true,
-      "year": null,
+      "year": 2026,
       "make": "Tesla",
       "model": "Cybertruck",
       "service": "Full color change",
@@ -76,8 +76,8 @@
         "Black trim and bumpers left factory for contrast"
       ],
       "addOn": "",
-      "turnaround": "",
-      "clientCity": "",
+      "turnaround": "2 working days",
+      "clientCity": "Naples",
       "summary": "A Cybertruck is all flat panels and long straight edges, so there is nowhere for a wrap to hide. This one went from factory stainless to TeckWrap Lizard Grey, a muted sage in Super Matte, with every seam running along the body creases and the black trim left as the frame.",
       "photos": [
         {
@@ -149,7 +149,7 @@
       "slug": "mercedes-sprinter-rosa-laura-medical-clinic-wrap-naples",
       "published": true,
       "photoDir": "work/sprinter-rosa-laura",
-      "year": null,
+      "year": 2026,
       "make": "Mercedes-Benz",
       "model": "Sprinter high roof",
       "service": "Commercial wrap",
@@ -162,14 +162,15 @@
       "filmCode": "",
       "originalFinish": "",
       "scope": [
+        "Installation only: the design and the printed, laminated film were supplied by the client's print shop",
         "Full printed wrap on a high-roof Sprinter: both sides, rear doors, hood and the band above the windshield",
         "Graphics aligned across door gaps and body ribs",
         "Phone number and services readable from both lanes"
       ],
       "addOn": "",
-      "turnaround": "",
+      "turnaround": "3 working days",
       "clientCity": "Naples",
-      "summary": "A high-roof Sprinter for Rosa Laura Medical Clinic in Naples: full printed wrap on both sides, the rear doors, the hood and the band above the windshield. The hard part on a van this size is keeping the waves and the lettering straight across door gaps and body ribs, which is where the hours go.",
+      "summary": "A high-roof Sprinter for Rosa Laura Medical Clinic in Naples. The design and the printed film came from the client's print shop; our job was the installation: both sides, the rear doors, the hood and the band above the windshield in three working days. The hard part on a van this size is keeping the waves and the lettering straight across door gaps and body ribs, which is where the hours go.",
       "photos": [
         {
           "file": "sprinter-front34",
@@ -192,9 +193,9 @@
           "alt": "Rosa Laura Medical Clinic Sprinter van wrap by Zap Wrap Naples FL, head-on view of the wrapped hood"
         }
       ],
-      "title": "Mercedes Sprinter: full printed wrap for Rosa Laura Medical Clinic",
+      "title": "2026 Mercedes Sprinter: printed wrap install for Rosa Laura Medical Clinic",
       "seoTitle": "Sprinter Van Wrap for Rosa Laura Clinic | Zap Wrap Naples",
-      "desc": "Full printed wrap on a high-roof Mercedes Sprinter for Rosa Laura Medical Clinic, installed at Zap Wrap Naples. Graphics kept straight across door gaps and ribs."
+      "desc": "Printed wrap installed on a high-roof Mercedes Sprinter for Rosa Laura Medical Clinic at Zap Wrap Naples. Client-supplied print, three working days, graphics straight across every gap."
     }
   ]
 }
