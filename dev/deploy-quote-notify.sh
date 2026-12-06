@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ENV="$HOME/.zapwrap/zapwrap-secrets.env"
-get() { grep "^$1=" "$ENV" | head -1 | cut -d= -f2- | sed "s/^['\"]//; s/['\"]$//"; }
+get() { (grep "^$1=" "$ENV" || true) | head -1 | cut -d= -f2- | sed "s/^['\"]//; s/['\"]$//"; }
 REF="$(get SUPABASE_PROJECT_REF)"; TOKEN="$(get TELEGRAM_BOT_TOKEN)"; CHAT="$(get TELEGRAM_CHAT_ID)"
 DBPW="$(get SUPABASE_DB_PASSWORD)"; SECRET="$(get ZW_WEBHOOK_SECRET)"
 if [ -z "$SECRET" ]; then
