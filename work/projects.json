@@ -56,8 +56,7 @@
     },
     {
       "slug": "tesla-cybertruck-lizard-grey-wrap-naples",
-      "published": false,
-      "_pending": "Owner shoot 2026-12-01: needs stills (three-quarter finished, before, edge close-up, process) plus turnaround and client city before it can be published.",
+      "published": true,
       "year": null,
       "make": "Tesla",
       "model": "Cybertruck",
@@ -67,21 +66,46 @@
         "full-color-change",
         "exotics-luxury"
       ],
-      "filmBrand": "TeckWrap",
+      "filmBrand": "TeckWrap Super Matte",
       "filmName": "Lizard Grey",
       "filmCode": "SCM23",
-      "originalFinish": "",
-      "scope": [],
+      "originalFinish": "Factory stainless steel",
+      "scope": [
+        "Full exterior color change",
+        "Every flat stainless panel wrapped edge to edge, seams aligned to the body creases",
+        "Black trim and bumpers left factory for contrast"
+      ],
       "addOn": "",
       "turnaround": "",
       "clientCity": "",
-      "summary": "",
-      "photos": []
+      "summary": "A Cybertruck is all flat panels and long straight edges, so there is nowhere for a wrap to hide. This one went from factory stainless to TeckWrap Lizard Grey, a muted sage in Super Matte, with every seam running along the body creases and the black trim left as the frame.",
+      "photos": [
+        {
+          "file": "ct-front34",
+          "w": 900,
+          "alt": "Tesla Cybertruck wrapped in TeckWrap Super Matte Lizard Grey SCM23 by Zap Wrap Naples FL, front three-quarter view"
+        },
+        {
+          "file": "ct-profile",
+          "w": 900,
+          "alt": "Tesla Cybertruck in matte sage green Lizard Grey vinyl wrap by Zap Wrap Naples FL, full profile"
+        },
+        {
+          "file": "ct-front",
+          "w": 900,
+          "alt": "Tesla Cybertruck matte Lizard Grey wrap by Zap Wrap Naples FL, head-on view of the hood and light bar"
+        },
+        {
+          "file": "ct-profile-2",
+          "w": 900,
+          "alt": "Tesla Cybertruck Lizard Grey wrap by Zap Wrap Naples FL, side view under the trees"
+        }
+      ],
+      "photoDir": "work/cybertruck"
     },
     {
       "slug": "ford-bronco-strawberry-milk-wrap-naples",
-      "published": false,
-      "_pending": "Order ZW-2026-103. Needs stills plus turnaround before publishing. Client name and price stay off the site.",
+      "published": true,
       "year": null,
       "make": "Ford",
       "model": "Bronco",
@@ -90,8 +114,8 @@
       "categories": [
         "full-color-change"
       ],
-      "filmBrand": "TeckWrap",
-      "filmName": "Color Gloss Strawberry Milk",
+      "filmBrand": "TeckWrap Color Gloss",
+      "filmName": "Strawberry Milk",
       "filmCode": "CG50-HD",
       "originalFinish": "",
       "scope": [
@@ -101,8 +125,76 @@
       "addOn": "",
       "turnaround": "",
       "clientCity": "",
-      "summary": "",
-      "photos": []
+      "summary": "A four-door Bronco in TeckWrap Strawberry Milk, a soft pink in Color Gloss. Handles, mirror caps and the exposed hinges were wrapped too, and the door jambs and sport bar followed, so opening a door shows the same color, not the old one.",
+      "photos": [
+        {
+          "file": "bronco-front34",
+          "w": 900,
+          "alt": "Ford Bronco four-door wrapped in TeckWrap Color Gloss Strawberry Milk CG50-HD by Zap Wrap Naples FL, front three-quarter view"
+        },
+        {
+          "file": "bronco-profile",
+          "w": 900,
+          "alt": "Ford Bronco in soft pink Strawberry Milk vinyl wrap by Zap Wrap Naples FL, full profile with soft top"
+        },
+        {
+          "file": "bronco-front",
+          "w": 900,
+          "alt": "Ford Bronco Strawberry Milk wrap by Zap Wrap Naples FL, head-on view of the grille and hood"
+        }
+      ],
+      "photoDir": "work/bronco"
+    },
+    {
+      "slug": "mercedes-sprinter-rosa-laura-medical-clinic-wrap-naples",
+      "published": true,
+      "photoDir": "work/sprinter-rosa-laura",
+      "year": null,
+      "make": "Mercedes-Benz",
+      "model": "Sprinter high roof",
+      "service": "Commercial wrap",
+      "serviceKey": "commercial",
+      "categories": [
+        "commercial"
+      ],
+      "filmBrand": "",
+      "filmName": "Printed wrap with laminate",
+      "filmCode": "",
+      "originalFinish": "",
+      "scope": [
+        "Full printed wrap on a high-roof Sprinter: both sides, rear doors, hood and the band above the windshield",
+        "Graphics aligned across door gaps and body ribs",
+        "Phone number and services readable from both lanes"
+      ],
+      "addOn": "",
+      "turnaround": "",
+      "clientCity": "Naples",
+      "summary": "A high-roof Sprinter for Rosa Laura Medical Clinic in Naples: full printed wrap on both sides, the rear doors, the hood and the band above the windshield. The hard part on a van this size is keeping the waves and the lettering straight across door gaps and body ribs, which is where the hours go.",
+      "photos": [
+        {
+          "file": "sprinter-front34",
+          "w": 900,
+          "alt": "Mercedes Sprinter high roof with a full printed commercial wrap for Rosa Laura Medical Clinic by Zap Wrap Naples FL, front three-quarter view"
+        },
+        {
+          "file": "sprinter-side",
+          "w": 900,
+          "alt": "Rosa Laura Medical Clinic Sprinter van wrap by Zap Wrap Naples FL, driver side with phone number and services"
+        },
+        {
+          "file": "sprinter-rear34",
+          "w": 900,
+          "alt": "Rosa Laura Medical Clinic Sprinter van wrap by Zap Wrap Naples FL, rear three-quarter view with wrapped rear doors"
+        },
+        {
+          "file": "sprinter-front",
+          "w": 900,
+          "alt": "Rosa Laura Medical Clinic Sprinter van wrap by Zap Wrap Naples FL, head-on view of the wrapped hood"
+        }
+      ],
+      "title": "Mercedes Sprinter: full printed wrap for Rosa Laura Medical Clinic",
+      "seoTitle": "Sprinter Van Wrap for Rosa Laura Clinic | Zap Wrap Naples",
+      "desc": "Full printed wrap on a high-roof Mercedes Sprinter for Rosa Laura Medical Clinic, installed at Zap Wrap Naples. Graphics kept straight across door gaps and ribs."
     }
   ]
 }

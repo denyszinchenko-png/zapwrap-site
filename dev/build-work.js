@@ -62,6 +62,7 @@ function filmLabel(p) {
 }
 
 function title(p) {
+  if (p.title) return p.title;   // a commercial job reads better written by hand
   const film = filmLabel(p);
   return film ? `${vehicleName(p)}: ${p.service} in ${film}` : `${vehicleName(p)}: ${p.service}`;
 }
@@ -69,9 +70,10 @@ function title(p) {
 /* the <title> tag is read in a 60-character search snippet, so it drops the
    model trim, the film code and the series number that the h1 keeps */
 function seoTitle(p) {
+  if (p.seoTitle) return p.seoTitle;
   const vehicle = [p.year, p.make, p.model.split(" ").slice(0, 2).join(" ")].filter(Boolean).join(" ");
   const film = [p.filmBrand ? p.filmBrand.split(" ")[0] : "", p.filmName].filter(Boolean).join(" ");
-  return `${vehicle} Wrap${film ? " in " + film : ""} | Zap Wrap Naples`;
+  return film ? `${vehicle} in ${film} | Zap Wrap Naples` : `${vehicle} Wrap | Zap Wrap Naples`;
 }
 
 function metaLine(p) {
@@ -82,8 +84,11 @@ function metaLine(p) {
   return bits.join(" &middot; ");
 }
 
-function picture(photo, eager) {
-  const base = `/assets/x6/${photo.file}`;
+/* photos live in assets/<photoDir>/; the X6 predates the work/ folder */
+function photoDir(p) { return p.photoDir || "x6"; }
+
+function picture(photo, eager, p) {
+  const base = `/assets/${photoDir(p)}/${photo.file}`;
   const small = photo.w ? `${base}-w${photo.w}.webp` : `${base}.webp`;
   return `<img class="build__shot" src="${small}" alt="${esc(photo.alt)}" width="1200" height="800" loading="${eager ? "eager" : "lazy"}" ${eager ? 'fetchpriority="high"' : ""} decoding="async" />`;
 }
@@ -106,12 +111,12 @@ function specList(p) {
 function projectPage(p) {
   const url = `${ORIGIN}/work/${p.slug}/`;
   const t = title(p);
-  const desc = `${p.service} on a ${vehicleName(p)}${filmLabel(p) ? " in " + filmLabel(p) : ""} at Zap Wrap Naples. Paint inspected first, panels off for tucked edges.`;
+  const desc = p.desc || `${p.service} on a ${vehicleName(p)}${filmLabel(p) ? " in " + filmLabel(p) : ""} at Zap Wrap Naples. Paint inspected first, panels off for tucked edges.`;
   const finishParam = encodeURIComponent(filmLabel(p) || "");
   const cta = `/?service=${p.serviceKey}${finishParam ? "&amp;film=" + finishParam : ""}#book`;
 
   const gallery = (p.photos || [])
-    .map((photo, i) => `          <figure class="build__fig">${picture(photo, i === 0)}</figure>`)
+    .map((photo, i) => `          <figure class="build__fig">${picture(photo, i === 0, p)}</figure>`)
     .join("\n");
 
   const body =
@@ -185,7 +190,7 @@ ${gallery}
           addressCountry: "US",
         },
       },
-      image: (p.photos || []).map((ph) => `${ORIGIN}/assets/x6/${ph.file}.webp`),
+      image: (p.photos || []).map((ph) => `${ORIGIN}/assets/${photoDir(p)}/${ph.file}.webp`),
     },
     {
       "@context": "https://schema.org",
@@ -217,7 +222,7 @@ function catalogPage(published) {
       const first = p.photos[0];
       return `          <li class="work__card reveal" data-cats="${p.categories.join(" ")}">
             <a class="work__link" href="/work/${p.slug}/">
-              ${first ? picture(first, false) : ""}
+              ${first ? picture(first, false, p) : ""}
               <span class="work__meta">${p.service}${p.turnaround ? " &middot; " + p.turnaround : ""}</span>
               <span class="work__title">${title(p)}</span>
             </a>
@@ -324,7 +329,7 @@ function strip(list) {
     const first = p.photos[0];
     return `          <li class="work__card reveal">
             <a class="work__link" href="/work/${p.slug}/">
-              ${first ? picture(first, false) : ""}
+              ${first ? picture(first, false, p) : ""}
               <span class="work__meta">${p.service}${p.turnaround ? " &middot; " + p.turnaround : ""}</span>
               <span class="work__title">${title(p)}</span>${list.length === 1 && p.summary ? `
               <span class="work__sum">${esc(p.summary)}</span>` : ""}

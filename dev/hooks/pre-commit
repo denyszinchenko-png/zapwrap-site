@@ -12,7 +12,7 @@ set -e
 cd "$(git rev-parse --show-toplevel)"
 
 staged="$(git diff --cached --name-only)"
-src_re='^(index\.html|i18n\.js|dev/build-i18n\.js)$'
+src_re='^(index\.html|i18n\.js|dev/build-i18n\.js|work/projects\.json)$'
 gen_re='^((es|ru|uk|he)/index\.html|sitemap\.xml)$'
 tool_gen_re='^es/(visualizer|films)/index\.html$'
 tool_src_re='^(index\.html|i18n\.js|dev/build-(visualizer|films|i18n)\.js|dev/lib/.*\.js|chrome-delete-naples/index\.html|data/films\.json)$'
