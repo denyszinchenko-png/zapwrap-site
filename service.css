@@ -198,13 +198,13 @@
 }
 .work__note { margin-top: 1.6rem; }
 
-.build__gallery { display: grid; gap: 0.9rem; }
+.work__gallery { display: grid; gap: 0.9rem; }
 @media (min-width: 760px) {
-  .build__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .build__fig:first-child { grid-column: 1 / -1; }
+  .work__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work__fig:first-child { grid-column: 1 / -1; }
 }
-.build__fig { margin: 0; }
-.build__shot { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+.work__fig { margin: 0; }
+.work__shot { width: 100%; height: auto; aspect-ratio: auto; object-fit: initial; display: block; border: 1px solid var(--line); }
 
 .specs { display: grid; gap: 0; margin: 0; }
 .specs__row {

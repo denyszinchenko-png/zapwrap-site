@@ -90,7 +90,7 @@ function photoDir(p) { return p.photoDir || "x6"; }
 function picture(photo, eager, p) {
   const base = `/assets/${photoDir(p)}/${photo.file}`;
   const small = photo.w ? `${base}-w${photo.w}.webp` : `${base}.webp`;
-  return `<img class="build__shot" src="${small}" alt="${esc(photo.alt)}" width="1200" height="800" loading="${eager ? "eager" : "lazy"}" ${eager ? 'fetchpriority="high"' : ""} decoding="async" />`;
+  return `<img class="work__shot" src="${small}" alt="${esc(photo.alt)}" width="1200" height="800" loading="${eager ? "eager" : "lazy"}" ${eager ? 'fetchpriority="high"' : ""} decoding="async" />`;
 }
 
 function specList(p) {
@@ -116,7 +116,7 @@ function projectPage(p) {
   const cta = `/?service=${p.serviceKey}${finishParam ? "&amp;film=" + finishParam : ""}#book`;
 
   const gallery = (p.photos || [])
-    .map((photo, i) => `          <figure class="build__fig">${picture(photo, i === 0, p)}</figure>`)
+    .map((photo, i) => `          <figure class="work__fig">${picture(photo, i === 0, p)}</figure>`)
     .join("\n");
 
   const body =
@@ -134,7 +134,7 @@ function projectPage(p) {
     <section class="sp-section" aria-labelledby="shots-h">
       <div class="wrap">
         <h2 id="shots-h" class="section__h">The car<span class="dot">.</span></h2>
-        <div class="build__gallery">
+        <div class="work__gallery">
 ${gallery}
         </div>
       </div>
