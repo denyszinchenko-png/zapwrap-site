@@ -106,7 +106,7 @@
     {
       "slug": "ford-bronco-strawberry-milk-wrap-naples",
       "published": true,
-      "year": null,
+      "year": 2026,
       "make": "Ford",
       "model": "Bronco",
       "service": "Full color change",
@@ -119,13 +119,14 @@
       "filmCode": "CG50-HD",
       "originalFinish": "",
       "scope": [
-        "Full exterior color change including handles, mirror caps and hinges",
-        "Interior door jambs and sport bar"
+        "Full exterior color change including handles, mirror caps and exposed hinges",
+        "Interior surfaces wrapped as well: door jambs, sport bar and the painted panels you see with a door open, so inside and outside read as one color",
+        "Eight working days, most of them on the inside work"
       ],
       "addOn": "",
-      "turnaround": "",
+      "turnaround": "8 working days",
       "clientCity": "",
-      "summary": "A four-door Bronco in TeckWrap Strawberry Milk, a soft pink in Color Gloss. Handles, mirror caps and the exposed hinges were wrapped too, and the door jambs and sport bar followed, so opening a door shows the same color, not the old one.",
+      "summary": "A 2026 four-door Bronco in TeckWrap Strawberry Milk, a soft pink in Color Gloss. The outside was the easy part. The client wanted the color to match with the doors open, so the jambs, the sport bar and the painted interior panels were wrapped too. That inside work is where most of the eight working days went, and it is why nothing of the old color shows anywhere you look.",
       "photos": [
         {
           "file": "bronco-front34",
@@ -143,7 +144,8 @@
           "alt": "Ford Bronco Strawberry Milk wrap by Zap Wrap Naples FL, head-on view of the grille and hood"
         }
       ],
-      "photoDir": "work/bronco"
+      "photoDir": "work/bronco",
+      "desc": "2026 Ford Bronco full color change in TeckWrap Color Gloss Strawberry Milk at Zap Wrap Naples. Interior panels wrapped to match, eight working days."
     },
     {
       "slug": "mercedes-sprinter-rosa-laura-medical-clinic-wrap-naples",
