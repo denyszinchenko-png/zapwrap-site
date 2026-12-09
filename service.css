@@ -59,6 +59,13 @@
 }
 .sp-hero__note { margin-top: 1.2rem; color: var(--muted); font-size: 0.95rem; }
 
+/* Tool pages (/visualizer/): the intro is a label, the tool is the page.
+   Kept short so the car lands on the first screen. */
+.sp-hero--tight { padding: clamp(1rem, 0.6rem + 1.6vw, 1.75rem) 0 clamp(0.9rem, 0.6rem + 1.2vw, 1.5rem); }
+.sp-hero--tight .sp-crumbs { margin-bottom: 0.6rem; font-size: 0.85rem; }
+.sp-hero--tight .sp-hero__h { font-size: clamp(1.55rem, 1.1rem + 2vw, 2.6rem); max-width: none; }
+.sp-hero--tight .sp-hero__lead { margin-top: 0.6rem; max-width: 70ch; font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.08rem); }
+
 .sp-intro {
   max-width: 68ch;
   margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);

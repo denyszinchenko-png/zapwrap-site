@@ -38,7 +38,7 @@ let block = home.slice(start, end).trimEnd();
 block = block
   /* the block is lifted to a subdirectory, so relative asset paths break */
   .replace(/(src|srcset)="assets\//g, '$1="/assets/')
-  .replace(/ visualizer--teaser/g, "")
+  .replace(/ visualizer--teaser/g, " visualizer--page")
   .replace(/\n\s*<p class="viz-more">[\s\S]*?<\/p>/g, "")
   /* the page has its own h1 and lead, so the section header would say it twice */
   .replace(/\n\s*<header class="visualizer__head">[\s\S]*?<\/header>/, "")
@@ -49,7 +49,7 @@ const EN = {
   desc: `Put any of ${filmCount} wrap colors on your car before booking. Pick the body, search films by name or code, tilt your phone to see color-shift films flip. Naples, FL.`,
   crumb: "Visualizer",
   h1: "Wrap color visualizer",
-  lead: "Pick the body closest to your car, then try finishes on it. Every swatch carries the real film code, and the whole catalog is one search away.",
+  lead: "Pick the body closest to your car and try films on it. Every swatch carries the real film code.",
   note: "A screen is a preview, not a match. The color is confirmed against your own paint with a physical sample before anything is ordered.",
   ctaH: "Found a color worth seeing in person", ctaMark: "?",
   ctaP: "Send the car and the film you landed on. We confirm availability, inspect the paint and put the scope in writing before any material is ordered.",
@@ -63,7 +63,7 @@ const ES = {
   desc: `Prueba cualquiera de los ${filmCount} colores de vinilo en tu auto antes de reservar. Elige la carrocer&iacute;a, busca por nombre o c&oacute;digo e inclina el tel&eacute;fono para ver los color-shift. Naples, FL.`,
   crumb: "Visualizador",
   h1: "Visualizador de colores para tu wrap",
-  lead: "Elige la carrocer&iacute;a m&aacute;s parecida a tu auto y prueba acabados encima. Cada muestra lleva el c&oacute;digo real de la pel&iacute;cula y el cat&aacute;logo completo est&aacute; a una b&uacute;squeda de distancia.",
+  lead: "Elige la carrocer&iacute;a m&aacute;s parecida a tu auto y prueba pel&iacute;culas encima. Cada muestra lleva el c&oacute;digo real de la pel&iacute;cula.",
   note: "Una pantalla es una vista previa, no una coincidencia exacta. El color se confirma sobre tu propia pintura con una muestra f&iacute;sica antes de pedir nada.",
   ctaH: "&iquest;Encontraste un color que vale la pena ver en persona", ctaMark: "?",
   ctaP: "Env&iacute;anos el auto y la pel&iacute;cula que elegiste. Confirmamos disponibilidad, inspeccionamos la pintura y dejamos el alcance por escrito antes de pedir material.",
@@ -103,7 +103,6 @@ const intro =
         </nav>
         <h1 id="sp-h" class="sp-hero__h">${L.h1}<span class="dot">.</span></h1>
         <p class="sp-hero__lead">${L.lead} <strong class="sp-tag">No shortcuts.</strong></p>
-        <p class="sp-hero__note">${L.note}</p>
       </div>
     </section>
 
@@ -151,7 +150,11 @@ const ld = [
   },
 ].map((o) => '  <script type="application/ld+json">\n  ' + JSON.stringify(o, null, 2).replace(/\n/g, "\n  ") + "\n  </script>\n").join("");
 
-const blockFor = L.lang === "es" ? block.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : block;
+/* the preview disclaimer sits right under the tool: the car owns the first screen */
+const tail = "      </div>\n    </section>";
+if (!block.endsWith(tail)) throw new Error("visualizer block no longer ends with the expected closing tags");
+const noted = block.slice(0, -tail.length) + `        <p class="viz-note">${L.note}</p>\n` + tail;
+const blockFor = L.lang === "es" ? noted.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : noted;
 return head + intro + blockFor + "\n\n" + outro + footer + ld +
   '  <script src="/app.js?v=68" defer></script>\n</body>\n</html>\n';
 }

@@ -1580,6 +1580,41 @@ p { text-wrap: pretty; }
   .film-selection { grid-template-columns: auto minmax(0, 1fr); }
   .film-selection__effect { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* ---- The visualizer on its own page (/visualizer/) ----
+   The car is the page: it starts right under the short intro, and on a phone
+   it stays pinned under the nav while the films scroll, so every tap on a
+   swatch is seen on the car and not guessed. overflow: clip on .visualizer
+   does not create a scroll container, so sticky still tracks the viewport. */
+.visualizer--page {
+  --viz-stick-top: 4.9rem;
+  margin-top: 0;
+  padding: clamp(1rem, 0.6rem + 1.6vw, 2rem) 0 clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+.visualizer--page .visualizer__workspace { margin-top: 0; }
+@media (min-width: 961px) {
+  /* beside the tall picker the car would centre itself half a screen down */
+  .visualizer--page .visualizer__workspace > .car { align-self: start; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+}
+.viz-note {
+  max-width: 70ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+@media (max-width: 720px) and (min-height: 560px), (min-width: 721px) and (max-width: 960px) and (min-height: 900px) {
+  .visualizer--page .visualizer__workspace > .car {
+    position: sticky;
+    top: var(--viz-stick-top);
+    z-index: 5;
+    margin: -0.75rem -0.75rem 0;
+    padding: 0.75rem 0.75rem 0.5rem;
+    background: oklch(0.11 0 0);
+    border-bottom: 1px solid var(--line);
+    border-radius: 18px 18px 0 0;
+  }
+}
 @media (max-width: 420px) {
   .films.is-tabbed .films__tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .films.is-tabbed .films__tab { min-height: 44px; }
@@ -2955,9 +2990,11 @@ button.btn--ghost { background: transparent; }
   :lang(ru) .hero__h,
   :lang(uk) .hero__h { font-size: clamp(2.1rem, 9.5vw, 2.7rem); }
   .footer__legal { gap: 0.7rem 1.2rem; }
-  .consent { gap: 0.6rem; padding: 0.85rem 0.95rem; }
+  /* compact on phones: the notice must not hide a third of the screen */
+  .consent { gap: 0.5rem; padding: 0.65rem 0.8rem; width: calc(100vw - 1rem); bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  .consent__text { font-size: 0.74rem; line-height: 1.35; }
   .consent__btns { width: 100%; margin-left: 0; }
-  .consent__btn { flex: 1 1 auto; }
+  .consent__btn { flex: 1 1 auto; min-height: 44px; padding-block: 0.4rem; }
 }
 
 /* ============================================================
