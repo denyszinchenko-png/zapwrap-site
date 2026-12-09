@@ -46,6 +46,21 @@ export function waGreeting(r: QuoteRecord): string {
   return `${hi}this is Denys from Zap Wrap Naples. Got your request${car ? " for the " + car : ""}. When is a good time to take a look at the car?`;
 }
 
+/* Where the request came from, in words the owner reads at a glance. Any
+   Google click id (gclid, or gbraid / wbraid from iOS) means a paid click; the
+   id itself stays in the database row and is not printed. Mirrors
+   zwSourceLabel in app.js. */
+const ADS_SOURCE = "Google Ads (реклама)";
+const SOURCE_MAX = 80;
+
+export function sourceLabel(c: Record<string, string> | undefined): string {
+  if (!c) return "";
+  if (c.gclid || c.gbraid || c.wbraid) return ADS_SOURCE;
+  if (!c.utm_source) return "";
+  const label = c.utm_medium ? `${c.utm_source} / ${c.utm_medium}` : c.utm_source;
+  return label.slice(0, SOURCE_MAX);
+}
+
 export function messageText(r: QuoteRecord, shots: number): string {
   const v = (s: string | undefined, dash = "-") => (s && s.trim() ? s.trim() : dash);
   const pref = r.preferred_contact ? PREF[r.preferred_contact] || r.preferred_contact : "";
@@ -61,8 +76,8 @@ export function messageText(r: QuoteRecord, shots: number): string {
     `Фото: ${shots}`,
   ];
   if (r.notes && r.notes.trim()) lines.push("", `Комментарий: ${r.notes.trim()}`);
-  const c = r.campaign || {};
-  if (c.utm_source || c.gclid) lines.push(`Источник: ${JSON.stringify(c)}`);
+  const source = sourceLabel(r.campaign);
+  if (source) lines.push(`Источник: ${source}`);
   if (r.page && r.page !== "/") lines.push(`Страница: ${r.page}`);
   return lines.join("\n");
 }

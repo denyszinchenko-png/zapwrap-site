@@ -4,6 +4,80 @@
 (function () {
   "use strict";
 
+  /* ---- Where a quote request came from.
+     A visitor who lands from an ad on one page and writes from another would
+     lose the click id, so the landing parameters are kept for this tab only
+     (sessionStorage: no cookie, gone when the tab closes). Nothing is sent
+     anywhere until the visitor submits a request or opens WhatsApp themselves.
+     The block between the markers is pure and is run as-is by
+     dev/tests/attribution.test.mjs. ---- */
+  /* zw-attr:start */
+  var ZW_ATTR_FIELDS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid"];
+  var ZW_ATTR_MAX = 200;
+  var ZW_ADS_LABEL = "Google Ads";
+  var ZW_WA_NOTE = "(found you on Google)";
+  var ZW_WA_OPENER = "Hi! ";
+
+  function zwPickAttribution(search) {
+    var out = {};
+    var params;
+    try { params = new URLSearchParams(search || ""); } catch (err) { return out; }
+    ZW_ATTR_FIELDS.forEach(function (key) {
+      var val = (params.get(key) || "").trim();
+      if (val) out[key] = val.slice(0, ZW_ATTR_MAX);
+    });
+    return out;
+  }
+
+  // A fresh campaign link on this URL wins; otherwise what the visitor landed with.
+  function zwResolveAttribution(current, storedJson) {
+    if (current && Object.keys(current).length) return current;
+    var parsed;
+    try { parsed = JSON.parse(storedJson || "null"); } catch (err) { return {}; }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    var out = {};
+    ZW_ATTR_FIELDS.forEach(function (key) {
+      if (typeof parsed[key] === "string" && parsed[key]) out[key] = parsed[key].slice(0, ZW_ATTR_MAX);
+    });
+    return out;
+  }
+
+  function zwSourceLabel(attr) {
+    if (!attr) return "";
+    if (attr.gclid || attr.gbraid || attr.wbraid) return ZW_ADS_LABEL;
+    if (!attr.utm_source) return "";
+    return attr.utm_medium ? attr.utm_source + " / " + attr.utm_medium : attr.utm_source;
+  }
+
+  // Only a paid Google click gets the note, so the studio can tell an ad lead
+  // in WhatsApp. The visitor sees the text before sending and can delete it.
+  function zwTagWhatsApp(href, label) {
+    if (label !== ZW_ADS_LABEL) return href;
+    if (!/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href || "")) return href;
+    var parts = href.split("?");
+    var params = new URLSearchParams(parts[1] || "");
+    var text = params.get("text") || "";
+    if (text.indexOf(ZW_WA_NOTE) !== -1) return href;
+    var next = !text.trim() ? ZW_WA_OPENER + ZW_WA_NOTE
+      : /:\s*$/.test(text) ? ZW_WA_NOTE + "\n" + text
+      : text.replace(/\s+$/, "") + " " + ZW_WA_NOTE;
+    params.set("text", next);
+    return parts[0] + "?" + params.toString().replace(/\+/g, "%20");
+  }
+  /* zw-attr:end */
+
+  var ATTR_KEY = "zw-attr";
+  window.zwAttribution = function () {
+    var current = zwPickAttribution(window.location.search);
+    var stored = null;
+    try { stored = window.sessionStorage.getItem(ATTR_KEY); } catch (err) {}
+    if (Object.keys(current).length) {
+      try { window.sessionStorage.setItem(ATTR_KEY, JSON.stringify(current)); } catch (err) {}
+    }
+    return zwResolveAttribution(current, stored);
+  };
+  window.zwAttribution();   // remember the landing click before any navigation
+
   /* "12 colors" on /films and in the catalog search follows the page language;
      the Spanish twins are baked with lang="es" */
   var COLOR_WORDS = (document.documentElement.lang || "en").slice(0, 2) === "es" ? ["color", "colores"] : ["color", "colors"];
@@ -739,11 +813,7 @@
         prefLabel() ? "Preferred contact: " + prefLabel() : "",
         v("f-notes") ? "Notes: " + v("f-notes") : ""
       ].filter(Boolean);
-      var campaign = new URLSearchParams(window.location.search);
-      var source = ["utm_source", "utm_medium", "utm_campaign", "utm_content"]
-        .map(function (key) { return campaign.get(key) ? key + "=" + campaign.get(key) : ""; })
-        .filter(Boolean)
-        .join("; ");
+      var source = zwSourceLabel(window.zwAttribution());
       lines.push("Page: " + window.location.pathname);
       if (source) lines.push("Source: " + source);
       // Same tab, not window.open: the in-app browsers of Instagram and TikTok
@@ -1599,6 +1669,11 @@
     // Links inside the form (such as phone and SMS alternatives) are separate
     // intents. Its submit button is not a link and is tracked only on submit.
     trackContact("Contact", method, href);
+    // After tracking, so link_url in analytics stays the plain link.
+    if (method === "whatsapp") {
+      var tagged = zwTagWhatsApp(href, zwSourceLabel(window.zwAttribution()));
+      if (tagged !== href) link.setAttribute("href", tagged);
+    }
   }, true);
 })();
 

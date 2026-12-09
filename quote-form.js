@@ -176,10 +176,14 @@
   }
 
   function campaign() {
+    // app.js remembers the landing click for this tab, so a visitor who came
+    // from an ad on a service page and sends the form from the home page keeps
+    // the click id. The URL-only fallback covers a page without app.js.
+    if (typeof window.zwAttribution === "function") return window.zwAttribution();
     var out = {};
     try {
       var params = new URLSearchParams(window.location.search);
-      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid"].forEach(function (k) {
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid"].forEach(function (k) {
         if (params.get(k)) out[k] = params.get(k);
       });
     } catch (e) { /* no URLSearchParams */ }
