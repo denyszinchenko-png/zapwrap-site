@@ -1596,6 +1596,31 @@ p { text-wrap: pretty; }
   /* beside the tall picker the car would centre itself half a screen down */
   .visualizer--page .visualizer__workspace > .car { align-self: start; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
 }
+/* a real build in the film on screen: proof next to the preview */
+.viz-real { margin-top: 1rem; }
+.viz-real[hidden] { display: none; }
+.viz-real__link {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  background: oklch(0.11 0 0 / 0.68);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 200ms var(--ease);
+}
+.viz-real__link:hover { border-color: var(--yellow); }
+.viz-real__link:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.viz-real__img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.viz-real__copy { display: grid; gap: 0.3rem; min-width: 0; }
+.viz-real__k { color: var(--yellow); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.viz-real__title { font-size: 1rem; line-height: 1.3; }
+.viz-real__more { color: var(--ink-2); font-size: 0.88rem; }
+.viz-real__link:hover .viz-real__more { color: var(--ink); }
+
 .viz-note {
   max-width: 70ch;
   margin: 1rem 0 0;

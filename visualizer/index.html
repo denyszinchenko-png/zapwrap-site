@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=77" />
+  <link rel="stylesheet" href="/styles.css?v=78" />
   <link rel="stylesheet" href="/service.css?v=8" />
 </head>
 <body id="top">
@@ -405,11 +405,23 @@
           <p class="viz-actions" id="viz-actions" hidden>
             <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">Share this build</button>
             <a class="viz-formlink" href="#book" data-build-link data-i18n="viz.form">Or send it through the site form</a>
+            <a class="viz-formlink" href="#book" data-visit-link data-i18n="viz.visit">See these films in person first</a>
             <span id="viz-copied" hidden data-i18n="viz.copied">Link copied</span>
           </p>
           </div>
         </figcaption>
       </figure>
+        <aside class="viz-real" id="viz-real" hidden>
+          <a class="viz-real__link" id="viz-real-link" href="/work/">
+            <img class="viz-real__img" id="viz-real-img" alt="" width="900" height="675" decoding="async" />
+            <span class="viz-real__copy">
+              <span class="viz-real__k" id="viz-real-k" data-exact="This exact film on a real car" data-finish="Same finish on a real car, different color"></span>
+              <strong class="viz-real__title" id="viz-real-title"></strong>
+              <span class="viz-real__more">See the build <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </a>
+        </aside>
+        <script type="application/json" id="viz-builds">[{"code":"3M M261","finish":"matte","film":"Matte Dark Gray","car":"2026 BMW X6 M Competition","city":"Naples","url":"/work/2026-bmw-x6-m-matte-dark-gray-wrap-naples/","img":"/assets/x6/x6-front-w900.webp","alt":"2026 BMW X6 M Competition wrapped in matte dark gray vinyl by Zap Wrap Naples FL, front three-quarter view"},{"code":"TECKWRAP SCM23","finish":"matte","film":"Lizard Grey","car":"2026 Tesla Cybertruck","city":"Naples","url":"/work/tesla-cybertruck-lizard-grey-wrap-naples/","img":"/assets/work/cybertruck/ct-front34-w900.webp","alt":"Tesla Cybertruck wrapped in TeckWrap Super Matte Lizard Grey SCM23 by Zap Wrap Naples FL, front three-quarter view"},{"code":"TECKWRAP CG50-HD","finish":"gloss","film":"Strawberry Milk","car":"2026 Ford Bronco","city":"Marco Island","url":"/work/ford-bronco-strawberry-milk-wrap-naples/","img":"/assets/work/bronco/bronco-front34-w900.webp","alt":"Ford Bronco four-door wrapped in TeckWrap Color Gloss Strawberry Milk CG50-HD by Zap Wrap Naples FL, front three-quarter view"}]</script>
         <p class="viz-note">A screen is a preview, not a match. The color is confirmed against your own paint with a physical sample before anything is ordered.</p>
       </div>
     </section>
@@ -530,6 +542,6 @@
     ]
   }
   </script>
-  <script src="/app.js?v=71" defer></script>
+  <script src="/app.js?v=72" defer></script>
 </body>
 </html>

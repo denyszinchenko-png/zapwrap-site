@@ -821,6 +821,48 @@
     if (filmText()) qs.push("film=" + encodeURIComponent(filmText() + (others ? "; also considering " + others : "")));
     var href = home + (qs.length ? "?" + qs.join("&") : "") + "#book";
     Array.prototype.forEach.call(document.querySelectorAll("[data-build-link]"), function (a) { a.href = href; });
+    // the lighter ask: come and look at the samples, no quote yet
+    qs.push("visit=1");
+    var visitHref = home + "?" + qs.join("&") + "#book";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-visit-link]"), function (a) { a.href = visitHref; });
+    updateRealBuild();
+  };
+
+  /* ---- A real car in the film on screen ----
+     The list is written into the page by dev/build-visualizer.js from the
+     published builds. An exact film match wins; otherwise a build in the same
+     finish is shown and labelled as a different colour. No match, no card. ---- */
+  var realBuilds = [];
+  var realBox = document.getElementById("viz-real");
+  try {
+    var realData = document.getElementById("viz-builds");
+    if (realData) realBuilds = JSON.parse(realData.textContent) || [];
+  } catch (e) { realBuilds = []; }
+  var currentFinish = function () {
+    if (currentCatalogFilm) return currentCatalogFilm.finish || "";
+    var tile = currentFilmTile && document.querySelector('[data-set-film="' + currentFilmTile + '"]');
+    var panel = tile && tile.closest && tile.closest(".films__panel");
+    return panel && panel.id.indexOf("fp-") === 0 ? panel.id.slice(3) : "";
+  };
+  var shownBuild = null;
+  var updateRealBuild = function () {
+    if (!realBox || !realBuilds.length) return;
+    var code = (currentFilmCode || "").toUpperCase();
+    var finish = currentFinish();
+    var exact = realBuilds.filter(function (b) { return b.code === code; })[0];
+    var build = exact || (finish ? realBuilds.filter(function (b) { return b.finish === finish; })[0] : null);
+    if (!build) { realBox.hidden = true; shownBuild = null; return; }
+    var kicker = document.getElementById("viz-real-k");
+    if (kicker) kicker.textContent = kicker.getAttribute(exact ? "data-exact" : "data-finish");
+    if (build === shownBuild) { realBox.hidden = false; return; }
+    shownBuild = build;
+    var link = document.getElementById("viz-real-link");
+    var img = document.getElementById("viz-real-img");
+    var title = document.getElementById("viz-real-title");
+    if (link) link.href = build.url;
+    if (img) { img.src = build.img; img.alt = build.alt; }
+    if (title) title.textContent = build.car + (build.city ? ", " + build.city : "") + " \u00b7 " + build.film;
+    realBox.hidden = false;
   };
   var syncBuild = function () {
     if (!vizPage || demoActive || buildRestoring || !history.replaceState) return;
@@ -937,6 +979,14 @@
       if (!pendingWrap) finishRestore();
     }
 
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("[data-visit-link], [data-build-link], #viz-real-link") : null;
+      if (!a) return;
+      trackViz("viz_cta", {
+        type: a.id === "viz-real-link" ? "real_build" : a.hasAttribute("data-visit-link") ? "visit" : "form",
+        film_code: currentFilmCode, car: currentCar
+      });
+    });
     var vizActions = document.getElementById("viz-actions");
     var shareBtn = document.getElementById("viz-share");
     var copiedMsg = document.getElementById("viz-copied");
@@ -1301,6 +1351,18 @@
     if (!vehicle) return;
     carField.value = vehicle.slice(0, 120);
     carField.dataset.manual = "true";
+  })();
+  /* "See these films in person" arrives with visit=1: say so in the notes, in
+     the page language, so the studio reads it as a sample visit and not a quote */
+  (function () {
+    var notes = document.getElementById("f-notes");
+    var text = document.getElementById("visit-note");
+    if (!notes || !text || notes.value) return;
+    var visit = null;
+    try { visit = new URLSearchParams(location.search).get("visit"); } catch (e) { return; }
+    if (visit !== "1") return;
+    notes.value = text.textContent.trim();
+    notes.dispatchEvent(new Event("input", { bubbles: true }));
   })();
 
   /* ---- Visualizer: paint the car with any film in the catalog ----

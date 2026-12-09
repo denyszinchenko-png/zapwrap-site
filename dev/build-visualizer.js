@@ -25,6 +25,32 @@ const URL_ES = ORIGIN + "/es/visualizer/";
 const home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 /* the catalog changes, so the number must come from the data, never from prose */
 const filmCount = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "films.json"), "utf8")).films.length;
+/* Real builds the visualizer can show next to a film. Only published colour
+   work with a film code that exists in the catalog: the finish comes from the
+   catalog record, never from a guess. */
+const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "films.json"), "utf8")).films;
+const realBuilds = JSON.parse(fs.readFileSync(path.join(ROOT, "work", "projects.json"), "utf8")).projects
+  .filter((p) => p.published && p.filmCode && p.filmBrand && (p.photos || []).length)
+  .map((p) => {
+    const brand = p.filmBrand.split(" ")[0];
+    const film = catalog.find((f) => f.brand.split(" ")[0].toUpperCase() === brand.toUpperCase() && f.code.toUpperCase() === p.filmCode.toUpperCase());
+    if (!film) return null;
+    return {
+      code: (film.brand + " " + film.code).toUpperCase(),
+      finish: film.finish || "",
+      film: film.name,
+      car: [p.year, p.make, p.model].filter(Boolean).join(" "),
+      city: p.clientCity || "",
+      url: "/work/" + p.slug + "/",
+      img: "/assets/" + (p.photoDir || "x6") + "/" + p.photos[0].file + "-w900.webp",
+      alt: p.photos[0].alt || "",
+    };
+  })
+  .filter(Boolean);
+for (const b of realBuilds) {
+  if (!fs.existsSync(path.join(ROOT, b.img))) throw new Error("real build photo missing: " + b.img);
+}
+
 const shell = fs.readFileSync(path.join(ROOT, "chrome-delete-naples", "index.html"), "utf8");
 
 /* ---- lift the section out of the home page ---- */
@@ -54,6 +80,7 @@ const EN = {
   ctaH: "Found a color worth seeing in person", ctaMark: "?",
   ctaP: "Send the car and the film you landed on. We confirm availability, inspect the paint and put the scope in writing before any material is ordered.",
   btn1: "Request a vehicle review", btn2: "Browse the full color catalog",
+  realExact: "This exact film on a real car", realFinish: "Same finish on a real car, different color", realMore: "See the build",
   ariaTool: "Wrap visualizer",
   ldName: "Zap Wrap Naples car wrap color visualizer", lang: "en",
   features: ["Preview wrap colors on a car body", `Search ${filmCount} films by colour name or film code`, "Filter by brand and finish", "Animated preview of colour-shift films"],
@@ -68,6 +95,7 @@ const ES = {
   ctaH: "&iquest;Encontraste un color que vale la pena ver en persona", ctaMark: "?",
   ctaP: "Env&iacute;anos el auto y la pel&iacute;cula que elegiste. Confirmamos disponibilidad, inspeccionamos la pintura y dejamos el alcance por escrito antes de pedir material.",
   btn1: "Solicitar revisi&oacute;n del veh&iacute;culo", btn2: "Ver el cat&aacute;logo completo de colores",
+  realExact: "Esta misma pel&iacute;cula en un auto real", realFinish: "El mismo acabado en un auto real, otro color", realMore: "Ver el trabajo",
   ariaTool: "Visualizador de wrap",
   ldName: "Visualizador de colores para wrap de Zap Wrap Naples", lang: "es",
   features: ["Vista previa de colores de vinilo sobre una carrocer&iacute;a", `B&uacute;squeda de ${filmCount} pel&iacute;culas por nombre de color o c&oacute;digo`, "Filtro por marca y acabado", "Vista animada de las pel&iacute;culas color-shift"],
@@ -153,10 +181,23 @@ const ld = [
 /* the preview disclaimer sits right under the tool: the car owns the first screen */
 const tail = "      </div>\n    </section>";
 if (!block.endsWith(tail)) throw new Error("visualizer block no longer ends with the expected closing tags");
-const noted = block.slice(0, -tail.length) + `        <p class="viz-note">${L.note}</p>\n` + tail;
+/* a real car in the film on screen: filled by app.js from the list below */
+const real = realBuilds.length ? `        <aside class="viz-real" id="viz-real" hidden>
+          <a class="viz-real__link" id="viz-real-link" href="/work/">
+            <img class="viz-real__img" id="viz-real-img" alt="" width="900" height="675" decoding="async" />
+            <span class="viz-real__copy">
+              <span class="viz-real__k" id="viz-real-k" data-exact="${L.realExact}" data-finish="${L.realFinish}"></span>
+              <strong class="viz-real__title" id="viz-real-title"></strong>
+              <span class="viz-real__more">${L.realMore} <span aria-hidden="true">&rarr;</span></span>
+            </span>
+          </a>
+        </aside>
+        <script type="application/json" id="viz-builds">${JSON.stringify(realBuilds).replace(/</g, "\\u003c")}</script>
+` : "";
+const noted = block.slice(0, -tail.length) + real + `        <p class="viz-note">${L.note}</p>\n` + tail;
 const blockFor = L.lang === "es" ? noted.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : noted;
 return head + intro + blockFor + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=71" defer></script>\n</body>\n</html>\n';
+  '  <script src="/app.js?v=72" defer></script>\n</body>\n</html>\n';
 }
 
 /* schema wants plain text, the page wants entities */
