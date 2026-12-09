@@ -3247,6 +3247,65 @@ button.btn--ghost { background: transparent; }
 }
 .filmpick__foot .film-selection { margin: 0; flex: 1 1 15rem; }
 .filmpick__foot .filmbar__cta { margin: 0; flex: 0 0 auto; }
+/* My picks: up to three kept films, one tap flips the car between them */
+.viz-picks {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.viz-picks[hidden], .viz-picks__list[hidden], .viz-picks__add[hidden] { display: none; }
+.viz-picks__list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.viz-picks__add {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+.viz-picks__add:hover { color: var(--ink); border-color: var(--ink-2); }
+.viz-picks__add[aria-disabled="true"] { opacity: 0.55; }
+.viz-pick {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: oklch(0.14 0 0 / 0.8);
+  transition: border-color 160ms var(--ease);
+}
+.viz-pick.is-active { border-color: var(--yellow); }
+.viz-pick__use, .viz-pick__x {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  min-height: 44px;
+}
+.viz-pick__use {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.3rem 0.2rem 0.3rem 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.viz-pick__paint { background: var(--f, #6c6f75); flex: 0 0 auto; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1px solid oklch(1 0 0 / 0.18); }
+.viz-pick__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 11rem; }
+.viz-pick__x { padding: 0 0.75rem 0 0.45rem; color: var(--muted); font-size: 1.1rem; line-height: 1; border-radius: 0 999px 999px 0; }
+.viz-pick__x:hover { color: var(--ink); }
+.viz-picks__add:focus-visible, .viz-pick__use:focus-visible, .viz-pick__x:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
 /* secondary exits under the quote button: share the build, or use the site form */
 .viz-actions {
   flex: 1 1 100%;

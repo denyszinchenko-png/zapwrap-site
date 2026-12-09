@@ -45,7 +45,7 @@
        hero headline paints in the real face on first visit. -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=76" />
+  <link rel="stylesheet" href="/styles.css?v=77" />
 </head>
 <body id="top">
 
@@ -446,6 +446,12 @@
               <span id="film-selection-code">3M GP281</span>
             </span>
             <span class="film-selection__effect" id="film-selection-effect">Color Shift</span>
+          </div>
+          <div class="viz-picks" id="viz-picks" hidden>
+            <button class="viz-picks__add" id="viz-pick-add" type="button"><span aria-hidden="true">+</span> <span data-i18n="viz.keep">לשמור להשוואה</span></button>
+            <ul class="viz-picks__list" id="viz-picks-list" role="list" hidden></ul>
+            <span id="viz-picks-full" hidden data-i18n="viz.full">אפשר עד שלושה. קודם מסירים אחד.</span>
+            <span id="viz-remove-label" hidden data-i18n="viz.remove">הסרה</span>
           </div>
           <p class="filmbar__cta is-in" id="film-cta">
             <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">לקבלת הערכה מדויקת בצבע הזה</a>
@@ -1354,7 +1360,7 @@
     ]
   }
   </script>
-  <script src="/i18n.js?v=26" defer></script>
+  <script src="/i18n.js?v=27" defer></script>
   <!-- role=region plus a name so the bar's text sits inside a landmark: it
        lives outside main/footer by design (fixed, revealed on exit intent) and
        axe flags any content that belongs to no landmark. Same pattern as the
@@ -1366,7 +1372,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="/app.js?v=70" defer></script>
+  <script src="/app.js?v=71" defer></script>
   <script src="quote-form.js?v=3" defer></script>
 </body>
 </html>

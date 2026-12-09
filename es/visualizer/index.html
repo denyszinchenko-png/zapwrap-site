@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=76" />
+  <link rel="stylesheet" href="/styles.css?v=77" />
   <link rel="stylesheet" href="/service.css?v=8" />
 </head>
 <body id="top">
@@ -393,6 +393,12 @@
             </span>
             <span class="film-selection__effect" id="film-selection-effect">Color Shift</span>
           </div>
+          <div class="viz-picks" id="viz-picks" hidden>
+            <button class="viz-picks__add" id="viz-pick-add" type="button"><span aria-hidden="true">+</span> <span data-i18n="viz.keep">Guardar este para comparar</span></button>
+            <ul class="viz-picks__list" id="viz-picks-list" role="list" hidden></ul>
+            <span id="viz-picks-full" hidden data-i18n="viz.full">El l&iacute;mite son tres. Quita uno primero.</span>
+            <span id="viz-remove-label" hidden data-i18n="viz.remove">Quitar</span>
+          </div>
           <p class="filmbar__cta is-in" id="film-cta">
             <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Pide una cotizaci&oacute;n exacta en este color</a>
           </p>
@@ -524,6 +530,6 @@
     ]
   }
   </script>
-  <script src="/app.js?v=70" defer></script>
+  <script src="/app.js?v=71" defer></script>
 </body>
 </html>

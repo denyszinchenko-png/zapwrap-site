@@ -511,6 +511,7 @@
         updateCtaLink();
         syncCarToQuote();
         syncBuild();
+        if (!buildRestoring) trackViz("viz_car", { car: key, car_name: car.name });
         if (!prefersReduced) {
           heroCar.classList.remove("is-revealing");
           void heroCar.offsetWidth;
@@ -631,6 +632,9 @@
   var quoteFinish = document.getElementById("f-finish");
   var currentFilmName = "";
   var currentFilmCode = "";
+  var currentFilmTile = null;      // tile key when the film is one of the hand-tuned tiles
+  var currentFilmCss = null;       // paint of a catalog film, for its pick swatch
+  var currentCatalogFilm = null;
   if (quoteCar) quoteCar.addEventListener("input", function () {
     if (quoteCar.dataset.syncing !== "true") quoteCar.dataset.manual = "true";
   });
@@ -684,9 +688,11 @@
     var car = CARS[currentCar] ? CARS[currentCar].name : "";
     // the supplier code rides along: the studio gets a quotable lead, not "the purple one"
     var film = (currentFilmName || "color change") + (currentFilmCode ? " (" + currentFilmCode + ")" : "");
-    var msg = "Hi! I want a " + film + " wrap on my " + car;
+    var others = otherPicksText();
+    var msg = "Hi! I want a " + film + " wrap on my " + car + (others ? ". Also considering: " + others : "");
     filmCtaLink.href = "https://wa.me/12394065533?text=" + encodeURIComponent(msg);
     updateBuildLinks();
+    renderPicks();
   };
 
   /* ---- The build travels: in the address, in a share, into the quote form ----
@@ -697,15 +703,122 @@
   var buildRestoring = false;
   var pendingWrap = null;
   var MAX_PARAM = 80;
+  var MAX_PICKS = 3;
+  var PICK_SEP = "~";
   var filmText = function () {
     return currentFilmName ? currentFilmName + (currentFilmCode ? " (" + currentFilmCode + ")" : "") : "";
   };
+
+  /* What people try on is the studio's best market read. Sent only after the
+     visitor accepted analytics: zwAnalyticsLoaded stays false otherwise. */
+  var trackViz = function (name, params) {
+    if (!window.zwAnalyticsLoaded || typeof window.gtag !== "function") return;
+    params.surface = vizPage ? "page" : "teaser";
+    params.send_to = "G-RLQ14CC2C8";
+    window.gtag("event", name, params);
+  };
+  var trackFilm = function (source, finish) {
+    if (buildRestoring) return;
+    trackViz("viz_film", {
+      film_code: currentFilmCode, film_name: currentFilmName, finish: finish || "",
+      source: source, car: currentCar
+    });
+  };
+
+  /* ---- My picks: keep up to three films and flip between them ----
+     A pick remembers how to put itself back on the car: a tile key for the
+     hand-tuned films, the catalog record for everything else. A pick that came
+     from a link and still waits for the catalog is "pending" and not drawn. */
+  var picks = [];
+  var picksBox = document.getElementById("viz-picks");
+  var picksList = document.getElementById("viz-picks-list");
+  var pickAdd = document.getElementById("viz-pick-add");
+  var catalogApi = null;   // set by the catalog block: { paint, css }
+  var hiddenText = function (id, fallback) {
+    var el = document.getElementById(id);
+    return el && el.textContent ? el.textContent : fallback;
+  };
+  var readyPicks = function () { return picks.filter(function (p) { return !p.pending; }); };
+  var otherPicksText = function () {
+    return readyPicks()
+      .filter(function (p) { return p.code !== currentFilmCode; })
+      .map(function (p) { return p.name + " (" + p.code + ")"; })
+      .join(", ");
+  };
+  var applyPick = function (pick) {
+    if (pick.tile) {
+      var tile = document.querySelector('[data-set-film="' + pick.tile + '"]');
+      if (tile) tile.click();
+    } else if (pick.film && catalogApi) {
+      catalogApi.paint(pick.film);
+    }
+  };
+  var renderPicks = function () {
+    if (!picksBox || !picksList) return;
+    while (picksList.firstChild) picksList.removeChild(picksList.firstChild);
+    var ready = readyPicks();
+    ready.forEach(function (pick) {
+      var li = document.createElement("li");
+      li.className = "viz-pick" + (pick.code === currentFilmCode ? " is-active" : "");
+      var use = document.createElement("button");
+      use.type = "button";
+      use.className = "viz-pick__use";
+      use.setAttribute("aria-pressed", pick.code === currentFilmCode ? "true" : "false");
+      var sw = document.createElement("span");
+      sw.setAttribute("aria-hidden", "true");
+      sw.className = "viz-pick__paint" + (pick.tile ? " fsw--" + pick.tile : "");
+      if (!pick.tile && pick.css) sw.style.background = pick.css;
+      var label = document.createElement("span");
+      label.className = "viz-pick__name";
+      label.textContent = pick.name;
+      use.appendChild(sw);
+      use.appendChild(label);
+      use.addEventListener("click", function () { applyPick(pick); });
+      var x = document.createElement("button");
+      x.type = "button";
+      x.className = "viz-pick__x";
+      x.textContent = "\u00d7";
+      x.setAttribute("aria-label", hiddenText("viz-remove-label", "Remove") + " " + pick.name);
+      x.addEventListener("click", function () {
+        picks = picks.filter(function (p) { return p !== pick; });
+        updateCtaLink();
+        syncBuild();
+      });
+      li.appendChild(use);
+      li.appendChild(x);
+      picksList.appendChild(li);
+    });
+    picksList.hidden = !ready.length;
+    if (pickAdd) {
+      var kept = ready.some(function (p) { return p.code === currentFilmCode; });
+      pickAdd.hidden = kept || !currentFilmCode;
+      pickAdd.setAttribute("aria-disabled", ready.length >= MAX_PICKS ? "true" : "false");
+    }
+  };
+  if (pickAdd) {
+    pickAdd.addEventListener("click", function () {
+      if (!currentFilmCode) return;
+      if (readyPicks().length >= MAX_PICKS) {
+        showToast(hiddenText("viz-picks-full", "Three picks is the limit. Remove one first."));
+        return;
+      }
+      picks = picks.concat([{
+        code: currentFilmCode, name: currentFilmName,
+        tile: currentFilmTile, css: currentFilmCss, film: currentCatalogFilm
+      }]);
+      demoTouched = true;
+      trackViz("viz_pick_add", { film_code: currentFilmCode, picks: readyPicks().length });
+      updateCtaLink();
+      syncBuild();
+    });
+  }
   var updateBuildLinks = function () {
     if (!vizPage) return;
     var home = document.documentElement.lang === "es" ? "/es/" : "/";
     var qs = [];
     if (CARS[currentCar]) qs.push("vehicle=" + encodeURIComponent(CARS[currentCar].name));
-    if (filmText()) qs.push("film=" + encodeURIComponent(filmText()));
+    var others = otherPicksText();
+    if (filmText()) qs.push("film=" + encodeURIComponent(filmText() + (others ? "; also considering " + others : "")));
     var href = home + (qs.length ? "?" + qs.join("&") : "") + "#book";
     Array.prototype.forEach.call(document.querySelectorAll("[data-build-link]"), function (a) { a.href = href; });
   };
@@ -715,6 +828,8 @@
       var sp = new URLSearchParams(location.search);
       sp.set("car", currentCar);
       if (currentFilmCode) sp.set("wrap", currentFilmCode); else sp.delete("wrap");
+      var kept = readyPicks().map(function (p) { return p.code; });
+      if (kept.length) sp.set("picks", kept.join(PICK_SEP)); else sp.delete("picks");
       history.replaceState(null, "", location.pathname + "?" + sp.toString() + location.hash);
     } catch (e) { /* sandboxed frame: the build still works, it just is not in the address */ }
   };
@@ -734,6 +849,9 @@
       var nameEl = chip.querySelector(".fsw__name");
       currentFilmName = (nameEl ? nameEl.textContent : chip.textContent).trim();
       currentFilmCode = chip.getAttribute("data-film-code") || "";
+      currentFilmTile = chip.getAttribute("data-set-film");
+      currentFilmCss = null;
+      currentCatalogFilm = null;
       revealFilmChip(chip);
       showToast(currentFilmName);
       updateFilmSelection(chip);
@@ -741,6 +859,8 @@
       if (demoActive) return;
       syncFilmToQuote();
       syncBuild();
+      var tilePanel = chip.closest && chip.closest(".films__panel");
+      trackFilm("tile", tilePanel && tilePanel.id.indexOf("fp-") === 0 ? tilePanel.id.slice(3) : "");
       demoTouched = true;
       userFlips++;
       if (userFlips >= 2 && filmCta && filmCta.hidden) {
@@ -767,6 +887,7 @@
     var initialName = initialFilmChip.querySelector(".fsw__name");
     currentFilmName = (initialName ? initialName.textContent : initialFilmChip.textContent).trim();
     currentFilmCode = initialFilmChip.getAttribute("data-film-code") || "";
+    currentFilmTile = initialFilmChip.getAttribute("data-set-film");
     updateFilmSelection(initialFilmChip);
     updateCtaLink();
   }
@@ -780,6 +901,27 @@
       wantWrap = (buildParams.get("wrap") || "").slice(0, MAX_PARAM).toUpperCase().replace(/\s+/g, " ").trim();
     } catch (e) { /* no URL API: start from the default build */ }
     var carKnown = wantCar && Object.prototype.hasOwnProperty.call(CARS, wantCar);
+    var wantPicks = [];
+    try {
+      wantPicks = (new URLSearchParams(location.search).get("picks") || "").split(PICK_SEP)
+        .map(function (c) { return c.slice(0, MAX_PARAM).toUpperCase().replace(/\s+/g, " ").trim(); })
+        .filter(function (c, i, all) { return c && all.indexOf(c) === i; })
+        .slice(0, MAX_PICKS);
+    } catch (e) { wantPicks = []; }
+    picks = wantPicks.map(function (code) {
+      var tile = null;
+      Array.prototype.forEach.call(chips, function (c) {
+        if (!tile && (c.getAttribute("data-film-code") || "").toUpperCase() === code) tile = c;
+      });
+      if (!tile) return { code: code, pending: true };
+      var tileName = tile.querySelector(".fsw__name");
+      return {
+        code: tile.getAttribute("data-film-code"), name: (tileName ? tileName.textContent : code).trim(),
+        tile: tile.getAttribute("data-set-film"), css: null, film: null
+      };
+    });
+    if (picksBox) picksBox.hidden = false;
+    renderPicks();
     if (carKnown || wantWrap) {
       demoTouched = true;   // the visitor came for a build, not for the demo
       buildRestoring = true;
@@ -817,6 +959,7 @@
       shareBtn.addEventListener("click", function () {
         demoTouched = true;
         syncBuild();   // a build nobody touched yet still gets its address
+        trackViz("viz_share", { film_code: currentFilmCode, car: currentCar, method: navigator.share ? "sheet" : "copy" });
         var url = location.href;
         var car = CARS[currentCar] ? CARS[currentCar].name : "";
         if (navigator.share) {
@@ -1147,7 +1290,7 @@
     var film = null;
     try { film = new URLSearchParams(location.search).get("film"); } catch (e) { return; }
     if (!film) return;
-    finish.value = film.slice(0, 120);
+    finish.value = film.slice(0, 240);   // room for the film plus two kept picks
     finish.dataset.manual = "true";
   })();
   (function () {
@@ -1238,6 +1381,11 @@
       return "linear-gradient(115deg, " + at(-38, -0.06) + " 6%, " + at(0, 0.04) + " 48%, " + at(46, -0.02) + " 92%)";
     };
 
+    var filmCss = function (film) {
+      return film.stops && film.stops.length > 1
+        ? "linear-gradient(115deg, " + film.stops.join(", ") + ")"
+        : (film.finish === "color-shift" && sweepFrom(film.hex)) || film.hex || "#6c6f75";
+    };
     var paint = function (film) {
       var hand = curatedFor(film);
       if (hand) {
@@ -1246,9 +1394,7 @@
         hand.click();
         return;
       }
-      var value = film.stops && film.stops.length > 1
-        ? "linear-gradient(115deg, " + film.stops.join(", ") + ")"
-        : (film.finish === "color-shift" && sweepFrom(film.hex)) || film.hex || "#6c6f75";
+      var value = filmCss(film);
       var light = film.stops && film.stops.length ? film.stops[0] : film.hex;
       car.style.setProperty("--film-next", value);
       car.style.setProperty("--shade-amt-next", shadeFor(light));
@@ -1277,9 +1423,13 @@
       // text, the form links and the address all follow a catalog film too
       currentFilmName = film.name;
       currentFilmCode = film.brand + " " + film.code;
+      currentFilmTile = null;
+      currentFilmCss = value;
+      currentCatalogFilm = film;
       demoTouched = true;
       updateCtaLink();
       syncBuild();
+      trackFilm("catalog", film.finish);
       var finish = document.getElementById("f-finish");
       if (finish) { finish.value = film.brand + " " + film.name + " (" + film.code + ")"; finish.dataset.manual = "true"; }
       // a flip film we have no measured sweep for gets an honest caveat
@@ -1345,6 +1495,16 @@
         });
         status.setAttribute("data-empty", status.textContent = "Start typing, or pick a brand, to see colors here.");
         render();
+        // picks that arrived in a link by code get their catalog record now;
+        // a code the catalog does not know is dropped
+        picks = picks.map(function (p) {
+          if (!p.pending) return p;
+          var hit = null;
+          films.forEach(function (f) { if (!hit && (f.brand + " " + f.code).toUpperCase() === p.code) hit = f; });
+          return hit ? { code: hit.brand + " " + hit.code, name: hit.name, tile: null, css: filmCss(hit), film: hit } : null;
+        }).filter(Boolean);
+        updateCtaLink();   // redraws the picks and puts them into the links
+        if (!pendingWrap) syncBuild();   // with a pending film, finishRestore below does it
         if (pendingWrap) {
           var wanted = pendingWrap, found = null;
           films.forEach(function (f) {
@@ -1376,7 +1536,9 @@
     q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
     brandSel.addEventListener("change", render);
     finishSel.addEventListener("change", render);
-    if (pendingWrap) load();   // a shared link named a catalog film
+    catalogApi = { paint: paint, css: filmCss };
+    // a shared link named a catalog film, or kept one as a pick
+    if (pendingWrap || picks.some(function (p) { return p.pending; })) load();
   })();
 
   /* ---- Tilt: the viewing angle drives the flip ----
