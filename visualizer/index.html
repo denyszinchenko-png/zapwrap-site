@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=75" />
+  <link rel="stylesheet" href="/styles.css?v=76" />
   <link rel="stylesheet" href="/service.css?v=8" />
 </head>
 <body id="top">
@@ -396,6 +396,11 @@
           <p class="filmbar__cta is-in" id="film-cta">
             <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Get an exact quote in this color</a>
           </p>
+          <p class="viz-actions" id="viz-actions" hidden>
+            <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">Share this build</button>
+            <a class="viz-formlink" href="#book" data-build-link data-i18n="viz.form">Or send it through the site form</a>
+            <span id="viz-copied" hidden data-i18n="viz.copied">Link copied</span>
+          </p>
           </div>
         </figcaption>
       </figure>
@@ -408,7 +413,7 @@
         <h2 id="cta-h" class="section__h">Found a color worth seeing in person<span class="dot">?</span></h2>
         <p class="sp-prose">Send the car and the film you landed on. We confirm availability, inspect the paint and put the scope in writing before any material is ordered.</p>
         <div class="sp-hero__cta">
-          <a class="btn btn--solid" href="/#book">Request a vehicle review <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--solid" href="/#book" data-build-link>Request a vehicle review <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn--ghost" href="/films/">Browse the full color catalog</a>
         </div>
       </div>
@@ -519,6 +524,6 @@
     ]
   }
   </script>
-  <script src="/app.js?v=69" defer></script>
+  <script src="/app.js?v=70" defer></script>
 </body>
 </html>

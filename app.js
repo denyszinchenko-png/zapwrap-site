@@ -470,6 +470,12 @@
   var carSelect = document.getElementById("car-select");
   var currentCar = "lamborghini-huracan";
   var carRequest = 0;
+  /* set by the make/model split below; picks a car by its key from code */
+  var selectCar = function (key) {
+    if (!carSelect) return;
+    carSelect.value = key;
+    carSelect.dispatchEvent(new Event("change"));
+  };
   if (carSelect) {
     carSelect.addEventListener("change", function () {
       var key = carSelect.value;
@@ -504,6 +510,7 @@
         heroCar.style.setProperty("--shade", 'url("' + carSrc + '")');
         updateCtaLink();
         syncCarToQuote();
+        syncBuild();
         if (!prefersReduced) {
           heroCar.classList.remove("is-revealing");
           void heroCar.offsetWidth;
@@ -564,6 +571,16 @@
         fillModels(makeSelect.value, null);
         carSelect.dispatchEvent(new Event("change"));
       });
+      selectCar = function (key) {
+        var make = null;
+        Object.keys(modelsByMake).forEach(function (m) {
+          if (modelsByMake[m].some(function (o) { return o.value === key; })) make = m;
+        });
+        if (!make) return;
+        makeSelect.value = make;
+        fillModels(make, key);
+        carSelect.dispatchEvent(new Event("change"));
+      };
     }
   }
 
@@ -669,6 +686,43 @@
     var film = (currentFilmName || "color change") + (currentFilmCode ? " (" + currentFilmCode + ")" : "");
     var msg = "Hi! I want a " + film + " wrap on my " + car;
     filmCtaLink.href = "https://wa.me/12394065533?text=" + encodeURIComponent(msg);
+    updateBuildLinks();
+  };
+
+  /* ---- The build travels: in the address, in a share, into the quote form ----
+     Only on /visualizer/. The address carries the car key and the film code, so
+     a link opens on the same build. The links to the quote form carry the car
+     and film as text, and the form on the home page picks them up. ---- */
+  var vizPage = document.querySelector(".visualizer--page");
+  var buildRestoring = false;
+  var pendingWrap = null;
+  var MAX_PARAM = 80;
+  var filmText = function () {
+    return currentFilmName ? currentFilmName + (currentFilmCode ? " (" + currentFilmCode + ")" : "") : "";
+  };
+  var updateBuildLinks = function () {
+    if (!vizPage) return;
+    var home = document.documentElement.lang === "es" ? "/es/" : "/";
+    var qs = [];
+    if (CARS[currentCar]) qs.push("vehicle=" + encodeURIComponent(CARS[currentCar].name));
+    if (filmText()) qs.push("film=" + encodeURIComponent(filmText()));
+    var href = home + (qs.length ? "?" + qs.join("&") : "") + "#book";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-build-link]"), function (a) { a.href = href; });
+  };
+  var syncBuild = function () {
+    if (!vizPage || demoActive || buildRestoring || !history.replaceState) return;
+    try {
+      var sp = new URLSearchParams(location.search);
+      sp.set("car", currentCar);
+      if (currentFilmCode) sp.set("wrap", currentFilmCode); else sp.delete("wrap");
+      history.replaceState(null, "", location.pathname + "?" + sp.toString() + location.hash);
+    } catch (e) { /* sandboxed frame: the build still works, it just is not in the address */ }
+  };
+  var finishRestore = function () {
+    pendingWrap = null;
+    if (!buildRestoring) return;
+    buildRestoring = false;
+    syncBuild();
   };
   var userFlips = 0;
   var demoTouched = false;
@@ -686,6 +740,7 @@
       updateCtaLink();
       if (demoActive) return;
       syncFilmToQuote();
+      syncBuild();
       demoTouched = true;
       userFlips++;
       if (userFlips >= 2 && filmCta && filmCta.hidden) {
@@ -715,6 +770,69 @@
     updateFilmSelection(initialFilmChip);
     updateCtaLink();
   }
+  /* a shared link opens on its build: film first (a tile is instant, a catalog
+     film waits for the catalog to load), then the car */
+  if (vizPage) {
+    var wantCar = null, wantWrap = null;
+    try {
+      var buildParams = new URLSearchParams(location.search);
+      wantCar = buildParams.get("car");
+      wantWrap = (buildParams.get("wrap") || "").slice(0, MAX_PARAM).toUpperCase().replace(/\s+/g, " ").trim();
+    } catch (e) { /* no URL API: start from the default build */ }
+    var carKnown = wantCar && Object.prototype.hasOwnProperty.call(CARS, wantCar);
+    if (carKnown || wantWrap) {
+      demoTouched = true;   // the visitor came for a build, not for the demo
+      buildRestoring = true;
+      var wantChip = null;
+      if (wantWrap) {
+        Array.prototype.forEach.call(chips, function (c) {
+          if (!wantChip && (c.getAttribute("data-film-code") || "").toUpperCase() === wantWrap) wantChip = c;
+        });
+      }
+      if (wantChip) wantChip.click();
+      else if (wantWrap) pendingWrap = wantWrap;   // the catalog block below picks it up
+      if (carKnown && wantCar !== currentCar) selectCar(wantCar);
+      if (!pendingWrap) finishRestore();
+    }
+
+    var vizActions = document.getElementById("viz-actions");
+    var shareBtn = document.getElementById("viz-share");
+    var copiedMsg = document.getElementById("viz-copied");
+    if (vizActions) vizActions.hidden = false;
+    if (shareBtn) {
+      var shareDone = function () { showToast(copiedMsg ? copiedMsg.textContent : "Link copied"); };
+      var copyFallback = function (url) {
+        var field = document.createElement("input");
+        field.value = url;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(field);
+        if (ok) shareDone(); else window.prompt(shareBtn.textContent.trim(), url);   // last resort: the visitor copies it by hand
+      };
+      shareBtn.addEventListener("click", function () {
+        demoTouched = true;
+        syncBuild();   // a build nobody touched yet still gets its address
+        var url = location.href;
+        var car = CARS[currentCar] ? CARS[currentCar].name : "";
+        if (navigator.share) {
+          navigator.share({ title: document.title, text: filmText() + (car ? " on a " + car : ""), url: url })
+            .catch(function () { /* the visitor closed the sheet */ });
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(shareDone, function () { copyFallback(url); });
+          return;
+        }
+        copyFallback(url);
+      });
+    }
+  }
+
   var demoStore;
   try { demoStore = window.sessionStorage; } catch (err) { demoStore = null; }
   if (heroCar && !prefersReduced && (!demoStore || !demoStore.getItem("zw-demo"))) {
@@ -1032,6 +1150,15 @@
     finish.value = film.slice(0, 120);
     finish.dataset.manual = "true";
   })();
+  (function () {
+    var carField = document.getElementById("f-car");
+    if (!carField || carField.value) return;
+    var vehicle = null;
+    try { vehicle = new URLSearchParams(location.search).get("vehicle"); } catch (e) { return; }
+    if (!vehicle) return;
+    carField.value = vehicle.slice(0, 120);
+    carField.dataset.manual = "true";
+  })();
 
   /* ---- Visualizer: paint the car with any film in the catalog ----
      The picker keeps the popular films as one-tap buttons. Everything else
@@ -1146,12 +1273,13 @@
         paintOut.className = "film-selection__paint";
         paintOut.style.background = value;
       }
-      var cta = document.getElementById("film-cta-link");
-      if (cta) {
-        cta.href = "https://wa.me/12394065533?text=" + encodeURIComponent(
-          "Hi! I would like a quote for " + film.brand + " " + film.name + " (" + film.code + ")."
-        );
-      }
+      // the tile handlers and this one share the same name/code, so the WhatsApp
+      // text, the form links and the address all follow a catalog film too
+      currentFilmName = film.name;
+      currentFilmCode = film.brand + " " + film.code;
+      demoTouched = true;
+      updateCtaLink();
+      syncBuild();
       var finish = document.getElementById("f-finish");
       if (finish) { finish.value = film.brand + " " + film.name + " (" + film.code + ")"; finish.dataset.manual = "true"; }
       // a flip film we have no measured sweep for gets an honest caveat
@@ -1217,7 +1345,16 @@
         });
         status.setAttribute("data-empty", status.textContent = "Start typing, or pick a brand, to see colors here.");
         render();
+        if (pendingWrap) {
+          var wanted = pendingWrap, found = null;
+          films.forEach(function (f) {
+            if (!found && (f.brand + " " + f.code).toUpperCase() === wanted) found = f;
+          });
+          if (found) paint(found);
+          finishRestore();
+        }
       }).catch(function () {
+        finishRestore();
         status.textContent = "The catalog did not load. Call the studio and we will go through colors together.";
       });
     };
@@ -1239,6 +1376,7 @@
     q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
     brandSel.addEventListener("change", render);
     finishSel.addEventListener("change", render);
+    if (pendingWrap) load();   // a shared link named a catalog film
   })();
 
   /* ---- Tilt: the viewing angle drives the flip ----

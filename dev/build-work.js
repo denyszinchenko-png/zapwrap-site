@@ -31,7 +31,7 @@ const FOOTER = shell.slice(
   shell.indexOf('  <footer class="footer">'),
   shell.indexOf('  <script type="application/ld+json">')
 );
-const CLOSING = '  <script src="/app.js?v=69" defer></script>\n</body>\n</html>\n';
+const CLOSING = '  <script src="/app.js?v=70" defer></script>\n</body>\n</html>\n';
 
 const esc = (s) => String(s).replace(/&(?![a-z#0-9]+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

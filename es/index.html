@@ -45,7 +45,7 @@
        hero headline paints in the real face on first visit. -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=75" />
+  <link rel="stylesheet" href="/styles.css?v=76" />
 </head>
 <body id="top">
 
@@ -449,6 +449,11 @@
           </div>
           <p class="filmbar__cta is-in" id="film-cta">
             <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Pide una cotizaci&oacute;n exacta en este color</a>
+          </p>
+          <p class="viz-actions" id="viz-actions" hidden>
+            <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">Compartir esta combinaci&oacute;n</button>
+            <a class="viz-formlink" href="#book" data-build-link data-i18n="viz.form">O env&iacute;ala por el formulario del sitio</a>
+            <span id="viz-copied" hidden data-i18n="viz.copied">Enlace copiado</span>
           </p>
           </div>
         </figcaption>
@@ -1349,7 +1354,7 @@
     ]
   }
   </script>
-  <script src="/i18n.js?v=25" defer></script>
+  <script src="/i18n.js?v=26" defer></script>
   <!-- role=region plus a name so the bar's text sits inside a landmark: it
        lives outside main/footer by design (fixed, revealed on exit intent) and
        axe flags any content that belongs to no landmark. Same pattern as the
@@ -1361,7 +1366,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="/app.js?v=69" defer></script>
+  <script src="/app.js?v=70" defer></script>
   <script src="quote-form.js?v=3" defer></script>
 </body>
 </html>

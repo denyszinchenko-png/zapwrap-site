@@ -3247,6 +3247,24 @@ button.btn--ghost { background: transparent; }
 }
 .filmpick__foot .film-selection { margin: 0; flex: 1 1 15rem; }
 .filmpick__foot .filmbar__cta { margin: 0; flex: 0 0 auto; }
+/* secondary exits under the quote button: share the build, or use the site form */
+.viz-actions {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  margin: 0;
+}
+.viz-actions[hidden] { display: none; }
+.viz-share { min-height: 44px; padding: 0.55rem 1.1rem; font-size: 0.88rem; }
+.viz-formlink {
+  color: var(--yellow);
+  font-size: 0.88rem;
+  text-underline-offset: 0.2em;
+  padding-block: 0.6rem;
+}
+.viz-formlink:hover { color: var(--ink); }
 @media (max-width: 520px) {
   .filmpick__foot .filmbar__cta { flex: 1 1 100%; }
   .filmpick__foot .filmbar__cta .btn { width: 100%; justify-content: center; }

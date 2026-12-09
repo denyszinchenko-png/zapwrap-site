@@ -114,7 +114,7 @@ const outro =
         <h2 id="cta-h" class="section__h">${L.ctaH}<span class="dot">${L.ctaMark}</span></h2>
         <p class="sp-prose">${L.ctaP}</p>
         <div class="sp-hero__cta">
-          <a class="btn btn--solid" href="/#book">${L.btn1} <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--solid" href="/#book" data-build-link>${L.btn1} <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn--ghost" href="/films/">${L.btn2}</a>
         </div>
       </div>
@@ -156,7 +156,7 @@ if (!block.endsWith(tail)) throw new Error("visualizer block no longer ends with
 const noted = block.slice(0, -tail.length) + `        <p class="viz-note">${L.note}</p>\n` + tail;
 const blockFor = L.lang === "es" ? noted.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : noted;
 return head + intro + blockFor + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=69" defer></script>\n</body>\n</html>\n';
+  '  <script src="/app.js?v=70" defer></script>\n</body>\n</html>\n';
 }
 
 /* schema wants plain text, the page wants entities */
