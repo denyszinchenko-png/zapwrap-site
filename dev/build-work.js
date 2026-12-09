@@ -35,8 +35,18 @@ const CLOSING = '  <script src="/app.js?v=68" defer></script>\n</body>\n</html>\
 
 const esc = (s) => String(s).replace(/&(?![a-z#0-9]+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function head(title, desc, url) {
-  return HEAD.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
+/* A build page shares its own car, not the home-page card: og.jpg is a
+   1200x630 crop of the lead photo, kept next to the photos. No file, no change. */
+function ogImage(html, image) {
+  if (!image) return html;
+  return html
+    .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${image.url}$2`)
+    .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${image.url}$2`)
+    .replace(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${esc(image.alt)}$2`);
+}
+
+function head(title, desc, url, image) {
+  return ogImage(HEAD, image).replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`)
@@ -203,7 +213,11 @@ ${gallery}
     },
   ];
 
-  return head(seoTitle(p), desc, url) + body + FOOTER + schema.map(ldjson).join("") + CLOSING;
+  const ogFile = path.join("assets", photoDir(p), "og.jpg");
+  const image = fs.existsSync(path.join(ROOT, ogFile))
+    ? { url: `${ORIGIN}/${ogFile.split(path.sep).join("/")}`, alt: p.photos[0].alt }
+    : null;
+  return head(seoTitle(p), desc, url, image) + body + FOOTER + schema.map(ldjson).join("") + CLOSING;
 }
 
 function catalogPage(published) {
