@@ -104,12 +104,15 @@
   }
 
   /* ---- Consent-first analytics.
-     Google Analytics and Meta are not requested until the visitor accepts.
+     Google Analytics, Meta and Plerdy are not requested until the visitor accepts.
      A local gtag queue is created so Consent Mode can default to denied, but
      contact events are never queued before the external tools are loaded. ---- */
-  var CONSENT_KEY = "zw-consent";
+  var CONSENT_KEY = "zw-consent-v2";
   var storedConsent = null;
-  try { storedConsent = window.localStorage.getItem(CONSENT_KEY); } catch (err) {}
+  try {
+    storedConsent = window.localStorage.getItem(CONSENT_KEY);
+    if (!storedConsent && window.localStorage.getItem("zw-consent") === "deny") storedConsent = "deny";
+  } catch (err) {}
   window.zwConsent = storedConsent;
   window.zwAnalyticsLoaded = false;
   window.dataLayer = window.dataLayer || [];
@@ -160,6 +163,24 @@
     window.fbq("init", "1584101513429246");
     window.fbq("consent", "grant");
     window.fbq("track", "PageView");
+
+    // Plerdy replays are opt-in. Exclude the entire enquiry form from replay
+    // and additionally mark text-entry controls private before loading Plerdy.
+    if (!window.__plerdyCode && document.getElementById("consent")) {
+      document.querySelectorAll("#consult-form, input, textarea, [contenteditable]").forEach(function (el) {
+        el.setAttribute("data-private", "true");
+      });
+      window.__plerdyCode = 1;
+      window._protocol = window.location.protocol === "https:" ? "https://" : "http://";
+      window._site_hash_code = "c1a4ac9dec85333426763c36978d6384";
+      window._suid = 85262;
+      var plerdy = document.createElement("script");
+      plerdy.setAttribute("data-plerdy_code", "1");
+      plerdy.async = true;
+      plerdy.referrerPolicy = "strict-origin-when-cross-origin";
+      plerdy.src = "https://a.plerdy.com/public/js/click/main.js?v=" + Math.floor(Date.now() / 300000);
+      document.head.appendChild(plerdy);
+    }
   };
 
   if (storedConsent === "allow") window.zwLoadAnalytics();
@@ -2042,17 +2063,23 @@
 /* ---- Cookie notice. Analytics stays unloaded until Accept. ---- */
 (function () {
   "use strict";
-  var KEY = "zw-consent";
+  var KEY = "zw-consent-v2";
   var bar = document.getElementById("consent");
   if (!bar) return;
 
   var stored = null;
-  try { stored = window.localStorage.getItem(KEY); } catch (e) {}
+  try {
+    stored = window.localStorage.getItem(KEY);
+    if (!stored && window.localStorage.getItem("zw-consent") === "deny") stored = "deny";
+  } catch (e) {}
   if (stored === "allow" || stored === "deny") return;
   bar.hidden = false;
 
   function apply(choice) {
-    try { window.localStorage.setItem(KEY, choice); } catch (e) {}
+    try {
+      window.localStorage.setItem(KEY, choice);
+      window.localStorage.setItem("zw-consent", choice);
+    } catch (e) {}
     window.zwConsent = choice;
     if (choice === "allow") {
       if (typeof window.zwLoadAnalytics === "function") window.zwLoadAnalytics();
