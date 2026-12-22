@@ -64,6 +64,8 @@ let block = home.slice(start, end).trimEnd();
 block = block
   /* the block is lifted to a subdirectory, so relative asset paths break */
   .replace(/(src|srcset)="assets\//g, '$1="/assets/')
+  .replace(/href="#book" data-build-link/g, 'href="/#book" data-build-link')
+  .replace(/href="#book" data-visit-link/g, 'href="/?visit=1#book" data-visit-link')
   .replace(/ visualizer--teaser/g, " visualizer--page")
   .replace(/\n\s*<p class="viz-more">[\s\S]*?<\/p>/g, "")
   /* the page has its own h1 and lead, so the section header would say it twice */
@@ -197,7 +199,7 @@ const real = realBuilds.length ? `        <aside class="viz-real" id="viz-real" 
 const noted = block.slice(0, -tail.length) + real + `        <p class="viz-note">${L.note}</p>\n` + tail;
 const blockFor = L.lang === "es" ? noted.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : noted;
 return head + intro + blockFor + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=72" defer></script>\n</body>\n</html>\n';
+  '  <script src="/app.js?v=74-plerdy" defer></script>\n</body>\n</html>\n';
 }
 
 /* schema wants plain text, the page wants entities */

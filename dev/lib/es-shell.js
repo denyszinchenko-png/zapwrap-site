@@ -69,7 +69,8 @@ function toSpanish(html, dict, opts) {
     .replace(/href="\/"/g, 'href="/es/"')
     .replace(/href="\/films\/"/g, 'href="/es/films/"')
     .replace(/href="\/visualizer\/"/g, 'href="/es/visualizer/"')
-    .replace(/href="\/\?service=/g, 'href="/es/?service=');
+    .replace(/href="\/\?service=/g, 'href="/es/?service=')
+    .replace(/href="\/\?visit=/g, 'href="/es/?visit=');
   /* head */
   const t = opts.title, d = opts.desc;
   out = out

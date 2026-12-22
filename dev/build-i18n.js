@@ -75,6 +75,7 @@ function rootRelative(html) {
     .replace(/(href|src)="legal\.css/g, '$1="/legal.css')
     .replace(/(href|src)="app\.js/g, '$1="/app.js')
     .replace(/(href|src)="i18n\.js/g, '$1="/i18n.js')
+    .replace(/(href|src)="quote-form\.js/g, '$1="/quote-form.js')
     .replace(/(href|src|srcset)="assets\//g, '$1="/assets/')
     .replace(/srcset="([^"]+)"/g, (m, set) => 'srcset="' + set.replace(/(^|,\s*)assets\//g, "$1/assets/") + '"')
     .replace(/href="privacy\.html/g, 'href="/privacy.html')
