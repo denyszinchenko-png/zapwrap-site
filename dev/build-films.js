@@ -121,7 +121,7 @@ function card(f, L) {
   const query = encodeURIComponent(`${f.brand} ${f.name} (${f.code})`);
   return (
     `<li class="film" data-brand="${esc(f.brand.toLowerCase().split(" ")[0])}" data-finish="${esc(f.finish)}" data-find="${esc(label.toLowerCase())}">` +
-    `<a class="film__link" href="/?service=full-color-change&amp;film=${query}#book" title="${L.cardTitle} ${esc(label)}">` +
+    `<a class="film__link" href="/#book?service=full-color-change&amp;film=${query}" title="${L.cardTitle} ${esc(label)}">` +
     (f.stops
       ? `<span class="film__chip film__chip--shift" style="--sweep:linear-gradient(115deg, ${f.stops.map(esc).join(", ")})" aria-hidden="true"></span>`
       : f.hex
@@ -250,7 +250,7 @@ ${films.map((x) => card(x, L)).join("\n")}
     .map((o) => '  <script type="application/ld+json">\n  ' + JSON.stringify(o, null, 2).replace(/\n/g, "\n  ") + "\n  </script>\n")
     .join("");
 
-  return head + body + FOOTER + ld + '  <script src="/app.js?v=74-plerdy" defer></script>\n</body>\n</html>\n';
+  return head + body + FOOTER + ld + '  <script src="/app.js?v=75-local-seo" defer></script>\n</body>\n</html>\n';
 }
 
 const argv = process.argv.slice(2);

@@ -1339,13 +1339,29 @@
     }
   }
 
+  /* Catalog picks are form state, not separate indexable pages. A fragment
+     carries the selected film without producing thousands of crawl URLs.
+     Published query links still work, and ad attribution stays in search. */
+  /* zw-book-prefill:start */
+  function zwBookPrefill(search, hash, key) {
+    var fragment = /^#book\?/.test(hash || "") ? new URLSearchParams(hash.slice(6)) : null;
+    return (fragment && fragment.get(key)) || new URLSearchParams(search || "").get(key);
+  }
+  /* zw-book-prefill:end */
+  if (/^#book\?/.test(location.hash)) {
+    var bookTarget = document.getElementById("book");
+    if (bookTarget) requestAnimationFrame(function () {
+      bookTarget.scrollIntoView({ block: "start", behavior: "auto" });
+    });
+  }
+
   /* ---- Service pages link in with ?service=..., so the form opens on the
      right option instead of making the visitor pick it twice ---- */
   (function () {
     var sel = document.getElementById("f-service");
     if (!sel) return;
     var wanted = null;
-    try { wanted = new URLSearchParams(location.search).get("service"); } catch (e) { return; }
+    try { wanted = zwBookPrefill(location.search, location.hash, "service"); } catch (e) { return; }
     if (!wanted) return;
     var match = Array.prototype.filter.call(sel.options, function (o) { return o.value === wanted; })[0];
     if (!match) return;
@@ -1359,7 +1375,7 @@
     var finish = document.getElementById("f-finish");
     if (!finish || finish.value) return;
     var film = null;
-    try { film = new URLSearchParams(location.search).get("film"); } catch (e) { return; }
+    try { film = zwBookPrefill(location.search, location.hash, "film"); } catch (e) { return; }
     if (!film) return;
     finish.value = film.slice(0, 240);   // room for the film plus two kept picks
     finish.dataset.manual = "true";
@@ -1368,7 +1384,7 @@
     var carField = document.getElementById("f-car");
     if (!carField || carField.value) return;
     var vehicle = null;
-    try { vehicle = new URLSearchParams(location.search).get("vehicle"); } catch (e) { return; }
+    try { vehicle = zwBookPrefill(location.search, location.hash, "vehicle"); } catch (e) { return; }
     if (!vehicle) return;
     carField.value = vehicle.slice(0, 120);
     carField.dataset.manual = "true";
@@ -1380,7 +1396,7 @@
     var text = document.getElementById("visit-note");
     if (!notes || !text || notes.value) return;
     var visit = null;
-    try { visit = new URLSearchParams(location.search).get("visit"); } catch (e) { return; }
+    try { visit = zwBookPrefill(location.search, location.hash, "visit"); } catch (e) { return; }
     if (visit !== "1") return;
     notes.value = text.textContent.trim();
     notes.dispatchEvent(new Event("input", { bubbles: true }));
