@@ -17,7 +17,9 @@ const ROOT = path.join(__dirname, "..");
 const ORIGIN = "https://zapwrapnaples.com";
 const LANGS = ["es", "ru", "uk", "he"];
 const ES_TOOL_PAGES = ["visualizer", "films"];
-/* EN-only service pages (hand-authored in the repo root, not prerendered from
+const ES_SERVICE_PAGES = ["color-change-wrap-naples"];
+const ES_PAIRED_PAGES = [...ES_TOOL_PAGES, ...ES_SERVICE_PAGES];
+/* Service pages (hand-authored in the repo root, not prerendered from
    index.html). Listed here so the sitemap covers them; full i18n of these
    pages is a separate task. */
 const SERVICE_PAGES = ["color-change-wrap-naples", "chrome-delete-naples", "fleet-wraps-naples"];
@@ -127,14 +129,14 @@ ${cluster}
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${slug}/" />\n`;
   const services = [...SERVICE_PAGES, ...AREA_PAGES, ...WORK_PAGES].map((slug) => `  <url>
     <loc>${ORIGIN}/${slug}/</loc>
-${ES_TOOL_PAGES.includes(slug) ? pair(slug) : ""}    <lastmod>${today}</lastmod>
+${ES_PAIRED_PAGES.includes(slug) ? pair(slug) : ""}    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>`).join("\n") + "\n" + ES_TOOL_PAGES.map((slug) => `  <url>
+  </url>`).join("\n") + "\n" + ES_PAIRED_PAGES.map((slug) => `  <url>
     <loc>${ORIGIN}/es/${slug}/</loc>
 ${pair(slug)}    <lastmod>${today}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>${ES_SERVICE_PAGES.includes(slug) ? "0.8" : "0.7"}</priority>
   </url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -181,6 +183,13 @@ for (const lang of LANGS) {
   html = rootRelative(html);
   /* the Spanish home points at the Spanish tool pages */
   if (lang === "es") html = html.replace(/href="\/visualizer\/"/g, 'href="/es/visualizer/"').replace(/href="\/films\/"/g, 'href="/es/films/"');
+  if (lang === "es") {
+    for (const slug of ES_SERVICE_PAGES) {
+      html = html.replaceAll(`href="/${slug}/"`, `href="/es/${slug}/"`)
+        .replaceAll(`"url": "${ORIGIN}/${slug}/"`, `"url": "${ORIGIN}/es/${slug}/"`);
+    }
+    html = html.replace('href="/es/color-change-wrap-naples/">Color change wraps</a>', 'href="/es/color-change-wrap-naples/">Cambio de color</a>');
+  }
   const dir = path.join(ROOT, lang);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
@@ -189,4 +198,4 @@ for (const lang of LANGS) {
 
 const today = process.argv[2] || new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap(today));
-console.log("sitemap.xml written (" + (LANGS.length + SERVICE_PAGES.length + AREA_PAGES.length + WORK_PAGES.length + ES_TOOL_PAGES.length + 4) + " URLs)");
+console.log("sitemap.xml written (" + (LANGS.length + SERVICE_PAGES.length + AREA_PAGES.length + WORK_PAGES.length + ES_PAIRED_PAGES.length + 4) + " URLs)");
