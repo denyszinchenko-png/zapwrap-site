@@ -45,7 +45,7 @@
        hero headline paints in the real face on first visit. -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=80" />
+  <link rel="stylesheet" href="/styles.css?v=81" />
 </head>
 <body id="top">
 
@@ -454,11 +454,11 @@
             <span id="viz-remove-label" hidden data-i18n="viz.remove">Quitar</span>
           </div>
           <p class="filmbar__cta is-in" id="film-cta">
-            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Solicitar una inspección en persona</a>
+            <a class="btn btn--solid" id="viz-inspection-link" href="#consult-form" data-build-link data-i18n="cta.link">Solicitar una inspección en persona</a>
+            <a class="viz-formlink" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="viz.whatsapp">O escríbenos por WhatsApp</a>
           </p>
           <p class="viz-actions" id="viz-actions" hidden>
             <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">Compartir esta combinaci&oacute;n</button>
-            <a class="viz-formlink" href="#book" data-build-link data-i18n="viz.form">O env&iacute;ala por el formulario del sitio</a>
             <a class="viz-formlink" href="#book" data-visit-link data-i18n="viz.visit">Ver estas pel&iacute;culas en persona primero</a>
             <span id="viz-copied" hidden data-i18n="viz.copied">Enlace copiado</span>
           </p>
@@ -1314,7 +1314,7 @@
     ]
   }
   </script>
-  <script src="/i18n.js?v=77-inspection-form" defer></script>
+  <script src="/i18n.js?v=81-inspection-cta" defer></script>
   <!-- role=region plus a name so the bar's text sits inside a landmark: it
        lives outside main/footer by design (fixed, revealed on exit intent) and
        axe flags any content that belongs to no landmark. Same pattern as the
@@ -1326,7 +1326,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="/app.js?v=79-chat-glow" defer></script>
+  <script src="/app.js?v=81-inspection-cta" defer></script>
   <script src="/quote-form.js?v=4-inspection" defer></script>
 </body>
 </html>
