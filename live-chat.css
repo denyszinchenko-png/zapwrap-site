@@ -22,3 +22,12 @@
 .zw-live-chat button:focus-visible,.zw-live-chat a:focus-visible{outline:3px solid white;outline-offset:3px}
 .zw-chat-status{font-size:13px!important;font-weight:650!important}
 @media(max-width:720px){.zw-live-chat{right:12px;bottom:calc(68px + env(safe-area-inset-bottom));}.zw-chat-launcher{min-height:46px;padding:10px 14px}.zw-chat-panel{max-height:calc(100dvh - 150px);padding:15px}.zw-chat-expanded .mbar{visibility:hidden}}
+
+/* Form fields begin more than 46px from the mobile left screen edge.
+   Keep the 44px hit target in that gutter, not over the typed details. */
+@media(max-width:860px){
+  .zw-live-chat.zw-chat-form-area:not(.zw-chat-panel-open){left:2px;right:auto;}
+  .zw-chat-form-area:not(.zw-chat-panel-open) .zw-chat-launcher{width:44px;min-height:44px;height:44px;justify-content:center;padding:0;}
+  .zw-chat-form-area:not(.zw-chat-panel-open) .zw-chat-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  .zw-chat-form-area:not(.zw-chat-panel-open) .zw-chat-launcher::after{inset:-2px;}
+}

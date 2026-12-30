@@ -17,7 +17,7 @@
   };
   function getLang() { return (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en"; }
   var lang=getLang(), t=copy[lang], state="idle", opened=false, pending=false, timer;
-  var css=document.createElement("link"); css.rel="stylesheet"; css.href="/live-chat.css?v=2";
+  var css=document.createElement("link"); css.rel="stylesheet"; css.href="/live-chat.css?v=3";
   document.head.appendChild(css);
   var root=document.createElement("aside"); root.className="zw-live-chat"; root.setAttribute("aria-label",t.greeting);
   var button=document.createElement("button");button.type="button";button.className="zw-chat-launcher";button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls","zw-chat-panel");
@@ -26,7 +26,7 @@
   var outline=document.createElementNS(svg.namespaceURI,"path");outline.setAttribute("d","M20.5 11.2a8.6 8.6 0 0 1-8.7 8.5 9.1 9.1 0 0 1-3.4-.7L4 21l1-4.5a8.5 8.5 0 0 1-1.8-5.3 8.7 8.7 0 0 1 17.3 0Z");outline.setAttribute("fill","none");outline.setAttribute("stroke","currentColor");outline.setAttribute("stroke-width","1.8");outline.setAttribute("stroke-linejoin","round");svg.append(outline);
   [8,12,16].forEach(function (x) {var c=document.createElementNS(svg.namespaceURI,"circle");c.setAttribute("cx",x);c.setAttribute("cy",11.5);c.setAttribute("r","1");c.setAttribute("fill","currentColor");svg.append(c);});
   icon.append(svg);
-  var label=document.createElement("span");label.textContent=t.button;button.append(icon,label);
+  var label=document.createElement("span");label.className="zw-chat-label";label.textContent=t.button;button.append(icon,label);
   var panel=document.createElement("section");panel.id="zw-chat-panel";panel.className="zw-chat-panel";panel.hidden=true;panel.setAttribute("aria-label",t.greeting);
   var heading=document.createElement("h2");heading.textContent=t.greeting;
   var intro=document.createElement("p");intro.textContent=t.intro;
@@ -38,7 +38,7 @@
   var close=document.createElement("button");close.type="button";close.className="zw-chat-close";close.textContent=t.cancel;
   var fallback=document.createElement("a");fallback.href=lang==="es"?"/es/#book":"/#book";fallback.textContent=t.fallback;fallback.hidden=true;
   actions.append(start,close);panel.append(heading,intro,notice,status,actions,fallback);root.append(panel,button);document.body.appendChild(root);
-  function setPanel(show){panel.hidden=!show;button.setAttribute("aria-expanded",String(show));}
+  function setPanel(show){panel.hidden=!show;root.classList.toggle("zw-chat-panel-open",show);button.setAttribute("aria-expanded",String(show));}
   function setStatus(text){status.textContent=text;status.hidden=!text;}
   function restoreLauncher(){opened=false;button.hidden=false;document.documentElement.classList.remove("zw-chat-expanded");}
   function applyLanguage(){
@@ -85,6 +85,16 @@
   start.addEventListener("click",loadChat);
   close.addEventListener("click",function(){pending=false;setPanel(false);button.focus();});
   root.addEventListener("keydown",function(e){if(e.key==="Escape"){pending=false;setPanel(false);button.focus();}});
+  // The wide mobile launcher must not cover an inspection field. While the
+  // form is visible, retain a 44px chat button in the left outside gutter;
+  // the regular labelled launcher and chat panel return everywhere else.
+  var inspection=document.getElementById("consult-form");
+  if(inspection&&"IntersectionObserver" in window){
+    var formArea=new IntersectionObserver(function(entries){
+      root.classList.toggle("zw-chat-form-area",entries[0].isIntersecting);
+    },{threshold:0});
+    formArea.observe(inspection);
+  }
   // Hide the launcher behind the existing analytics consent banner, without
   // making that separate consent a prerequisite for requesting support.
   var consent=document.querySelector(".consent");
