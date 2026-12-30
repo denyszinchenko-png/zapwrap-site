@@ -200,7 +200,7 @@ const real = realBuilds.length ? `        <aside class="viz-real" id="viz-real" 
 const noted = block.slice(0, -tail.length) + real + `        <p class="viz-note">${L.note}</p>\n` + tail;
 const blockFor = L.lang === "es" ? noted.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : noted;
 return head + intro + blockFor + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=81-inspection-cta" defer></script>\n</body>\n</html>\n';
+  '  <script src="/app.js?v=82-chat-form" defer></script>\n</body>\n</html>\n';
 }
 
 /* schema wants plain text, the page wants entities */

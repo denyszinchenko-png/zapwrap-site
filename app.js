@@ -2154,7 +2154,7 @@
 (function () {
   if (window.zwLiveChatInstalled || document.querySelector('script[data-zw-chat]')) return;
   var loader=document.createElement("script");
-  loader.src="/live-chat.js?v=2";loader.defer=true;
+  loader.src="/live-chat.js?v=3";loader.defer=true;
   loader.setAttribute("data-zw-chat","");
   document.head.appendChild(loader);
 })();
