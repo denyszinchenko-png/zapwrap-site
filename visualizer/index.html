@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=80" />
+  <link rel="stylesheet" href="/styles.css?v=81" />
   <link rel="stylesheet" href="/service.css?v=8" />
 </head>
 <body id="top">
@@ -41,7 +41,7 @@
       <img class="brand__logo" src="/assets/brand/zap-wrap-naples-logo.png" alt="" width="512" height="250" />
       <span class="brand__loc">Naples&nbsp;FL</span>
     </a>
-    <a class="btn btn--solid nav__cta" href="/#consult-form"><span class="nav__cta-full">Request an inspection</span><span class="nav__cta-short">Inspection</span></a>
+    <a class="btn btn--solid nav__cta" href="/?service=full-color-change#consult-form" data-build-link><span class="nav__cta-full">Request an inspection</span><span class="nav__cta-short">Inspection</span></a>
     <button class="nav__burger" id="nav-burger" type="button" aria-controls="nav-links" aria-expanded="false">
       <span class="nav__burger-label">Menu</span>
       <span class="nav__burger-icon" aria-hidden="true">
@@ -400,11 +400,11 @@
             <span id="viz-remove-label" hidden data-i18n="viz.remove">Remove</span>
           </div>
           <p class="filmbar__cta is-in" id="film-cta">
-            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Request an in-person inspection</a>
+            <a class="btn btn--solid" id="viz-inspection-link" href="/?service=full-color-change#consult-form" data-build-link data-i18n="cta.link">Request an in-person inspection</a>
+            <a class="viz-formlink" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="viz.whatsapp">Or message us on WhatsApp</a>
           </p>
           <p class="viz-actions" id="viz-actions" hidden>
             <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">Share this build</button>
-            <a class="viz-formlink" href="/#book" data-build-link data-i18n="viz.form">Or send it through the site form</a>
             <a class="viz-formlink" href="/?visit=1#book" data-visit-link data-i18n="viz.visit">See these films in person first</a>
             <span id="viz-copied" hidden data-i18n="viz.copied">Link copied</span>
           </p>
@@ -421,7 +421,7 @@
             </span>
           </a>
         </aside>
-        <script type="application/json" id="viz-builds">[{"code":"3M M261","finish":"matte","film":"Matte Dark Gray","car":"2026 BMW X6 M Competition","city":"Naples","url":"/work/2026-bmw-x6-m-matte-dark-gray-wrap-naples/","img":"/assets/x6/x6-front-w900.webp","alt":"2026 BMW X6 M Competition wrapped in matte dark gray vinyl by Zap Wrap Naples FL, front three-quarter view"},{"code":"TECKWRAP SCM23","finish":"matte","film":"Lizard Grey","car":"2026 Tesla Cybertruck","city":"Naples","url":"/work/tesla-cybertruck-lizard-grey-wrap-naples/","img":"/assets/work/cybertruck/ct-front34-w900.webp","alt":"Tesla Cybertruck wrapped in TeckWrap Super Matte Lizard Grey SCM23 by Zap Wrap Naples FL, front three-quarter view"},{"code":"TECKWRAP CG50-HD","finish":"gloss","film":"Strawberry Milk","car":"2026 Ford Bronco","city":"Marco Island","url":"/work/ford-bronco-strawberry-milk-wrap-naples/","img":"/assets/work/bronco/bronco-front34-w900.webp","alt":"Ford Bronco four-door wrapped in TeckWrap Color Gloss Strawberry Milk CG50-HD by Zap Wrap Naples FL, front three-quarter view"}]</script>
+        <script type="application/json" id="viz-builds">[{"code":"3M M261","finish":"matte","film":"Matte Dark Gray","car":"2026 BMW X6 M Competition","city":"Naples","url":"/work/2026-bmw-x6-m-matte-dark-gray-wrap-naples/","img":"/assets/x6/x6-front-w900.webp","alt":"2026 BMW X6 M Competition wrapped in matte dark gray vinyl by Zap Wrap Naples FL, front three-quarter view"},{"code":"TECKWRAP SCM23","finish":"matte","film":"Lizard Grey","car":"2026 Tesla Cybertruck","city":"Naples","url":"/work/tesla-cybertruck-lizard-grey-wrap-naples/","img":"/assets/work/cybertruck/ct-front34-w900.webp","alt":"Tesla Cybertruck wrapped in TeckWrap Super Matte Lizard Grey SCM23 by Zap Wrap Naples FL, front three-quarter view"},{"code":"TECKWRAP CG50-HD","finish":"gloss","film":"Strawberry Milk","car":"2026 Ford Bronco","city":"Marco Island","url":"/work/ford-bronco-strawberry-milk-wrap-naples/","img":"/assets/work/bronco/bronco-front34-w900.webp","alt":"Ford Bronco four-door wrapped in TeckWrap Color Gloss Strawberry Milk CG50-HD by Zap Wrap Naples FL, front three-quarter view"},{"code":"3M HG12","finish":"gloss","film":"High Gloss Black","car":"2025 BMW i5 xDrive40","city":"","url":"/work/2025-bmw-i5-black-edition-chrome-delete-naples/","img":"/assets/work/bmw-i5-black-edition/i5-front34-w900.webp","alt":"Finished white 2025 BMW i5 xDrive40 with gloss-black grille surround and roof accents by Zap Wrap Naples FL, front three-quarter view"}]</script>
         <p class="viz-note">A screen is a preview, not a match. The color is confirmed against your own paint with a physical sample before anything is ordered.</p>
       </div>
     </section>
@@ -431,7 +431,7 @@
         <h2 id="cta-h" class="section__h">Found a color worth seeing in person<span class="dot">?</span></h2>
         <p class="sp-prose">Send your car and selected film to arrange a visit. Denys inspects your car in person and confirms the scope and quote before any material is ordered.</p>
         <div class="sp-hero__cta">
-          <a class="btn btn--solid" href="/#book" data-build-link>Request an in-person inspection <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--solid" href="/?service=full-color-change#consult-form" data-build-link>Request an in-person inspection <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn--ghost" href="/films/">Browse the full color catalog</a>
         </div>
       </div>
@@ -542,6 +542,6 @@
     ]
   }
   </script>
-  <script src="/app.js?v=79-chat-glow" defer></script>
+  <script src="/app.js?v=81-inspection-cta" defer></script>
 </body>
 </html>

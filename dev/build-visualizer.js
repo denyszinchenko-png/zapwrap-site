@@ -64,7 +64,7 @@ let block = home.slice(start, end).trimEnd();
 block = block
   /* the block is lifted to a subdirectory, so relative asset paths break */
   .replace(/(src|srcset)="assets\//g, '$1="/assets/')
-  .replace(/href="#book" data-build-link/g, 'href="/#book" data-build-link')
+  .replace(/href="#consult-form" data-build-link/g, 'href="/?service=full-color-change#consult-form" data-build-link')
   .replace(/href="#book" data-visit-link/g, 'href="/?visit=1#book" data-visit-link')
   .replace(/ visualizer--teaser/g, " visualizer--page")
   .replace(/\n\s*<p class="viz-more">[\s\S]*?<\/p>/g, "")
@@ -107,6 +107,7 @@ const desc = EN.desc;
 
 const head = shell
   .slice(0, shell.indexOf('    <section class="sp-hero'))
+  .replace('class="btn btn--solid nav__cta" href="/#consult-form"', 'class="btn btn--solid nav__cta" href="/?service=full-color-change#consult-form" data-build-link')
   .replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
   .replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)
   .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${URL}$2`)
@@ -144,7 +145,7 @@ const outro =
         <h2 id="cta-h" class="section__h">${L.ctaH}<span class="dot">${L.ctaMark}</span></h2>
         <p class="sp-prose">${L.ctaP}</p>
         <div class="sp-hero__cta">
-          <a class="btn btn--solid" href="/#book" data-build-link>${L.btn1} <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--solid" href="/?service=full-color-change#consult-form" data-build-link>${L.btn1} <span aria-hidden="true">&rarr;</span></a>
           <a class="btn btn--ghost" href="/films/">${L.btn2}</a>
         </div>
       </div>
@@ -199,7 +200,7 @@ const real = realBuilds.length ? `        <aside class="viz-real" id="viz-real" 
 const noted = block.slice(0, -tail.length) + real + `        <p class="viz-note">${L.note}</p>\n` + tail;
 const blockFor = L.lang === "es" ? noted.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : noted;
 return head + intro + blockFor + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=79-chat-glow" defer></script>\n</body>\n</html>\n';
+  '  <script src="/app.js?v=81-inspection-cta" defer></script>\n</body>\n</html>\n';
 }
 
 /* schema wants plain text, the page wants entities */

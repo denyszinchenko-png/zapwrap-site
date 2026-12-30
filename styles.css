@@ -3285,7 +3285,9 @@ button.btn--ghost { background: transparent; }
   margin-top: 1rem;
 }
 .filmpick__foot .film-selection { margin: 0; flex: 1 1 15rem; }
-.filmpick__foot .filmbar__cta { margin: 0; flex: 0 0 auto; }
+.filmpick__foot .filmbar__cta { margin: 0; flex: 0 0 auto; display: grid; justify-items: center; gap: 0.15rem; }
+.filmbar__cta .viz-formlink { margin: 0; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+.visualizer a[aria-disabled="true"], .nav__cta[aria-disabled="true"] { opacity: 0.55; cursor: wait; }
 /* My picks: up to three kept films, one tap flips the car between them */
 .viz-picks {
   flex: 1 1 100%;

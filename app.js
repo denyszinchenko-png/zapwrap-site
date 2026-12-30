@@ -510,10 +510,13 @@
         return;
       }
       var car = CARS[key];
-      if (!heroCar || !carImg || !car || key === currentCar) return;
+      if (!heroCar || !carImg || !car) return;
+      if (key === currentCar) { ++carRequest; updateCtaLink(); return; }
       var carSrc = siteAsset(car.src);
       var carMask = siteAsset(car.mask);
       var requestId = ++carRequest;
+      // Do not let an inspection link send the previous model while the new template loads.
+      updateCtaLink();
       var loader = new Image();
       var maskLoader = new Image();
       var loadedParts = 0;
@@ -540,7 +543,7 @@
         }
       };
       var restoreSelection = function () {
-        if (requestId === carRequest) carSelect.value = currentCar;
+        if (requestId === carRequest) selectCar(currentCar);
       };
       loader.onload = commitCar;
       maskLoader.onload = commitCar;
@@ -716,6 +719,10 @@
       : "Hi! I want a " + film + " wrap on my " + car + (others ? ". Also considering: " + others : "") + ". I would like to arrange an in-person inspection.";
     filmCtaLink.href = "https://wa.me/12394065533?text=" + encodeURIComponent(msg);
     updateBuildLinks();
+    var pending = (carSelect && carSelect.value !== currentCar) || !!pendingWrap;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-build-link], [data-visit-link], #film-cta-link"), function (a) {
+      if (pending) a.setAttribute("aria-disabled", "true"); else a.removeAttribute("aria-disabled");
+    });
     renderPicks();
   };
 
@@ -724,6 +731,23 @@
      a link opens on the same build. The links to the quote form carry the car
      and film as text, and the form on the home page picks them up. ---- */
   var vizPage = document.querySelector(".visualizer--page");
+  // Both the full visualizer and home teaser keep the actual selected vehicle
+  // and film intact. The home form is already in the document, so do not reload
+  // it or discard visitor-entered fields.
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("[data-build-link], [data-visit-link], #film-cta-link") : null;
+    if (!a) return;
+    if (a.getAttribute("aria-disabled") === "true") { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (vizPage || !a.hasAttribute("data-build-link")) return;
+    syncCarToQuote();
+    syncFilmToQuote();
+    var service = document.getElementById("f-service");
+    if (service && !service.value) {
+      service.value = "full-color-change";
+      service.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }, true);
+
   var buildRestoring = false;
   var pendingWrap = null;
   var MAX_PARAM = 80;
@@ -839,13 +863,14 @@
   var updateBuildLinks = function () {
     if (!vizPage) return;
     var home = document.documentElement.lang === "es" ? "/es/" : "/";
-    var qs = [];
+    var qs = ["service=full-color-change"];
     if (CARS[currentCar]) qs.push("vehicle=" + encodeURIComponent(CARS[currentCar].name));
     var others = otherPicksText();
     if (filmText()) qs.push("film=" + encodeURIComponent(filmText() + (others ? "; also considering " + others : "")));
-    var href = home + (qs.length ? "?" + qs.join("&") : "") + "#book";
+    var href = home + (qs.length ? "?" + qs.join("&") : "") + "#consult-form";
     Array.prototype.forEach.call(document.querySelectorAll("[data-build-link]"), function (a) { a.href = href; });
     // the lighter ask: come and look at the samples, no quote yet
+    qs[0] = "service=advise-me";
     qs.push("visit=1");
     var visitHref = home + "?" + qs.join("&") + "#book";
     Array.prototype.forEach.call(document.querySelectorAll("[data-visit-link]"), function (a) { a.href = visitHref; });
@@ -889,7 +914,7 @@
     realBox.hidden = false;
   };
   var syncBuild = function () {
-    if (!vizPage || demoActive || buildRestoring || !history.replaceState) return;
+    if (!vizPage || demoActive || buildRestoring || !history.replaceState || (carSelect && carSelect.value !== currentCar)) return;
     try {
       var sp = new URLSearchParams(location.search);
       sp.set("car", currentCar);
@@ -901,6 +926,7 @@
   };
   var finishRestore = function () {
     pendingWrap = null;
+    updateCtaLink();
     if (!buildRestoring) return;
     buildRestoring = false;
     syncBuild();
@@ -998,7 +1024,7 @@
         });
       }
       if (wantChip) wantChip.click();
-      else if (wantWrap) pendingWrap = wantWrap;   // the catalog block below picks it up
+      else if (wantWrap) { pendingWrap = wantWrap; updateCtaLink(); }   // catalog restores asynchronously
       if (carKnown && wantCar !== currentCar) selectCar(wantCar);
       if (!pendingWrap) finishRestore();
     }
