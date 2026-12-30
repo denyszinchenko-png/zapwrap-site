@@ -1,0 +1,18 @@
+.zw-live-chat{position:fixed;right:18px;bottom:18px;z-index:110;max-width:calc(100vw - 30px);font:600 14px/1.4 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;color:#f4f4f5;text-align:left}
+.zw-live-chat [hidden]{display:none!important}
+.zw-live-chat.zw-chat-cookie-notice{visibility:hidden;pointer-events:none}
+.zw-chat-launcher{display:flex;align-items:center;gap:9px;background:#f2dc00;color:#111;border:1px solid #f2dc00;border-radius:999px;padding:12px 17px;min-height:48px;font:700 14px/1.2 inherit;font-family:inherit;font-size:14px;font-weight:750;box-shadow:0 5px 24px #0008;cursor:pointer;margin-left:auto}
+.zw-chat-dot{color:#111;font-size:15px;line-height:1}
+.zw-chat-panel{width:min(350px,calc(100vw - 34px));max-height: min(530px,70vh);overflow:auto;background:#15151a;border:1px solid #55555b;border-radius:14px;padding:18px;margin-bottom:10px;box-shadow:0 10px 40px #000a;box-sizing:border-box}
+.zw-chat-panel h2{font-size:19px;text-transform:none;letter-spacing:0;margin:0 0 11px;color:#fff}
+.zw-chat-panel p{margin:0 0 13px;font-size:14px;font-weight:400;color:#ececec;line-height:1.45;letter-spacing:0}
+.zw-chat-panel .zw-chat-notice{font-size:12px;color:#c9c9ce}
+.zw-chat-panel a{color:#f2dc00;text-decoration:underline}
+.zw-chat-actions{display:flex;gap:8px;align-items:center}
+.zw-chat-actions button{font:700 14px/1.2 system-ui,sans-serif;min-height:44px;padding:10px 14px;border-radius:8px;cursor:pointer}
+.zw-chat-start{background:#f2dc00;color:#111;border:1px solid #f2dc00;flex:1}
+.zw-chat-close{background:transparent;color:white;border:1px solid #666}
+.zw-chat-actions button:disabled{opacity:.55;cursor:wait}
+.zw-live-chat button:focus-visible,.zw-live-chat a:focus-visible{outline:3px solid white;outline-offset:3px}
+.zw-chat-status{font-size:13px!important;font-weight:650!important}
+@media(max-width:720px){.zw-live-chat{right:12px;bottom:calc(68px + env(safe-area-inset-bottom));}.zw-chat-launcher{min-height:46px;padding:10px 14px}.zw-chat-panel{max-height:calc(100dvh - 150px);padding:15px}.zw-chat-expanded .mbar{visibility:hidden}}

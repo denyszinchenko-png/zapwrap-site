@@ -2123,3 +2123,12 @@
   if (ok) ok.addEventListener("click", function () { apply("allow"); });
   if (no) no.addEventListener("click", function () { apply("deny"); });
 })();
+
+/* Live chat: the launcher is local; the external service starts on request. */
+(function () {
+  if (window.zwLiveChatInstalled || document.querySelector('script[data-zw-chat]')) return;
+  var loader=document.createElement("script");
+  loader.src="/live-chat.js?v=1";loader.defer=true;
+  loader.setAttribute("data-zw-chat","");
+  document.head.appendChild(loader);
+})();
