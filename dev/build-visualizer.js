@@ -80,8 +80,8 @@ const EN = {
   lead: "Pick the body closest to your car and try films on it. Every swatch carries the real film code.",
   note: "A screen is a preview, not a match. The color is confirmed against your own paint with a physical sample before anything is ordered.",
   ctaH: "Found a color worth seeing in person", ctaMark: "?",
-  ctaP: "Send the car and the film you landed on. We confirm availability, inspect the paint and put the scope in writing before any material is ordered.",
-  btn1: "Request a vehicle review", btn2: "Browse the full color catalog",
+  ctaP: "Send your car and selected film to arrange a visit. Denys inspects your car in person and confirms the scope and quote before any material is ordered.",
+  btn1: "Request an in-person inspection", btn2: "Browse the full color catalog",
   realExact: "This exact film on a real car", realFinish: "Same finish on a real car, different color", realMore: "See the build",
   ariaTool: "Wrap visualizer",
   ldName: "Zap Wrap Naples car wrap color visualizer", lang: "en",
@@ -95,8 +95,8 @@ const ES = {
   lead: "Elige la carrocer&iacute;a m&aacute;s parecida a tu auto y prueba pel&iacute;culas encima. Cada muestra lleva el c&oacute;digo real de la pel&iacute;cula.",
   note: "Una pantalla es una vista previa, no una coincidencia exacta. El color se confirma sobre tu propia pintura con una muestra f&iacute;sica antes de pedir nada.",
   ctaH: "&iquest;Encontraste un color que vale la pena ver en persona", ctaMark: "?",
-  ctaP: "Env&iacute;anos el auto y la pel&iacute;cula que elegiste. Confirmamos disponibilidad, inspeccionamos la pintura y dejamos el alcance por escrito antes de pedir material.",
-  btn1: "Solicitar revisi&oacute;n del veh&iacute;culo", btn2: "Ver el cat&aacute;logo completo de colores",
+  ctaP: "Envíanos los datos de tu auto y el vinilo elegido para coordinar una cita. Denys inspeccionará tu auto en persona y confirmará el alcance y la cotización antes de pedir material.",
+  btn1: "Solicitar una inspección en persona", btn2: "Ver el cat&aacute;logo completo de colores",
   realExact: "Esta misma pel&iacute;cula en un auto real", realFinish: "El mismo acabado en un auto real, otro color", realMore: "Ver el trabajo",
   ariaTool: "Visualizador de wrap",
   ldName: "Visualizador de colores para wrap de Zap Wrap Naples", lang: "es",
@@ -199,7 +199,7 @@ const real = realBuilds.length ? `        <aside class="viz-real" id="viz-real" 
 const noted = block.slice(0, -tail.length) + real + `        <p class="viz-note">${L.note}</p>\n` + tail;
 const blockFor = L.lang === "es" ? noted.replace(/aria-label="Wrap visualizer"/, `aria-label="${L.ariaTool}"`) : noted;
 return head + intro + blockFor + "\n\n" + outro + footer + ld +
-  '  <script src="/app.js?v=74-plerdy" defer></script>\n</body>\n</html>\n';
+  '  <script src="/app.js?v=77-inspection-form" defer></script>\n</body>\n</html>\n';
 }
 
 /* schema wants plain text, the page wants entities */

@@ -46,7 +46,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-cyrillic.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=78" />
+  <link rel="stylesheet" href="/styles.css?v=79" />
 </head>
 <body id="top">
 
@@ -60,7 +60,7 @@
       <img class="brand__logo" src="/assets/brand/zap-wrap-naples-logo.png" alt="" width="512" height="250" />
       <span class="brand__loc">Naples&nbsp;FL</span>
     </a>
-    <a class="btn btn--solid nav__cta" href="#consult-form"><span class="nav__cta-full" data-i18n="nav.cta">Записаться</span><span class="nav__cta-short" data-i18n="nav.cta.s">Узнать цену</span></a>
+    <a class="btn btn--solid nav__cta" href="#consult-form"><span class="nav__cta-full" data-i18n="nav.cta">Записаться</span><span class="nav__cta-short" data-i18n="nav.cta.s">Осмотр</span></a>
     <!-- Единое меню освобождает верхнюю строку и сохраняет одинаковую
          навигацию на компьютере, планшете и телефоне. -->
     <button class="nav__burger" id="nav-burger" type="button"
@@ -455,7 +455,7 @@
             <span id="viz-remove-label" hidden data-i18n="viz.remove">Убрать</span>
           </div>
           <p class="filmbar__cta is-in" id="film-cta">
-            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Получить точную оценку в этом цвете</a>
+            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Записаться на осмотр</a>
           </p>
           <p class="viz-actions" id="viz-actions" hidden>
             <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">Поделиться сборкой</button>
@@ -593,13 +593,6 @@
             <h3 class="svc__name" data-i18n="svc.ceramic">Керамика <span class="svc__tag">финиш</span></h3>
             <p class="svc__desc" data-i18n="svc.ceramic.d">Керамический слой поверх свежей плёнки: легче мойка, глубже финиш. Только поверх врапа.</p>
           </li>
-          <!-- PPF: listed because the studio does install it on request (owner
-               decision 2026-12-01), deliberately last and unpromoted. Vinyl stays
-               the specialty: no PPF page, no PPF ads, no PPF in social content. -->
-          <li class="svc__row svc__row--addon reveal">
-            <h3 class="svc__name" data-i18n="svc.ppf">Защитная плёнка на ЛКП <span class="svc__tag">по запросу</span></h3>
-            <p class="svc__desc" data-i18n="svc.ppf.d">Прозрачная плёнка на детали, которые ловят камни, обычно передок. Попросите, и посчитаем; винил при этом остаётся тем, чем студия занимается каждый день.</p>
-          </li>
         </ul>
         <!-- Pricing policy, owner copy 2026-12-01. No figures on purpose: the
              argument is the method, not a number. Em-dashes from the source draft
@@ -616,7 +609,7 @@
           </ul>
           <p class="svc__inspect-foot" data-i18n="insp.how"><strong>Как считаем.</strong> Пришлите данные машины и чёткие фото для предварительной оценки. До заказа плёнки и до начала работ мы смотрим машину вживую, чтобы подтвердить состояние поверхности, финальный объём и точную письменную цену.</p>
         </div>
-        <p class="svc__quote" data-i18n="svc.quote">Цена зависит от машины, площади, плёнки и состояния поверхности. Отправьте чёткие фото для предварительной оценки; итоговая письменная цена формируется после осмотра и согласования объёма. <a href="#consult-form">Отправить машину</a></p>
+        <p class="svc__quote" data-i18n="svc.quote">Цена зависит от машины, объёма работ, плёнки и состояния ЛКП. Фото помогут подготовиться к визиту. Денис даст индивидуальную смету после очного осмотра. <a href="#consult-form">Записаться на осмотр</a></p>
       </div>
     </section>
 
@@ -653,7 +646,7 @@
           <li class="step reveal">
             <span class="step__n">1</span>
             <h3 data-i18n="proc.1.t">Личная консультация</h3>
-            <p data-i18n="proc.1.d">Отправьте год, марку, модель, чёткие фото и желаемый финиш. Мы скажем, нужен ли личный осмотр до итоговой цены.</p>
+            <p data-i18n="proc.1.d">Пришлите год, марку, модель, фото и выбранный финиш. Денис согласует очный осмотр до расчёта стоимости.</p>
           </li>
           <li class="step reveal">
             <span class="step__n">2</span>
@@ -700,7 +693,7 @@
         </details>
         <details class="qa">
           <summary data-i18n="faq.6.q">Сколько стоит оклейка?</summary>
-          <p data-i18n="faq.6.a">Каждая оклейка считается индивидуально, после того как мы посмотрели машину, фото и выбранную плёнку. Вслепую цену не угадываем: итоговая письменная цена зависит от размера машины, сложности кузова, объёма разборки ради чистых кромок, линейки плёнки и реального состояния ЛКП. Если есть перекрашенные детали, сколы или проблемы поверхности, которым нужна дополнительная подготовка, мы находим их заранее на очном осмотре, чтобы по ходу работы сюрпризов не было.</p>
+          <p data-i18n="faq.6.a">Денис рассчитывает стоимость оклейки индивидуально только после очного осмотра автомобиля. На цену влияют размер и сложность кузова, плёнка, объём разборки и состояние ЛКП. Фото и визуализатор помогают подготовиться к визиту, но не определяют цену.</p>
         </details>
         <details class="qa">
           <summary data-i18n="faq.7.q">Какие плёнки ставите?</summary>
@@ -729,7 +722,7 @@
       <div class="wrap book__grid">
         <div class="book__pitch">
           <h2 id="book-h" class="section__h" data-i18n="book.h">Заявка на осмотр машины<span class="dot">.</span></h2>
-          <p class="section__lead" data-i18n="book.lead">Пришлите данные машины и чёткие фото. Денис смотрит каждую заявку лично и говорит, нужен ли осмотр вживую для итоговой письменной сметы.</p>
+          <p class="section__lead" data-i18n="book.lead">Пришлите данные машины, фото и выбранный финиш. Денис лично согласует визит в студию и рассчитает стоимость только после очного осмотра.</p>
           <ul class="book__contact" role="list">
             <li><span class="book__k" data-i18n="book.call">Телефон</span><span><a href="tel:+12394065533">(239) 406-5533</a> <span class="book__note">&middot; Naples studio line</span></span></li>
             <li><span class="book__k">Messenger</span><a href="https://m.me/ZapWrapNaples" rel="noopener" data-i18n="book.msg">Написать студии</a></li>
@@ -761,7 +754,6 @@
               <option value="custom-graphics" data-i18n="f.o4">Графика и полосы на заказ</option>
               <option value="fleet" data-i18n="f.o5">Коммерческий / автопарк</option>
               <option value="ceramic-addon" data-i18n="f.o6">Керамический финиш с новой оклейкой</option>
-              <option value="ppf" data-i18n="f.o8">Защитная плёнка на ЛКП</option>
               <option value="advise-me" data-i18n="f.o7">Пока не знаю - посоветуйте</option>
             </select>
           </div>
@@ -799,11 +791,12 @@
           </div>
           <div class="field field--pref form__direct">
             <fieldset class="pref">
-              <legend class="pref__legend" data-i18n="f.pref">Как удобнее связаться</legend>
+              <legend class="pref__legend" data-i18n="f.pref">Как Денису вам ответить?</legend>
+              <p class="field__hint" data-i18n="f.pref.hint">Форма отправляется в студию. Выбор определяет только способ ответа Дениса.</p>
               <div class="pref__row">
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="sms" checked /><span data-i18n="f.pref.sms">SMS</span></label>
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="whatsapp" /><span data-i18n="f.pref.wa">WhatsApp</span></label>
-                <label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span data-i18n="f.pref.call">Звонок</span></label>
+                <label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span data-i18n="f.pref.call">Перезвоните мне</span></label>
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="email" /><span data-i18n="f.pref.email">Почта</span></label>
               </div>
             </fieldset>
@@ -820,29 +813,32 @@
             <input id="f-website" type="text" tabindex="-1" autocomplete="off" />
           </div>
           <button class="btn btn--solid form__submit" id="form-send" type="submit">
-            <span class="form__direct" data-i18n="f.send">Отправить на рассмотрение</span>
-            <span class="form__wa-only" data-i18n="f.submit">Получить следующий шаг в WhatsApp <span aria-hidden="true">&rarr;</span></span>
+            <span class="form__direct" data-i18n="f.send">Отправить заявку на осмотр в студию</span>
+            <span class="form__wa-only" data-i18n="f.submit">Записаться через WhatsApp</span>
             <span aria-hidden="true">&rarr;</span>
           </button>
-          <button class="btn btn--ghost form__second form__direct" id="form-wa" type="submit" data-i18n="f.whatsapp">Привычнее WhatsApp? Открыть готовый чат</button>
+          <button class="btn btn--ghost form__second form__direct" id="form-wa" type="submit" data-i18n="f.whatsapp">Отправить через WhatsApp</button>
+          <p class="field__hint form__direct" data-i18n="f.wa.hint">WhatsApp откроет черновик. Прикрепите фото в чате и нажмите «Отправить».</p>
           <p class="form__state" id="form-state" role="status" aria-live="polite"></p>
           <ol class="book__next" role="list">
-            <li class="form__direct" data-i18n="book.next.0">Заявка и фото падают в студию. От вас больше ничего не нужно.</li>
+            <li class="form__direct" data-i18n="book.next.0">Заявка и фото поступят в студию. Денис свяжется с вами для согласования времени осмотра.</li>
             <li class="form__wa-only" data-i18n="book.next.1">Заявка откроется в WhatsApp заполненной. Добавь чёткие фото машины, проверь данные и нажми Отправить.</li>
             <li data-i18n="book.next.2">Денис проверит машину, желаемый объём работ и направление по плёнке.</li>
-            <li data-i18n="book.next.3">Если нужен осмотр, мы сразу скажем. Финальный объём, письменная оценка и доступные даты следуют после подтверждения.</li>
+            <li data-i18n="book.next.3">Привезите машину в студию. Денис осмотрит её, согласует объём работ и подготовит индивидуальную смету.</li>
           </ol>
-          <p class="form__fine form__direct" data-i18n="f.nospam">Никаких автоматических смет и продающего спама. Денис смотрит машину сам и отвечает следующим шагом или свободными окнами для осмотра в студии в Нейплсе.</p>
+          <p class="form__fine form__direct" data-i18n="f.nospam">Без автоматических смет и цен онлайн. Денис лично согласует время осмотра в студии.</p>
           <p class="form__fine form__direct" data-i18n="f.fine2">Данные и фото уходят в студию, чтобы посчитать эту машину, и больше никуда. Читайте <a href="/privacy.html">Политику конфиденциальности</a>.</p>
           <p class="form__fine form__wa-only" data-i18n="f.fine">После отправки WhatsApp открывает эти данные в готовом сообщении и получает информацию из ссылки. Zap Wrap получает сообщение только после нажатия Отправить. См. <a href="/privacy.html">политику конфиденциальности</a>.</p>
-          <p class="form__fine" data-i18n="f.alt">Нет WhatsApp? <a href="tel:+12394065533">Позвони (239) 406-5533</a> или <a href="sms:+12394065533">напиши SMS</a> с теми же данными.</p>
+          <p class="form__fine" data-i18n="f.alt">Вопросы перед отправкой? <a href="tel:+12394065533">Позвоните (239) 406-5533</a> или <a href="sms:+12394065533">напишите в студию</a>.</p>
           <div hidden id="form-strings">
             <span data-i18n="f.msg.sending">Отправляем заявку&hellip;</span>
-            <span data-i18n="f.msg.sent">Готово. Денис смотрит машину и фото и возвращается со следующим шагом.</span>
+            <span data-i18n="f.msg.sent">Заявка получена. Денис свяжется с вами для согласования очного осмотра.</span>
             <span data-i18n="f.msg.fail">Не ушло. Попробуйте ещё раз или отправьте в WhatsApp, ничего не потеряется.</span>
             <span data-i18n="f.msg.err.car">Напишите год, марку и модель машины.</span>
             <span data-i18n="f.msg.err.service">Выберите, что нужно.</span>
             <span data-i18n="f.msg.err.contact">Оставьте телефон или почту, иначе ответить некуда.</span>
+            <span data-i18n="f.msg.err.phone">Укажите телефон для SMS, WhatsApp или звонка либо выберите почту.</span>
+            <span data-i18n="f.msg.err.email">Укажите email или выберите способ ответа по телефону.</span>
             <span data-i18n="f.msg.err.max">Пять фото это предел. Выберите пять, где машина видна лучше всего.</span>
             <span data-i18n="f.msg.err.type">Это не фото.</span>
             <span data-i18n="f.msg.err.big">Фото слишком тяжёлое. Возьмите другое.</span>
@@ -1026,13 +1022,6 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Chrome delete"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Paint protection film, installed on request"
         }
       },
       {
@@ -1302,44 +1291,6 @@
               }
             ]
           }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Paint protection film",
-            "description": "Clear protective film installed on request, usually on the front end. Not a promoted service: this studio specialises in vinyl.",
-            "url": "https://zapwrapnaples.com/",
-            "provider": {
-              "@id": "https://zapwrapnaples.com/#business"
-            },
-            "areaServed": [
-              {
-                "@type": "City",
-                "name": "Naples"
-              },
-              {
-                "@type": "City",
-                "name": "Bonita Springs"
-              },
-              {
-                "@type": "City",
-                "name": "Estero"
-              },
-              {
-                "@type": "City",
-                "name": "Marco Island"
-              },
-              {
-                "@type": "City",
-                "name": "Fort Myers"
-              },
-              {
-                "@type": "City",
-                "name": "Cape Coral"
-              }
-            ]
-          }
         }
       ]
     }
@@ -1355,7 +1306,7 @@
       { "@type": "Question", "name": "Это правда дешевле перекраса?", "acceptedAnswer": { "@type": "Answer", "text": "Оклейка может быть обратимой альтернативой перекрасу. Реальная стоимость и результат снятия зависят от объёма, плёнки и состояния поверхности." } },
       { "@type": "Question", "name": "Можно оклеить лизинговую машину?", "acceptedAnswer": { "@type": "Answer", "text": "Часто да, но решает договор лизинга. Получите письменное разрешение, если оно требуется, и проверьте ЛКП перед установкой и снятием." } },
       { "@type": "Question", "name": "Как мыть оклеенную машину?", "acceptedAnswer": { "@type": "Answer", "text": "Руками или бесконтактно, без воска по мату и сатину, без прямой струи высокого давления по кромкам. Полный гайд по уходу выдаём при получении." } },
-      { "@type": "Question", "name": "Сколько стоит оклейка?", "acceptedAnswer": { "@type": "Answer", "text": "Каждая оклейка считается индивидуально, после того как мы посмотрели машину, фото и выбранную плёнку. Вслепую цену не угадываем: итоговая письменная цена зависит от размера машины, сложности кузова, объёма разборки ради чистых кромок, линейки плёнки и реального состояния ЛКП. Если есть перекрашенные детали, сколы или проблемы поверхности, которым нужна дополнительная подготовка, мы находим их заранее на очном осмотре, чтобы по ходу работы сюрпризов не было." } },
+      { "@type": "Question", "name": "Сколько стоит оклейка?", "acceptedAnswer": { "@type": "Answer", "text": "Денис рассчитывает стоимость оклейки индивидуально только после очного осмотра автомобиля. На цену влияют размер и сложность кузова, плёнка, объём разборки и состояние ЛКП. Фото и визуализатор помогают подготовиться к визиту, но не определяют цену." } },
       { "@type": "Question", "name": "Какие плёнки ставите?", "acceptedAnswer": { "@type": "Answer", "text": "Основные марки: 3M, Avery Dennison и KPMF. Другую профессиональную плёнку рассматриваем под конкретный финиш после проверки наличия, пригодности и рекомендаций производителя." } },
       { "@type": "Question", "name": "Где проходит работа?", "acceptedAnswer": { "@type": "Answer", "text": "Работа выполняется по адресу 524-A Industrial Blvd, Naples, FL 34104, только по записи. К нам приезжают из Bonita Springs, Marco Island, Fort Myers и Cape Coral." } },
       { "@type": "Question", "name": "Оклеиваете экзотики и суперкары?", "acceptedAnswer": { "@type": "Answer", "text": "Да, принимаем экзотические и спортивные автомобили. Низкий клиренс, датчики, карбон и сложные детали требуют осмотра и отдельного плана установки. Разборка и раскрой зависят от конкретной машины и согласованного объёма." } },
@@ -1363,7 +1314,7 @@
     ]
   }
   </script>
-  <script src="/i18n.js?v=75-local-seo" defer></script>
+  <script src="/i18n.js?v=77-inspection-form" defer></script>
   <!-- role=region plus a name so the bar's text sits inside a landmark: it
        lives outside main/footer by design (fixed, revealed on exit intent) and
        axe flags any content that belongs to no landmark. Same pattern as the
@@ -1375,7 +1326,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="/app.js?v=75-local-seo" defer></script>
-  <script src="/quote-form.js?v=3" defer></script>
+  <script src="/app.js?v=77-inspection-form" defer></script>
+  <script src="/quote-form.js?v=4-inspection" defer></script>
 </body>
 </html>

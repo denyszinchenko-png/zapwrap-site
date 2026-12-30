@@ -3,7 +3,7 @@ import {productById,PREVIEW_DISCLAIMER} from './products.mjs';
 import {localVehicleReview} from './vehicle-review.mjs';
 
 export const DRAFT_KEY='zapwrap-inquiry-draft-v1';
-export const QUOTE_NOTE='Final pricing is confirmed after reviewing your vehicle, paint condition and selected film.';
+export const QUOTE_NOTE='Denys provides your individual quote only after inspecting your vehicle in person and confirming the selected film and scope.';
 export function estimate(){return {status:'quote-required',label:'Quote required',currency:'USD',linearFeet:null,price:null,note:QUOTE_NOTE};}
 export function buildLink(build,base,ids){
   const clean=parseSavedBuild(JSON.stringify(build),ids),url=new URL(base);

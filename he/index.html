@@ -45,7 +45,7 @@
        hero headline paints in the real face on first visit. -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="image" href="/assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.css?v=78" />
+  <link rel="stylesheet" href="/styles.css?v=79" />
 </head>
 <body id="top">
 
@@ -59,7 +59,7 @@
       <img class="brand__logo" src="/assets/brand/zap-wrap-naples-logo.png" alt="" width="512" height="250" />
       <span class="brand__loc">Naples&nbsp;FL</span>
     </a>
-    <a class="btn btn--solid nav__cta" href="#consult-form"><span class="nav__cta-full" data-i18n="nav.cta">לקבוע ייעוץ</span><span class="nav__cta-short" data-i18n="nav.cta.s">הצעת מחיר</span></a>
+    <a class="btn btn--solid nav__cta" href="#consult-form"><span class="nav__cta-full" data-i18n="nav.cta">לקבוע ייעוץ</span><span class="nav__cta-short" data-i18n="nav.cta.s">בדיקה</span></a>
     <!-- Единое меню освобождает верхнюю строку и сохраняет одинаковую
          навигацию на компьютере, планшете и телефоне. -->
     <button class="nav__burger" id="nav-burger" type="button"
@@ -454,7 +454,7 @@
             <span id="viz-remove-label" hidden data-i18n="viz.remove">הסרה</span>
           </div>
           <p class="filmbar__cta is-in" id="film-cta">
-            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">לקבלת הערכה מדויקת בצבע הזה</a>
+            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">לתיאום בדיקה בסטודיו</a>
           </p>
           <p class="viz-actions" id="viz-actions" hidden>
             <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">שיתוף השילוב הזה</button>
@@ -592,13 +592,6 @@
             <h3 class="svc__name" data-i18n="svc.ceramic">איטום קרמי <span class="svc__tag">תוספת</span></h3>
             <p class="svc__desc" data-i18n="svc.ceramic.d">שכבה קרמית מעל הציפוי הטרי: שטיפות קלות יותר, גימור עמוק יותר. רק מעל ראפ.</p>
           </li>
-          <!-- PPF: listed because the studio does install it on request (owner
-               decision 2026-12-01), deliberately last and unpromoted. Vinyl stays
-               the specialty: no PPF page, no PPF ads, no PPF in social content. -->
-          <li class="svc__row svc__row--addon reveal">
-            <h3 class="svc__name" data-i18n="svc.ppf">פילם להגנת צבע <span class="svc__tag">לפי בקשה</span></h3>
-            <p class="svc__desc" data-i18n="svc.ppf.d">פילם שקוף על החלקים שחוטפים אבנים, בדרך כלל החזית. תבקשו ונתמחר; ויניל נשאר מה שהסטודיו הזה עושה כל היום.</p>
-          </li>
         </ul>
         <!-- Pricing policy, owner copy 2026-12-01. No figures on purpose: the
              argument is the method, not a number. Em-dashes from the source draft
@@ -615,7 +608,7 @@
           </ul>
           <p class="svc__inspect-foot" data-i18n="insp.how"><strong>איך אנחנו מתמחרים.</strong> שלחו את פרטי הרכב ותמונות ברורות לבדיקה ראשונית. לפני הזמנת ויניל ולפני תחילת העבודה אנחנו בודקים את הרכב פנים אל פנים כדי לאשר את מצב המשטח, את ההיקף הסופי ומחיר כתוב מדויק.</p>
         </div>
-        <p class="svc__quote" data-i18n="svc.quote">המחיר תלוי ברכב, בכיסוי, בוויניל ובמצב המשטח. שלחו תמונות ברורות להערכה ראשונית; מחיר סופי בכתב ניתן לאחר בדיקה ואישור היקף העבודה. <a href="#consult-form">שלחו את הרכב</a></p>
+        <p class="svc__quote" data-i18n="svc.quote">המחיר תלוי ברכב, בהיקף העבודה, בוויניל ובמצב הצבע. התמונות יעזרו לנו להתכונן לביקור. דניס ייתן הצעת מחיר אישית לאחר בדיקה פיזית של הרכב. <a href="#consult-form">לתיאום בדיקה</a></p>
       </div>
     </section>
 
@@ -652,7 +645,7 @@
           <li class="step reveal">
             <span class="step__n">1</span>
             <h3 data-i18n="proc.1.t">ייעוץ פנים אל פנים</h3>
-            <p data-i18n="proc.1.d">שלחו שנה, יצרן, דגם, תמונות ברורות והגימור הרצוי. נאשר אם דרושה בדיקה פיזית לפני המחיר הסופי.</p>
+            <p data-i18n="proc.1.d">שלחו שנה, יצרן, דגם, תמונות והגימור הרצוי. דניס יתאם בדיקה פיזית לפני מתן הצעת מחיר.</p>
           </li>
           <li class="step reveal">
             <span class="step__n">2</span>
@@ -699,7 +692,7 @@
         </details>
         <details class="qa">
           <summary data-i18n="faq.6.q">כמה עולה ציפוי לרכב?</summary>
-          <p data-i18n="faq.6.a">כל עטיפה מתומחרת בנפרד, אחרי שבדקנו את הרכב, את התמונות ואת הוויניל המועדף. אנחנו לא מנחשים מחירים בעיוורון: המחיר הסופי בכתב תלוי בגודל הרכב, במורכבות המרכב, בפירוק הדרוש לקצוות נקיים, בסדרת הוויניל ובמצב האמיתי של הצבע. אם יש חלקים שנצבעו מחדש, מכות אבן או בעיות משטח שדורשות הכנה נוספת, אנחנו מאתרים אותן מראש בבדיקה פיזית, כך שלא יהיו הפתעות כשהעבודה מתחילה.</p>
+          <p data-i18n="faq.6.a">דניס מתמחר כל עטיפה באופן אישי רק לאחר בדיקה פיזית של הרכב. המחיר תלוי בגודל הרכב, במורכבות המרכב, בוויניל, בהיקף הפירוק ובמצב הצבע. תמונות וההדמיה עוזרות בהכנה לביקור אך אינן קובעות מחיר.</p>
         </details>
         <details class="qa">
           <summary data-i18n="faq.7.q">אילו ציפויים אתם מתקינים?</summary>
@@ -728,7 +721,7 @@
       <div class="wrap book__grid">
         <div class="book__pitch">
           <h2 id="book-h" class="section__h" data-i18n="book.h">בקשה לבדיקת הרכב<span class="dot">.</span></h2>
-          <p class="section__lead" data-i18n="book.lead">שלחו את פרטי הרכב ותמונות ברורות. דניס עובר על כל פנייה בעצמו ואומר אם נדרשת בדיקה פיזית לקראת הצעת המחיר הכתובה.</p>
+          <p class="section__lead" data-i18n="book.lead">שלחו את פרטי הרכב, תמונות והגימור הרצוי. דניס יתאם ביקור בסטודיו וייתן הצעת מחיר רק לאחר בדיקה פיזית של הרכב.</p>
           <ul class="book__contact" role="list">
             <li><span class="book__k" data-i18n="book.call">טלפון</span><span><a href="tel:+12394065533">(239) 406-5533</a> <span class="book__note">&middot; Naples studio line</span></span></li>
             <li><span class="book__k">Messenger</span><a href="https://m.me/ZapWrapNaples" rel="noopener" data-i18n="book.msg">הודעה לסטודיו</a></li>
@@ -760,7 +753,6 @@
               <option value="custom-graphics" data-i18n="f.o4">גרפיקה ופסים בהתאמה אישית</option>
               <option value="fleet" data-i18n="f.o5">מסחרי / צי רכב</option>
               <option value="ceramic-addon" data-i18n="f.o6">איטום קרמי עם עטיפה חדשה</option>
-              <option value="ppf" data-i18n="f.o8">פילם להגנת צבע</option>
               <option value="advise-me" data-i18n="f.o7">עוד לא בטוח - תייעצו לי</option>
             </select>
           </div>
@@ -798,11 +790,12 @@
           </div>
           <div class="field field--pref form__direct">
             <fieldset class="pref">
-              <legend class="pref__legend" data-i18n="f.pref">דרך קשר מועדפת</legend>
+              <legend class="pref__legend" data-i18n="f.pref">איך תרצו שדניס יחזור אליכם?</legend>
+              <p class="field__hint" data-i18n="f.pref.hint">הטופס נשלח לסטודיו. הבחירה מגדירה רק איך דניס יחזור אליכם.</p>
               <div class="pref__row">
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="sms" checked /><span data-i18n="f.pref.sms">SMS</span></label>
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="whatsapp" /><span data-i18n="f.pref.wa">WhatsApp</span></label>
-                <label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span data-i18n="f.pref.call">שיחה</span></label>
+                <label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span data-i18n="f.pref.call">חזרו אליי בטלפון</span></label>
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="email" /><span data-i18n="f.pref.email">אימייל</span></label>
               </div>
             </fieldset>
@@ -819,29 +812,32 @@
             <input id="f-website" type="text" tabindex="-1" autocomplete="off" />
           </div>
           <button class="btn btn--solid form__submit" id="form-send" type="submit">
-            <span class="form__direct" data-i18n="f.send">לשלוח לבדיקה</span>
-            <span class="form__wa-only" data-i18n="f.submit">לקבלת השלב הבא בוואטסאפ <span aria-hidden="true">&larr;</span></span>
+            <span class="form__direct" data-i18n="f.send">שליחת בקשת בדיקה לסטודיו</span>
+            <span class="form__wa-only" data-i18n="f.submit">לתיאום בדיקה בוואטסאפ</span>
             <span aria-hidden="true">&rarr;</span>
           </button>
-          <button class="btn btn--ghost form__second form__direct" id="form-wa" type="submit" data-i18n="f.whatsapp">מעדיפים וואטסאפ? לפתוח צ'אט מוכן</button>
+          <button class="btn btn--ghost form__second form__direct" id="form-wa" type="submit" data-i18n="f.whatsapp">שליחה בוואטסאפ</button>
+          <p class="field__hint form__direct" data-i18n="f.wa.hint">וואטסאפ יפתח טיוטה. צרפו תמונות בצ׳אט ולחצו על שליחה.</p>
           <p class="form__state" id="form-state" role="status" aria-live="polite"></p>
           <ol class="book__next" role="list">
-            <li class="form__direct" data-i18n="book.next.0">הבקשה והתמונות מגיעות לסטודיו. אין עוד מה לעשות מצדכם.</li>
+            <li class="form__direct" data-i18n="book.next.0">הבקשה והתמונות יגיעו לסטודיו. דניס ייצור אתכם קשר לתיאום מועד הבדיקה.</li>
             <li class="form__wa-only" data-i18n="book.next.1">הבקשה תיפתח מוכנה בוואטסאפ. הוסיפו תמונות ברורות של הרכב, בדקו את הפרטים ולחצו שלח.</li>
             <li data-i18n="book.next.2">Denys בודק את הרכב, את היקף העבודה המבוקש ואת כיוון הגימור.</li>
-            <li data-i18n="book.next.3">אם דרושה בדיקה, נאמר לכם. היקף סופי, הערכה כתובה ותאריכים זמינים יימסרו לאחר האישור.</li>
+            <li data-i18n="book.next.3">הביאו את הרכב לסטודיו. דניס יבדוק אותו, יאשר את היקף העבודה וייתן הצעת מחיר אישית בכתב.</li>
           </ol>
-          <p class="form__fine form__direct" data-i18n="f.nospam">בלי הצעות מחיר אוטומטיות ובלי ספאם מכירתי. דניס בודק את הרכב בעצמו ומשיב עם הצעד הבא או עם מועדי בדיקה פנויים בסטודיו בנייפלס.</p>
+          <p class="form__fine form__direct" data-i18n="f.nospam">ללא מחירים באינטרנט או הצעות מחיר אוטומטיות. דניס יתאם אישית את מועד הבדיקה בסטודיו.</p>
           <p class="form__fine form__direct" data-i18n="f.fine2">הפרטים והתמונות מגיעים לסטודיו כדי לתמחר את הרכב הזה בלבד. ראו את <a href="/privacy.html">מדיניות הפרטיות</a> שלנו.</p>
           <p class="form__fine form__wa-only" data-i18n="f.fine">לאחר השליחה WhatsApp פותח את הפרטים כהודעה מוכנה ומקבל את נתוני הקישור. Zap Wrap מקבל את ההודעה רק לאחר לחיצה על שלח. ראו <a href="/privacy.html">מדיניות פרטיות</a>.</p>
-          <p class="form__fine" data-i18n="f.alt">אין וואטסאפ? <a href="tel:+12394065533">התקשרו (239) 406-5533</a> או <a href="sms:+12394065533">שלחו SMS</a> עם אותם פרטים.</p>
+          <p class="form__fine" data-i18n="f.alt">שאלות לפני השליחה? <a href="tel:+12394065533">התקשרו (239) 406-5533</a> או <a href="sms:+12394065533">שלחו הודעה לסטודיו</a>.</p>
           <div hidden id="form-strings">
             <span data-i18n="f.msg.sending">שולחים את הבקשה&hellip;</span>
-            <span data-i18n="f.msg.sent">קיבלנו. דניס מסתכל על הרכב ועל התמונות וחוזר עם הצעד הבא.</span>
+            <span data-i18n="f.msg.sent">הבקשה התקבלה. דניס ייצור אתכם קשר לתיאום בדיקה פיזית.</span>
             <span data-i18n="f.msg.fail">השליחה לא עברה. נסו שוב, או שלחו בוואטסאפ ושום דבר לא ילך לאיבוד.</span>
             <span data-i18n="f.msg.err.car">כתבו שנה, יצרן ודגם.</span>
             <span data-i18n="f.msg.err.service">בחרו מה אתם צריכים.</span>
             <span data-i18n="f.msg.err.contact">השאירו טלפון או אימייל, אחרת אין לאן לענות.</span>
+            <span data-i18n="f.msg.err.phone">הזינו מספר טלפון ל-SMS, וואטסאפ או שיחה חוזרת, או בחרו אימייל.</span>
+            <span data-i18n="f.msg.err.email">הזינו כתובת אימייל או בחרו דרך מענה בטלפון.</span>
             <span data-i18n="f.msg.err.max">חמש תמונות זה המקסימום. בחרו את החמש הכי ברורות.</span>
             <span data-i18n="f.msg.err.type">הקובץ הזה אינו תמונה.</span>
             <span data-i18n="f.msg.err.big">התמונה כבדה מדי. נסו אחרת.</span>
@@ -1025,13 +1021,6 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Chrome delete"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Paint protection film, installed on request"
         }
       },
       {
@@ -1301,44 +1290,6 @@
               }
             ]
           }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Paint protection film",
-            "description": "Clear protective film installed on request, usually on the front end. Not a promoted service: this studio specialises in vinyl.",
-            "url": "https://zapwrapnaples.com/",
-            "provider": {
-              "@id": "https://zapwrapnaples.com/#business"
-            },
-            "areaServed": [
-              {
-                "@type": "City",
-                "name": "Naples"
-              },
-              {
-                "@type": "City",
-                "name": "Bonita Springs"
-              },
-              {
-                "@type": "City",
-                "name": "Estero"
-              },
-              {
-                "@type": "City",
-                "name": "Marco Island"
-              },
-              {
-                "@type": "City",
-                "name": "Fort Myers"
-              },
-              {
-                "@type": "City",
-                "name": "Cape Coral"
-              }
-            ]
-          }
         }
       ]
     }
@@ -1354,7 +1305,7 @@
       { "@type": "Question", "name": "זה באמת זול יותר מצביעה?", "acceptedAnswer": { "@type": "Answer", "text": "עטיפה יכולה להיות חלופה הפיכה לצביעה מחדש. העלות בפועל ותוצאת ההסרה תלויות בהיקף, בוויניל ובמצב המשטח." } },
       { "@type": "Question", "name": "אפשר לעטוף רכב בליסינג?", "acceptedAnswer": { "@type": "Answer", "text": "לעיתים קרובות כן, אבל חוזה הליסינג קובע. קבלו אישור בכתב אם נדרש ובדקו את הצבע לפני ההתקנה וההסרה." } },
       { "@type": "Question", "name": "איך שוטפים רכב עטוף?", "acceptedAnswer": { "@type": "Answer", "text": "ביד או ללא מגע, בלי ווקס על מט וסאטן, ובלי לחץ מים ישיר על קצוות ותפרים. מדריך טיפול מלא ניתן באיסוף." } },
-      { "@type": "Question", "name": "כמה עולה ציפוי לרכב?", "acceptedAnswer": { "@type": "Answer", "text": "כל עטיפה מתומחרת בנפרד, אחרי שבדקנו את הרכב, את התמונות ואת הוויניל המועדף. אנחנו לא מנחשים מחירים בעיוורון: המחיר הסופי בכתב תלוי בגודל הרכב, במורכבות המרכב, בפירוק הדרוש לקצוות נקיים, בסדרת הוויניל ובמצב האמיתי של הצבע. אם יש חלקים שנצבעו מחדש, מכות אבן או בעיות משטח שדורשות הכנה נוספת, אנחנו מאתרים אותן מראש בבדיקה פיזית, כך שלא יהיו הפתעות כשהעבודה מתחילה." } },
+      { "@type": "Question", "name": "כמה עולה ציפוי לרכב?", "acceptedAnswer": { "@type": "Answer", "text": "דניס מתמחר כל עטיפה באופן אישי רק לאחר בדיקה פיזית של הרכב. המחיר תלוי בגודל הרכב, במורכבות המרכב, בוויניל, בהיקף הפירוק ובמצב הצבע. תמונות וההדמיה עוזרות בהכנה לביקור אך אינן קובעות מחיר." } },
       { "@type": "Question", "name": "אילו ציפויים אתם מתקינים?", "acceptedAnswer": { "@type": "Answer", "text": "אנחנו עובדים בעיקר עם 3M, Avery Dennison ו-KPMF. אפשר לשקול ויניל מקצועי אחר לגימור מסוים לאחר אישור זמינות, התאמה והנחיות היצרן." } },
       { "@type": "Question", "name": "איפה מתבצעת העבודה?", "acceptedAnswer": { "@type": "Answer", "text": "העבודה מתבצעת ב-524-A Industrial Blvd, Naples, FL 34104, בתיאום מראש בלבד. מגיעים אלינו גם מ-Bonita Springs, Marco Island, Fort Myers ו-Cape Coral." } },
       { "@type": "Question", "name": "אתם עוטפים רכבי יוקרה וסופרקארים?", "acceptedAnswer": { "@type": "Answer", "text": "כן, רכבים אקזוטיים ובעלי ביצועים גבוהים מתקבלים. מרווח נמוך, חיישנים, קרבון וחלקים מורכבים דורשים בדיקה ותוכנית התקנה ייעודית. הפירוק והתכנון תלויים ברכב ובהיקף שאושר." } },
@@ -1362,7 +1313,7 @@
     ]
   }
   </script>
-  <script src="/i18n.js?v=75-local-seo" defer></script>
+  <script src="/i18n.js?v=77-inspection-form" defer></script>
   <!-- role=region plus a name so the bar's text sits inside a landmark: it
        lives outside main/footer by design (fixed, revealed on exit intent) and
        axe flags any content that belongs to no landmark. Same pattern as the
@@ -1374,7 +1325,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="/app.js?v=75-local-seo" defer></script>
-  <script src="/quote-form.js?v=3" defer></script>
+  <script src="/app.js?v=77-inspection-form" defer></script>
+  <script src="/quote-form.js?v=4-inspection" defer></script>
 </body>
 </html>
