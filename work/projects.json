@@ -199,6 +199,71 @@
       "title": "2026 Mercedes Sprinter: printed wrap install for Rosa Laura Medical Clinic",
       "seoTitle": "Sprinter Van Wrap for Rosa Laura Clinic | Zap Wrap Naples",
       "desc": "Printed wrap installed on a high-roof Sprinter for Rosa Laura Medical Clinic in Naples. Client-supplied print, three working days, straight across every gap."
+    },
+    {
+      "slug": "2025-bmw-i5-black-edition-chrome-delete-naples",
+      "published": true,
+      "photoDir": "work/bmw-i5-black-edition",
+      "year": 2025,
+      "make": "BMW",
+      "model": "i5 xDrive40",
+      "service": "Chrome delete & partial wrap",
+      "serviceKey": "chrome-delete",
+      "secondaryServiceKey": "partial-wrap",
+      "categories": [
+        "chrome-delete",
+        "partial-wrap",
+        "exotics-luxury"
+      ],
+      "filmBrand": "3M 2080",
+      "filmName": "High Gloss Black",
+      "filmCode": "HG12",
+      "originalFinish": "Factory white paint with silver trim and white mirror caps",
+      "scope": [
+        "Gloss-black vinyl on the kidney grille surround and window trim",
+        "High-gloss black mirror caps, contrast roof, A-pillars and shark-fin antenna",
+        "Subtle gloss-black trunk spoiler for a factory-inspired finish",
+        "Original white body paint and BMW roundel retained"
+      ],
+      "addOn": "",
+      "turnaround": "",
+      "clientCity": "",
+      "summary": "Our BMW i5 Black Edition project brings together a chrome delete and a partial vinyl wrap. Instead of repainting the white body, we used 3M 2080 High Gloss Black (HG12) to darken the grille surround, window trim, mirrors and roof accents. The contrast creates a factory-inspired Shadowline look. The vinyl finish can generally be removed later from sound, intact surfaces.",
+      "photos": [
+        {
+          "file": "i5-front34",
+          "w": 900,
+          "alt": "Finished white 2025 BMW i5 xDrive40 with gloss-black grille surround and roof accents by Zap Wrap Naples FL, front three-quarter view",
+          "caption": "Completed BMW i5 Black Edition"
+        },
+        {
+          "file": "i5-before",
+          "w": 900,
+          "alt": "Before the chrome delete: original bright silver BMW i5 grille surround",
+          "caption": "Before: factory silver grille surround"
+        },
+        {
+          "file": "i5-grille",
+          "w": 900,
+          "alt": "After the chrome delete: 3M 2080 High Gloss Black HG12 on the BMW i5 grille surround",
+          "caption": "After: 3M HG12 high-gloss black grille surround"
+        },
+        {
+          "file": "i5-mirrors-trim",
+          "w": 900,
+          "alt": "BMW i5 partial wrap: high-gloss black mirrors, roof and window trim on the original white body",
+          "caption": "Partial wrap: contrast roof, mirrors and trim"
+        },
+        {
+          "file": "i5-side",
+          "w": 900,
+          "alt": "BMW i5 side view showing gloss-black window surrounds and mirror caps after the partial wrap",
+          "caption": "Gloss-black accents on the retained white body"
+        }
+      ],
+      "title": "2025 BMW i5 Black Edition: Chrome Delete & Partial Wrap",
+      "seoTitle": "BMW i5 Chrome Delete & Partial Wrap | Zap Wrap Naples",
+      "desc": "2025 BMW i5 xDrive40 chrome delete and partial wrap in Naples, FL. 3M 2080 HG12 gloss black grille, window trim, mirrors and contrast roof. See real photos."
     }
   ]
 }
