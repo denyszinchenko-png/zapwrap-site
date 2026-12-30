@@ -17,11 +17,15 @@
   };
   function getLang() { return (document.documentElement.lang || "en").slice(0, 2) === "es" ? "es" : "en"; }
   var lang=getLang(), t=copy[lang], state="idle", opened=false, pending=false, timer;
-  var css=document.createElement("link"); css.rel="stylesheet"; css.href="/live-chat.css?v=1";
+  var css=document.createElement("link"); css.rel="stylesheet"; css.href="/live-chat.css?v=2";
   document.head.appendChild(css);
   var root=document.createElement("aside"); root.className="zw-live-chat"; root.setAttribute("aria-label",t.greeting);
   var button=document.createElement("button");button.type="button";button.className="zw-chat-launcher";button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls","zw-chat-panel");
-  var icon=document.createElement("span");icon.textContent="●";icon.className="zw-chat-dot";icon.setAttribute("aria-hidden","true");
+  var icon=document.createElement("span");icon.className="zw-chat-dot";icon.setAttribute("aria-hidden","true");
+  var svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("focusable","false");
+  var outline=document.createElementNS(svg.namespaceURI,"path");outline.setAttribute("d","M20.5 11.2a8.6 8.6 0 0 1-8.7 8.5 9.1 9.1 0 0 1-3.4-.7L4 21l1-4.5a8.5 8.5 0 0 1-1.8-5.3 8.7 8.7 0 0 1 17.3 0Z");outline.setAttribute("fill","none");outline.setAttribute("stroke","currentColor");outline.setAttribute("stroke-width","1.8");outline.setAttribute("stroke-linejoin","round");svg.append(outline);
+  [8,12,16].forEach(function (x) {var c=document.createElementNS(svg.namespaceURI,"circle");c.setAttribute("cx",x);c.setAttribute("cy",11.5);c.setAttribute("r","1");c.setAttribute("fill","currentColor");svg.append(c);});
+  icon.append(svg);
   var label=document.createElement("span");label.textContent=t.button;button.append(icon,label);
   var panel=document.createElement("section");panel.id="zw-chat-panel";panel.className="zw-chat-panel";panel.hidden=true;panel.setAttribute("aria-label",t.greeting);
   var heading=document.createElement("h2");heading.textContent=t.greeting;
