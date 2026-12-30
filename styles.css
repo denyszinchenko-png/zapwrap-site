@@ -1628,16 +1628,28 @@ p { text-wrap: pretty; }
   font-size: 0.9rem;
   line-height: 1.5;
 }
+/* Keep the image, both film layers, the light-film sculpt and the squeegee
+   on one unpadded rectangle. Absolute inset:0 resolves against .car's
+   padding box, not the photo's content box; padding this sticky card made
+   its mask 24px wider than the image at every phone width, displacing the
+   wheel arches and glass cutouts on all templates. Draw the decorative
+   sticky card behind the image, with the same visual margins and spacing. */
 @media (max-width: 720px) and (min-height: 560px), (min-width: 721px) and (max-width: 960px) and (min-height: 900px) {
   .visualizer--page .visualizer__workspace > .car {
     position: sticky;
-    top: var(--viz-stick-top);
+    top: calc(var(--viz-stick-top) + 0.75rem);
     z-index: 5;
-    margin: -0.75rem -0.75rem 0;
-    padding: 0.75rem 0.75rem 0.5rem;
+    margin-bottom: calc(0.5rem + 1px);
+  }
+  .visualizer--page .visualizer__workspace > .car::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.75rem -0.5rem;
+    z-index: -1;
     background: oklch(0.11 0 0);
     border-bottom: 1px solid var(--line);
     border-radius: 18px 18px 0 0;
+    pointer-events: none;
   }
 }
 @media (max-width: 420px) {
