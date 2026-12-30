@@ -45,7 +45,7 @@
        hero headline paints in the real face on first visit. -->
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
   <link rel="preload" as="image" href="assets/cars/lamborghini-huracan.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=78" />
+  <link rel="stylesheet" href="styles.css?v=79" />
 </head>
 <body id="top">
 
@@ -59,7 +59,7 @@
       <img class="brand__logo" src="/assets/brand/zap-wrap-naples-logo.png" alt="" width="512" height="250" />
       <span class="brand__loc">Naples&nbsp;FL</span>
     </a>
-    <a class="btn btn--solid nav__cta" href="#consult-form"><span class="nav__cta-full" data-i18n="nav.cta">Book a consult</span><span class="nav__cta-short" data-i18n="nav.cta.s">Get quote</span></a>
+    <a class="btn btn--solid nav__cta" href="#consult-form"><span class="nav__cta-full" data-i18n="nav.cta">Request an inspection</span><span class="nav__cta-short" data-i18n="nav.cta.s">Inspection</span></a>
     <!-- Единое меню освобождает верхнюю строку и сохраняет одинаковую
          навигацию на компьютере, планшете и телефоне. -->
     <button class="nav__burger" id="nav-burger" type="button"
@@ -454,7 +454,7 @@
             <span id="viz-remove-label" hidden data-i18n="viz.remove">Remove</span>
           </div>
           <p class="filmbar__cta is-in" id="film-cta">
-            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Get an exact quote in this color</a>
+            <a class="btn btn--solid" id="film-cta-link" href="https://wa.me/12394065533" rel="noopener" data-i18n="cta.link">Request an in-person inspection</a>
           </p>
           <p class="viz-actions" id="viz-actions" hidden>
             <button class="btn btn--ghost viz-share" id="viz-share" type="button" data-i18n="viz.share">Share this build</button>
@@ -592,13 +592,6 @@
             <h3 class="svc__name" data-i18n="svc.ceramic">Ceramic seal <span class="svc__tag">add-on</span></h3>
             <p class="svc__desc" data-i18n="svc.ceramic.d">A ceramic coat over the fresh film: easier washes, deeper finish. Only ever on top of a wrap.</p>
           </li>
-          <!-- PPF: listed because the studio does install it on request (owner
-               decision 2026-12-01), deliberately last and unpromoted. Vinyl stays
-               the specialty: no PPF page, no PPF ads, no PPF in social content. -->
-          <li class="svc__row svc__row--addon reveal">
-            <h3 class="svc__name" data-i18n="svc.ppf">Paint protection film <span class="svc__tag">on request</span></h3>
-            <p class="svc__desc" data-i18n="svc.ppf.d">Clear film on the panels that take the stone chips, usually the front end. Ask for it and we scope it; vinyl is still what this studio does all day.</p>
-          </li>
         </ul>
         <!-- Pricing policy, owner copy 2026-12-01. No figures on purpose: the
              argument is the method, not a number. Em-dashes from the source draft
@@ -615,7 +608,7 @@
           </ul>
           <p class="svc__inspect-foot" data-i18n="insp.how"><strong>How we quote.</strong> Send your vehicle details and clear photos for an initial review. Before any film is ordered or work begins, we inspect the car in person to confirm surface condition, final scope and an exact written price.</p>
         </div>
-        <p class="svc__quote" data-i18n="svc.quote">Pricing depends on the vehicle, coverage, film and surface condition. Send clear photos for an initial estimate; final written pricing follows inspection and confirmed scope. <a href="#consult-form">Send your car</a></p>
+        <p class="svc__quote" data-i18n="svc.quote">Pricing depends on the vehicle, coverage, film and surface condition. Send clear photos to help us prepare for your visit. Denys confirms the scope and quote after inspecting your car in person. <a href="#consult-form">Request an inspection</a></p>
       </div>
     </section>
 
@@ -652,7 +645,7 @@
           <li class="step reveal">
             <span class="step__n">1</span>
             <h3 data-i18n="proc.1.t">Consult in person</h3>
-            <p data-i18n="proc.1.d">Send the year, make, model, clear photos and the finish you want. We confirm whether an in-person inspection is needed before final pricing.</p>
+            <p data-i18n="proc.1.d">Send the year, make, model, clear photos and the finish you want. Denys will arrange an in-person inspection before providing a quote.</p>
           </li>
           <li class="step reveal">
             <span class="step__n">2</span>
@@ -699,7 +692,7 @@
         </details>
         <details class="qa">
           <summary data-i18n="faq.6.q">How much does a car wrap cost?</summary>
-          <p data-i18n="faq.6.a">Every wrap is quoted individually after reviewing your vehicle, photos and preferred film. We do not guess prices blindly: final written pricing depends on vehicle size, body complexity, disassembly needed for clean edges, film line and the actual condition of your paint. If a vehicle has repainted panels, chips or surface issues that require extra preparation, we identify them upfront during an in-person inspection, so there are no surprises once the job starts.</p>
+          <p data-i18n="faq.6.a">Every wrap is quoted individually after Denys inspects your vehicle in person. Vehicle size, body complexity, selected film, disassembly and the actual paint condition determine the cost. Photos and the visualizer help us prepare for your appointment, but do not establish a price.</p>
         </details>
         <details class="qa">
           <summary data-i18n="faq.7.q">What films do you install?</summary>
@@ -727,8 +720,8 @@
     <section class="book" id="book" aria-labelledby="book-h">
       <div class="wrap book__grid">
         <div class="book__pitch">
-          <h2 id="book-h" class="section__h" data-i18n="book.h">Request a vehicle review<span class="dot">.</span></h2>
-          <p class="section__lead" data-i18n="book.lead">Share your car details and clear photos. Denys reviews every inquiry personally and tells you if an in-person inspection is needed for your final written quote.</p>
+          <h2 id="book-h" class="section__h" data-i18n="book.h">Request an in-person inspection<span class="dot">.</span></h2>
+          <p class="section__lead" data-i18n="book.lead">Share your vehicle details, photos and preferred finish. Denys personally confirms an appointment at the Naples studio. Your quote is provided only after he inspects your car in person.</p>
           <ul class="book__contact" role="list">
             <li><span class="book__k" data-i18n="book.call">Call</span><span><a href="tel:+12394065533">(239) 406-5533</a> <span class="book__note">&middot; Naples studio line</span></span></li>
             <li><span class="book__k">Messenger</span><a href="https://m.me/ZapWrapNaples" rel="noopener" data-i18n="book.msg">Message the studio</a></li>
@@ -760,7 +753,6 @@
               <option value="custom-graphics" data-i18n="f.o4">Custom graphics / stripes</option>
               <option value="fleet" data-i18n="f.o5">Commercial / fleet wrap</option>
               <option value="ceramic-addon" data-i18n="f.o6">Ceramic seal with a new wrap</option>
-              <option value="ppf" data-i18n="f.o8">Paint protection film</option>
               <option value="advise-me" data-i18n="f.o7">Not sure yet, need advice</option>
             </select>
           </div>
@@ -798,11 +790,12 @@
           </div>
           <div class="field field--pref form__direct">
             <fieldset class="pref">
-              <legend class="pref__legend" data-i18n="f.pref">Preferred contact</legend>
+              <legend class="pref__legend" data-i18n="f.pref">How should Denys reply?</legend>
+              <p class="field__hint" data-i18n="f.pref.hint">Your form goes to the studio. This choice is only how Denys should contact you back.</p>
               <div class="pref__row">
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="sms" checked /><span data-i18n="f.pref.sms">Text / SMS</span></label>
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="whatsapp" /><span data-i18n="f.pref.wa">WhatsApp</span></label>
-                <label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span data-i18n="f.pref.call">Phone call</span></label>
+                <label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span data-i18n="f.pref.call">Call me back</span></label>
                 <label class="pref__opt"><input type="radio" name="contact-pref" value="email" /><span data-i18n="f.pref.email">Email</span></label>
               </div>
             </fieldset>
@@ -819,29 +812,32 @@
             <input id="f-website" type="text" tabindex="-1" autocomplete="off" />
           </div>
           <button class="btn btn--solid form__submit" id="form-send" type="submit">
-            <span class="form__direct" data-i18n="f.send">Send for review</span>
-            <span class="form__wa-only" data-i18n="f.submit">Get my next step in WhatsApp</span>
+            <span class="form__direct" data-i18n="f.send">Send inspection request to the studio</span>
+            <span class="form__wa-only" data-i18n="f.submit">Request an inspection via WhatsApp</span>
             <span aria-hidden="true">&rarr;</span>
           </button>
-          <button class="btn btn--ghost form__second form__direct" id="form-wa" type="submit" data-i18n="f.whatsapp">Prefer WhatsApp? Open a prefilled chat</button>
+          <button class="btn btn--ghost form__second form__direct" id="form-wa" type="submit" data-i18n="f.whatsapp">Send via WhatsApp instead</button>
+          <p class="field__hint form__direct" data-i18n="f.wa.hint">WhatsApp opens a draft. Attach any photos in WhatsApp and press Send to deliver it.</p>
           <p class="form__state" id="form-state" role="status" aria-live="polite"></p>
           <ol class="book__next" role="list">
-            <li class="form__direct" data-i18n="book.next.0">Your request and photos land in the studio inbox. Nothing else for you to do.</li>
+            <li class="form__direct" data-i18n="book.next.0">Your request and photos go directly to the studio. Denys will contact you to confirm an inspection time.</li>
             <li class="form__wa-only" data-i18n="book.next.1">Your request opens in WhatsApp prefilled. Attach clear vehicle photos, check the details and press Send.</li>
-            <li data-i18n="book.next.2">Denys reviews the vehicle, requested scope and film direction.</li>
-            <li data-i18n="book.next.3">If an inspection is needed, we tell you. Final scope, written quote and available dates follow confirmation.</li>
+            <li data-i18n="book.next.2">Denys reviews your details and discusses the finish and scope with you.</li>
+            <li data-i18n="book.next.3">Bring your car to the studio. Denys inspects it, confirms the scope and provides an individual written quote.</li>
           </ol>
-          <p class="form__fine form__direct" data-i18n="f.nospam">No automated quotes and no sales spam. Denys reviews your car himself and replies with the next step or the inspection times open at the Naples studio.</p>
+          <p class="form__fine form__direct" data-i18n="f.nospam">No automated quotes or online prices. Denys will personally arrange your vehicle inspection at the Naples studio.</p>
           <p class="form__fine form__direct" data-i18n="f.fine2">Your details and photos go to the studio to quote this car and nothing else. See our <a href="/privacy.html">Privacy Policy</a>.</p>
           <p class="form__fine form__wa-only" data-i18n="f.fine">Submitting opens WhatsApp with these details prefilled. WhatsApp receives the link data; Zap Wrap receives your message only after you press Send. See our <a href="/privacy.html">Privacy Policy</a>.</p>
-          <p class="form__fine" data-i18n="f.alt">No WhatsApp? <a href="tel:+12394065533">Call (239) 406-5533</a> or <a href="sms:+12394065533">text the studio</a> the same details.</p>
+          <p class="form__fine" data-i18n="f.alt">Questions before submitting? <a href="tel:+12394065533">Call (239) 406-5533</a> or <a href="sms:+12394065533">text the studio</a>.</p>
           <div hidden id="form-strings">
             <span data-i18n="f.msg.sending">Sending your request&hellip;</span>
-            <span data-i18n="f.msg.sent">Got it. Denys looks at the car and the photos, then comes back with the next step.</span>
+            <span data-i18n="f.msg.sent">Request received. Denys will contact you to arrange your in-person inspection.</span>
             <span data-i18n="f.msg.fail">That did not go through. Try again, or send it in WhatsApp and nothing is lost.</span>
             <span data-i18n="f.msg.err.car">Add the year, make and model of the car.</span>
             <span data-i18n="f.msg.err.service">Pick what you are after.</span>
             <span data-i18n="f.msg.err.contact">Add a phone number or email, otherwise there is no way to answer you.</span>
+            <span data-i18n="f.msg.err.phone">Enter a phone number for text, WhatsApp or a callback, or choose Email.</span>
+            <span data-i18n="f.msg.err.email">Enter your email address, or choose a phone-based reply method.</span>
             <span data-i18n="f.msg.err.max">Five photos is the limit. Pick the five that show the car best.</span>
             <span data-i18n="f.msg.err.type">That file is not a photo.</span>
             <span data-i18n="f.msg.err.big">That photo is too heavy to send. Try another one.</span>
@@ -1025,13 +1021,6 @@
         "itemOffered": {
           "@type": "Service",
           "name": "Chrome delete"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Paint protection film, installed on request"
         }
       },
       {
@@ -1301,44 +1290,6 @@
               }
             ]
           }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Paint protection film",
-            "description": "Clear protective film installed on request, usually on the front end. Not a promoted service: this studio specialises in vinyl.",
-            "url": "https://zapwrapnaples.com/",
-            "provider": {
-              "@id": "https://zapwrapnaples.com/#business"
-            },
-            "areaServed": [
-              {
-                "@type": "City",
-                "name": "Naples"
-              },
-              {
-                "@type": "City",
-                "name": "Bonita Springs"
-              },
-              {
-                "@type": "City",
-                "name": "Estero"
-              },
-              {
-                "@type": "City",
-                "name": "Marco Island"
-              },
-              {
-                "@type": "City",
-                "name": "Fort Myers"
-              },
-              {
-                "@type": "City",
-                "name": "Cape Coral"
-              }
-            ]
-          }
         }
       ]
     }
@@ -1354,7 +1305,7 @@
       { "@type": "Question", "name": "Is it really cheaper than repainting?", "acceptedAnswer": { "@type": "Answer", "text": "A wrap can be a reversible alternative to repainting. Actual cost and removal results depend on the scope, film and condition of the surface underneath." } },
       { "@type": "Question", "name": "Can I wrap a leased car?", "acceptedAnswer": { "@type": "Answer", "text": "Often, but the lease agreement controls. Get written permission if required, and have the paint inspected before installation and removal." } },
       { "@type": "Question", "name": "How do I wash a wrapped car?", "acceptedAnswer": { "@type": "Answer", "text": "Hand wash or touchless, no wax over matte or satin, and skip the high-pressure lance at the edges. We hand you the full care guide at pickup." } },
-      { "@type": "Question", "name": "How much does a car wrap cost?", "acceptedAnswer": { "@type": "Answer", "text": "Every wrap is quoted individually after reviewing your vehicle, photos and preferred film. We do not guess prices blindly: final written pricing depends on vehicle size, body complexity, disassembly needed for clean edges, film line and the actual condition of your paint. If a vehicle has repainted panels, chips or surface issues that require extra preparation, we identify them upfront during an in-person inspection, so there are no surprises once the job starts." } },
+      { "@type": "Question", "name": "How much does a car wrap cost?", "acceptedAnswer": { "@type": "Answer", "text": "Every wrap is quoted individually after Denys inspects your vehicle in person. Vehicle size, body complexity, selected film, disassembly and the actual paint condition determine the cost. Photos and the visualizer help us prepare for your appointment, but do not establish a price." } },
       { "@type": "Question", "name": "What films do you install?", "acceptedAnswer": { "@type": "Answer", "text": "We work primarily with 3M, Avery Dennison and KPMF. Other professional films may be considered for a specific finish after availability, suitability and manufacturer guidance are confirmed." } },
       { "@type": "Question", "name": "Where does the work happen?", "acceptedAnswer": { "@type": "Answer", "text": "Work is completed at 524-A Industrial Blvd, Naples, FL 34104, by appointment. Drivers also come to us from Bonita Springs, Marco Island, Fort Myers and Cape Coral." } },
       { "@type": "Question", "name": "Do you wrap exotics and supercars?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, exotic and high-performance vehicles are welcome. Low clearances, sensors, carbon parts and complex trim require a vehicle-specific inspection and install plan. Disassembly and plotting depend on the exact car and confirmed scope." } },
@@ -1362,7 +1313,7 @@
     ]
   }
   </script>
-  <script src="i18n.js?v=75-local-seo" defer></script>
+  <script src="i18n.js?v=77-inspection-form" defer></script>
   <!-- role=region plus a name so the bar's text sits inside a landmark: it
        lives outside main/footer by design (fixed, revealed on exit intent) and
        axe flags any content that belongs to no landmark. Same pattern as the
@@ -1374,7 +1325,7 @@
   </div>
   <!-- v44: плавающий FAB-стек заменён нижним контакт-баром .mbar (тот же
        порядок каналов, но с подписями и тап-зонами на всю ширину). -->
-  <script src="app.js?v=75-local-seo" defer></script>
-  <script src="/quote-form.js?v=3" defer></script>
+  <script src="app.js?v=77-inspection-form" defer></script>
+  <script src="/quote-form.js?v=4-inspection" defer></script>
 </body>
 </html>

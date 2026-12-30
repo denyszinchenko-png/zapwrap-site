@@ -23,7 +23,7 @@ function shellSwaps(d) {
   return [
     [">Skip to the main content<", ">Saltar al contenido principal<"],
     ['aria-label="Zap Wrap Naples - home"', 'aria-label="Zap Wrap Naples - inicio"'],
-    ['<span class="nav__cta-full">Send your car</span><span class="nav__cta-short">Estimate</span>',
+    ['<span class="nav__cta-full">Request an inspection</span><span class="nav__cta-short">Inspection</span>',
      `<span class="nav__cta-full">${d["nav.cta"]}</span><span class="nav__cta-short">${d["nav.cta.s"]}</span>`],
     ['<span class="nav__burger-label">Menu</span>', `<span class="nav__burger-label">${d["nav.menu"]}</span>`],
     ['aria-label="Primary"', 'aria-label="Principal"'],

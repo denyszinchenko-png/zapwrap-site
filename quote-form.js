@@ -148,6 +148,15 @@
     if (!car || !car.value.trim()) return { el: car, msg: t("f.msg.err.car", "Add the car.") };
     if (!service || !service.value) return { el: service, msg: t("f.msg.err.service", "Pick a service.") };
     if (!contact || !contact.value.trim()) return { el: contact, msg: t("f.msg.err.contact", "Add a phone or email.") };
+    var pref = preferredContact();
+    var contactText = contact.value.trim();
+    if (pref === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contactText)) {
+      return { el: contact, msg: t("f.msg.err.email", "Enter your email address.") };
+    }
+    if (["sms", "whatsapp", "call"].indexOf(pref) !== -1 &&
+        (contactText.indexOf("@") !== -1 || contactText.replace(/\D/g, "").length < 7)) {
+      return { el: contact, msg: t("f.msg.err.phone", "Enter a phone number or choose Email.") };
+    }
     return null;
   }
 

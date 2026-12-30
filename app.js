@@ -710,7 +710,10 @@
     // the supplier code rides along: the studio gets a quotable lead, not "the purple one"
     var film = (currentFilmName || "color change") + (currentFilmCode ? " (" + currentFilmCode + ")" : "");
     var others = otherPicksText();
-    var msg = "Hi! I want a " + film + " wrap on my " + car + (others ? ". Also considering: " + others : "");
+    var es = (document.documentElement.lang || "en").slice(0, 2) === "es";
+    var msg = es
+      ? "¡Hola! Quiero un wrap " + film + " para mi " + car + (others ? ". También me interesan: " + others : "") + ". Quisiera coordinar una inspección en persona."
+      : "Hi! I want a " + film + " wrap on my " + car + (others ? ". Also considering: " + others : "") + ". I would like to arrange an in-person inspection.";
     filmCtaLink.href = "https://wa.me/12394065533?text=" + encodeURIComponent(msg);
     updateBuildLinks();
     renderPicks();
@@ -1136,14 +1139,15 @@
         var label = picked.closest("label");
         return label ? label.textContent.trim() : picked.value;
       };
+      var esForm = (document.documentElement.lang || "en").slice(0, 2) === "es";
       var lines = [
-        "Consult request from zapwrapnaples site",
-        "Car: " + v("f-car"),
-        "Service: " + service(),
-        v("f-finish") ? "Preferred finish: " + v("f-finish") : "",
-        paintLabel() ? "Paint condition: " + paintLabel() : "",
-        prefLabel() ? "Preferred contact: " + prefLabel() : "",
-        v("f-notes") ? "Notes: " + v("f-notes") : ""
+        esForm ? "Solicitud de inspección en persona de Zap Wrap Naples" : "In-person inspection request from Zap Wrap Naples",
+        (esForm ? "Auto: " : "Car: ") + v("f-car"),
+        (esForm ? "Servicio: " : "Service: ") + service(),
+        v("f-finish") ? (esForm ? "Acabado: " : "Preferred finish: ") + v("f-finish") : "",
+        paintLabel() ? (esForm ? "Estado de la pintura: " : "Paint condition: ") + paintLabel() : "",
+        prefLabel() ? (esForm ? "Prefiero respuesta por: " : "Reply preference: ") + prefLabel() : "",
+        v("f-notes") ? (esForm ? "Notas: " : "Notes: ") + v("f-notes") : ""
       ].filter(Boolean);
       var source = zwSourceLabel(window.zwAttribution());
       lines.push("Page: " + window.location.pathname);

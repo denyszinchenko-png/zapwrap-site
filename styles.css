@@ -1918,6 +1918,8 @@ p { text-wrap: pretty; }
   touch-action: manipulation;
 }
 .tilt-btn.is-offered { display: inline-flex; }
+/* Only show tilt affordance for films whose appearance responds to angle. */
+.car[data-effect]:not([data-effect="shift"]):not([data-effect="pearl"]):not([data-effect="chrome"]) .tilt-btn { display: none; }
 .tilt-btn:hover { border-color: var(--yellow); }
 
 /* ---------- Why ---------- */
