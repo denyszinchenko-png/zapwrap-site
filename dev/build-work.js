@@ -21,6 +21,7 @@ const CATEGORIES = [
   { key: "all", label: "All builds" },
   { key: "full-color-change", label: "Full color change" },
   { key: "chrome-delete", label: "Chrome delete" },
+  { key: "partial-wrap", label: "Partial wrap" },
   { key: "exotics-luxury", label: "Exotics &amp; luxury" },
   { key: "commercial", label: "Commercial" },
 ];
@@ -124,9 +125,12 @@ function projectPage(p) {
   const desc = p.desc || `${p.service} on a ${vehicleName(p)}${filmLabel(p) ? " in " + filmLabel(p) : ""} at Zap Wrap Naples. Paint inspected first, panels off for tucked edges.`;
   const finishParam = encodeURIComponent(filmLabel(p) || "");
   const cta = `/?service=${p.serviceKey}${finishParam ? "&amp;film=" + finishParam : ""}#book`;
+  const secondaryCta = p.secondaryServiceKey
+    ? `/?service=${p.secondaryServiceKey}${finishParam ? "&amp;film=" + finishParam : ""}#book`
+    : "";
 
   const gallery = (p.photos || [])
-    .map((photo, i) => `          <figure class="work__fig">${picture(photo, i === 0, p)}</figure>`)
+    .map((photo, i) => `          <figure class="work__fig">${picture(photo, i === 0, p)}${photo.caption ? `<figcaption class="work__note">${esc(photo.caption)}</figcaption>` : ""}</figure>`)
     .join("\n");
 
   const body =
@@ -160,9 +164,10 @@ ${gallery}
     <section class="sp-section sp-cta" aria-labelledby="cta-h">
       <div class="wrap">
         <h2 id="cta-h" class="section__h">Want this finish on your car<span class="dot">?</span></h2>
-        <p class="sp-prose">The form opens with this service and film already filled in. Add your car and photos, and you get a read on scope before anything is ordered.</p>
+        <p class="sp-prose">${p.secondaryServiceKey ? "Choose Chrome Delete or Partial Wrap to send your vehicle details and photos. Denys confirms the coverage and written quote after an in-person inspection at the studio, by appointment only." : "The form opens with this service and film already filled in. Add your car and photos, and you get a read on scope before anything is ordered."}</p>
         <div class="sp-hero__cta">
-          <a class="btn btn--solid" href="${cta}">Request a vehicle review <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--solid" href="${cta}">${p.secondaryServiceKey ? "Request a chrome delete inspection" : "Request a vehicle review"} <span aria-hidden="true">&rarr;</span></a>${secondaryCta ? `
+          <a class="btn btn--ghost" href="${secondaryCta}">Request a partial wrap inspection</a>` : ""}
           <a class="btn btn--ghost" href="/work/">See other builds</a>
         </div>
       </div>
@@ -224,7 +229,7 @@ function catalogPage(published) {
   const url = `${ORIGIN}/work/`;
   const t = "Wrap Builds and Case Studies | Zap Wrap Naples";
   const desc =
-    "Vinyl wrap builds from Zap Wrap Naples: the vehicle, the exact film, scope and turnaround on every job. Color changes, chrome delete and commercial work.";
+    "Real vinyl wrap projects from Zap Wrap Naples: vehicles, film and scope. Color changes, chrome delete, partial wraps and commercial work.";
 
   const tabs = CATEGORIES.map(
     (c) =>
@@ -374,7 +379,12 @@ for (const page of STRIP_PAGES) {
   const a = html.indexOf(START);
   const b = html.indexOf(END);
   if (a === -1 || b === -1) continue;
-  const next = html.slice(0, a + START.length) + strip(published) + "    " + html.slice(b);
+  // Match service examples on the dedicated Chrome Delete page. Other existing
+  // Recent builds strips keep their current generic ordering.
+  const matching = page === "chrome-delete-naples"
+    ? published.filter((p) => p.categories.includes("chrome-delete"))
+    : [];
+  const next = html.slice(0, a + START.length) + strip(matching.length ? matching : published) + "    " + html.slice(b);
   if (next !== html) { fs.writeFileSync(file, next); stripped++; }
 }
 console.log(`recent builds strip refreshed on ${stripped} page(s)`);
