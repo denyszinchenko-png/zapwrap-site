@@ -1,0 +1,10 @@
+/* Dedicated Google Business appointment-request landing page. */
+.inspection-book { padding-top: clamp(2.5rem, 1.8rem + 3vw, 4.5rem); }
+.inspection-notice { margin-top: 1.35rem; padding: 1rem 1.15rem; border-left: 3px solid var(--yellow); background: var(--bg-deep); color: var(--ink-2); font-size: .92rem; line-height: 1.6; }
+.inspection-nav-lang { color: var(--yellow); font-weight: 650; text-decoration: none; padding: .65rem .8rem; }
+.inspection-nav-lang:hover { text-decoration: underline; }
+.inspection-book input[type="date"], .inspection-book input[type="time"] { color-scheme: dark; min-width: 0; min-height: 3rem; }
+.inspection-book .field--split > div { min-width: 0; }
+.inspection-book .book__contact li { flex-wrap: wrap; gap: .55rem 1rem; }
+.inspection-book .book__contact li span { overflow-wrap: anywhere; }
+.inspection-book .form__submit:disabled { opacity: .65; cursor: wait; }

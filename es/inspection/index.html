@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solicita una inspección de wrap en Naples, FL | Zap Wrap</title>
+  <meta name="description" content="Solicita una inspección de tu vehículo en Zap Wrap Naples. Elige una fecha y hora preferidas; Denys confirma la cita personalmente." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zapwrapnaples.com/es/inspection/" />
+  <link rel="alternate" hreflang="en" href="https://zapwrapnaples.com/inspection/" />
+  <link rel="alternate" hreflang="es" href="https://zapwrapnaples.com/es/inspection/" />
+  <link rel="alternate" hreflang="x-default" href="https://zapwrapnaples.com/inspection/" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=81" />
+  <link rel="stylesheet" href="/service.css?v=8" />
+  <link rel="stylesheet" href="/inspection/inspection.css?v=1" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#consult-form">Ir a la solicitud de cita</a>
+  <header class="nav" id="nav">
+    <a class="brand" href="/es/" aria-label="Zap Wrap Naples">
+      <img class="brand__logo" src="/assets/brand/zap-wrap-naples-logo.png" alt="" width="512" height="250" />
+      <span class="brand__loc">Naples&nbsp;FL</span>
+    </a>
+    <a class="inspection-nav-lang" href="/inspection/" lang="en">English</a>
+  </header>
+  <main>
+    <section class="book inspection-book" id="book" aria-labelledby="book-h">
+      <div class="wrap book__grid">
+        <div class="book__pitch">
+          <p class="sp-hero__eyebrow">Zap Wrap Naples · Solo con cita previa</p>
+          <h1 id="book-h" class="sp-hero__h">Solicita una inspección en persona<span class="dot">.</span></h1>
+          <p class="section__lead">Elige una fecha y hora preferidas en Naples. Denys revisa tu solicitud personalmente y se comunica contigo para confirmar la disponibilidad.</p>
+          <p class="inspection-notice">Esta es una solicitud de cita, no una reserva confirmada. Espera la confirmación de Denys antes de venir. La cotización individual por escrito se entrega después de la inspección en persona.</p>
+          <ul class="book__contact" role="list">
+            <li><span class="book__k">Dónde</span><span>524-A Industrial Blvd, Naples, FL 34104 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Zap%20Wrap%20Naples%2C%20524-A%20Industrial%20Blvd%2C%20Naples%2C%20FL%2034104&amp;travelmode=driving" rel="noopener" target="_blank">Cómo llegar</a></span></li>
+            <li><span class="book__k">Llama</span><a href="tel:+12394065533">(239) 406-5533</a></li>
+          </ul>
+        </div>
+        <form class="form" id="consult-form" data-appointment-request method="post" action="/es/inspection/" aria-labelledby="book-h">
+          <div class="field field--split">
+            <div><label for="f-appointment-date">Fecha preferida</label><input id="f-appointment-date" type="date" required /></div>
+            <div><label for="f-appointment-time">Hora preferida (hora de Naples)</label><input id="f-appointment-time" type="time" required /></div>
+          </div>
+          <div class="field"><label for="f-car">Vehículo: año, marca y modelo</label><input id="f-car" type="text" required minlength="2" maxlength="200" autocomplete="off" placeholder="2025 BMW X5" /></div>
+          <div class="field"><label for="f-service">¿Qué te gustaría hacer?</label><select id="f-service" required><option value="" selected disabled>Elige un servicio</option>
+<option value="full-color-change">Cambio de color completo</option>
+<option value="chrome-delete">Chrome delete</option>
+<option value="partial-wrap">Wrap parcial: techo, capó, espejos, detalles</option>
+<option value="custom-graphics">Gráficos a medida / franjas</option>
+<option value="fleet">Wrap comercial / flotas</option>
+<option value="ceramic-addon">Sellado cerámico con un wrap nuevo</option>
+<option value="advise-me">Aún no sé, necesito asesoría</option>
+</select></div>
+          <div class="field"><label for="f-name">Tu nombre</label><input id="f-name" type="text" required maxlength="120" autocomplete="name" /></div>
+          <div class="field"><label for="f-contact">Teléfono o correo electrónico</label><input id="f-contact" type="text" required maxlength="200" autocomplete="tel" spellcheck="false" placeholder="(239) 555-0134" /></div>
+          <div class="field field--pref"><fieldset class="pref"><legend class="pref__legend">¿Cómo prefieres que Denys responda?</legend><div class="pref__row"><label class="pref__opt"><input type="radio" name="contact-pref" value="sms" checked/><span>Mensaje / SMS</span></label><label class="pref__opt"><input type="radio" name="contact-pref" value="whatsapp" /><span>WhatsApp</span></label><label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span>Que me llamen</span></label><label class="pref__opt"><input type="radio" name="contact-pref" value="email" /><span>Correo electrónico</span></label></div></fieldset></div>
+          <div class="field"><label for="f-notes">Información adicional (opcional)</label><textarea id="f-notes" rows="3" maxlength="1850"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <button class="btn btn--solid form__submit" id="form-send" type="submit" disabled>Enviar solicitud de cita <span aria-hidden="true">&rarr;</span></button>
+          <p class="form__state" id="form-state" role="status" aria-live="polite"></p>
+          <p class="form__fine">Tus datos se envían directamente al estudio para coordinar esta inspección. Consulta nuestra <a href="/privacy.html">Política de privacidad</a>.</p>
+          <noscript><p>JavaScript es necesario para enviar este formulario. Llama al estudio para solicitar una cita: <a href="tel:+12394065533">(239) 406-5533</a>.</p></noscript>
+          <div hidden id="form-strings">
+<span data-i18n="f.msg.sending">Enviando tu solicitud de cita…</span>
+<span data-i18n="f.msg.sent">Solicitud de cita recibida. Denys se comunicará contigo para confirmar la fecha y hora de la inspección. Tu cita aún no está confirmada.</span>
+<span data-i18n="f.msg.fail">No pudimos enviar la solicitud. Intenta de nuevo o llama al estudio al (239) 406-5533.</span>
+<span data-i18n="f.msg.err.car">Indica el año, marca y modelo de tu auto.</span>
+<span data-i18n="f.msg.err.service">Elige un servicio.</span>
+<span data-i18n="f.msg.err.name">Indica tu nombre.</span>
+<span data-i18n="f.msg.err.contact">Indica un teléfono o correo electrónico.</span>
+<span data-i18n="f.msg.err.phone">Indica un teléfono o elige correo electrónico.</span>
+<span data-i18n="f.msg.err.email">Ingresa tu correo electrónico o elige un método por teléfono.</span>
+<span data-i18n="f.msg.err.date">Elige una fecha preferida para la inspección.</span>
+<span data-i18n="f.msg.err.time">Elige una hora preferida para la inspección.</span>
+<span data-i18n="f.msg.err.past">Elige una fecha y hora futuras en Naples.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer__grid"><span class="footer__mark">Zap Wrap Naples</span><small class="footer__legal"><a href="/es/">Página principal</a> <a href="/privacy.html">Política de privacidad</a> <a href="/terms.html">Términos de servicio</a></small><small>&copy; 2026 Zap Wrap LLC &middot; No shortcuts.</small></div></footer>
+  <div class="consent" id="consent" role="region" aria-label="Aviso de cookies" hidden>
+    <p class="consent__text">Las herramientas de análisis (incluidas las grabaciones de sesión de Plerdy, con los datos de formularios ocultos) y publicidad se cargan solo si aceptas. Tu solicitud de cita se envía directamente al estudio. <a href="/privacy.html">Política de privacidad</a></p>
+    <div class="consent__btns"><button type="button" class="consent__btn consent__btn--no" id="consent-no">Rechazar</button><button type="button" class="consent__btn consent__btn--ok" id="consent-ok">Aceptar</button></div>
+  </div>
+  <script src="/app.js?v=82-chat-form" defer></script>
+  <script src="/quote-form.js?v=5-appointment-request" defer></script>
+</body>
+</html>
