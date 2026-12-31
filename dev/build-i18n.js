@@ -17,12 +17,12 @@ const ROOT = path.join(__dirname, "..");
 const ORIGIN = "https://zapwrapnaples.com";
 const LANGS = ["es", "ru", "uk", "he"];
 const ES_TOOL_PAGES = ["visualizer", "films"];
-const ES_SERVICE_PAGES = ["color-change-wrap-naples"];
+const ES_SERVICE_PAGES = ["color-change-wrap-naples", "inspection"];
 const ES_PAIRED_PAGES = [...ES_TOOL_PAGES, ...ES_SERVICE_PAGES];
 /* Service pages (hand-authored in the repo root, not prerendered from
    index.html). Listed here so the sitemap covers them; full i18n of these
    pages is a separate task. */
-const SERVICE_PAGES = ["color-change-wrap-naples", "chrome-delete-naples", "fleet-wraps-naples"];
+const SERVICE_PAGES = ["color-change-wrap-naples", "chrome-delete-naples", "fleet-wraps-naples", "inspection"];
 /* service-area pages: same sitemap treatment, authored by hand like the service pages */
 const AREA_PAGES = ["car-wrap-bonita-springs", "car-wrap-marco-island", "car-wrap-fort-myers-cape-coral"];
 /* portfolio: the catalog plus every published build, read from its own data file */

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request a Car Wrap Inspection in Naples, FL | Zap Wrap</title>
+  <meta name="description" content="Request an in-person vehicle inspection at Zap Wrap Naples. Choose a preferred day and time; Denys personally confirms your appointment." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zapwrapnaples.com/inspection/" />
+  <link rel="alternate" hreflang="en" href="https://zapwrapnaples.com/inspection/" />
+  <link rel="alternate" hreflang="es" href="https://zapwrapnaples.com/es/inspection/" />
+  <link rel="alternate" hreflang="x-default" href="https://zapwrapnaples.com/inspection/" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/montserrat-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css?v=81" />
+  <link rel="stylesheet" href="/service.css?v=8" />
+  <link rel="stylesheet" href="/inspection/inspection.css?v=1" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#consult-form">Skip to the appointment request</a>
+  <header class="nav" id="nav">
+    <a class="brand" href="/" aria-label="Zap Wrap Naples">
+      <img class="brand__logo" src="/assets/brand/zap-wrap-naples-logo.png" alt="" width="512" height="250" />
+      <span class="brand__loc">Naples&nbsp;FL</span>
+    </a>
+    <a class="inspection-nav-lang" href="/es/inspection/" lang="es">Español</a>
+  </header>
+  <main>
+    <section class="book inspection-book" id="book" aria-labelledby="book-h">
+      <div class="wrap book__grid">
+        <div class="book__pitch">
+          <p class="sp-hero__eyebrow">Zap Wrap Naples · By appointment</p>
+          <h1 id="book-h" class="sp-hero__h">Request an in-person inspection<span class="dot">.</span></h1>
+          <p class="section__lead">Choose a preferred date and time in Naples. Denys reviews your request personally and contacts you to confirm availability.</p>
+          <p class="inspection-notice">This is an appointment request, not a confirmed reservation. Please wait for Denys to confirm before visiting. Your individual written quote follows the in-person inspection.</p>
+          <ul class="book__contact" role="list">
+            <li><span class="book__k">Where</span><span>524-A Industrial Blvd, Naples, FL 34104 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Zap%20Wrap%20Naples%2C%20524-A%20Industrial%20Blvd%2C%20Naples%2C%20FL%2034104&amp;travelmode=driving" rel="noopener" target="_blank">Get directions</a></span></li>
+            <li><span class="book__k">Call</span><a href="tel:+12394065533">(239) 406-5533</a></li>
+          </ul>
+        </div>
+        <form class="form" id="consult-form" data-appointment-request method="post" action="/inspection/" aria-labelledby="book-h">
+          <div class="field field--split">
+            <div><label for="f-appointment-date">Preferred date</label><input id="f-appointment-date" type="date" required /></div>
+            <div><label for="f-appointment-time">Preferred time (Naples, ET)</label><input id="f-appointment-time" type="time" required /></div>
+          </div>
+          <div class="field"><label for="f-car">Vehicle: year, make, model</label><input id="f-car" type="text" required minlength="2" maxlength="200" autocomplete="off" placeholder="2025 BMW X5" /></div>
+          <div class="field"><label for="f-service">What are you looking to do?</label><select id="f-service" required><option value="" selected disabled>Choose a service</option>
+<option value="full-color-change">Full color change wrap</option>
+<option value="chrome-delete">Chrome delete</option>
+<option value="partial-wrap">Partial wrap: roof, hood, mirrors, accents</option>
+<option value="custom-graphics">Custom graphics / stripes</option>
+<option value="fleet">Commercial / fleet wrap</option>
+<option value="ceramic-addon">Ceramic seal with a new wrap</option>
+<option value="advise-me">Not sure yet, need advice</option>
+</select></div>
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" required maxlength="120" autocomplete="name" /></div>
+          <div class="field"><label for="f-contact">Phone or email</label><input id="f-contact" type="text" required maxlength="200" autocomplete="tel" spellcheck="false" placeholder="(239) 555-0134" /></div>
+          <div class="field field--pref"><fieldset class="pref"><legend class="pref__legend">How should Denys reply?</legend><div class="pref__row"><label class="pref__opt"><input type="radio" name="contact-pref" value="sms" checked/><span>Text / SMS</span></label><label class="pref__opt"><input type="radio" name="contact-pref" value="whatsapp" /><span>WhatsApp</span></label><label class="pref__opt"><input type="radio" name="contact-pref" value="call" /><span>Call me back</span></label><label class="pref__opt"><input type="radio" name="contact-pref" value="email" /><span>Email</span></label></div></fieldset></div>
+          <div class="field"><label for="f-notes">Additional details (optional)</label><textarea id="f-notes" rows="3" maxlength="1850"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <button class="btn btn--solid form__submit" id="form-send" type="submit" disabled>Send appointment request <span aria-hidden="true">&rarr;</span></button>
+          <p class="form__state" id="form-state" role="status" aria-live="polite"></p>
+          <p class="form__fine">Your details are sent directly to the studio to arrange this inspection. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+          <noscript><p>JavaScript is required to send this form. Please call the studio to request an appointment: <a href="tel:+12394065533">(239) 406-5533</a>.</p></noscript>
+          <div hidden id="form-strings">
+<span data-i18n="f.msg.sending">Sending your appointment request…</span>
+<span data-i18n="f.msg.sent">Appointment request received. Denys will contact you to confirm your inspection date and time. Your appointment is not yet confirmed.</span>
+<span data-i18n="f.msg.fail">We could not send the request. Try again, or call the studio directly at (239) 406-5533.</span>
+<span data-i18n="f.msg.err.car">Add the year, make and model of the car.</span>
+<span data-i18n="f.msg.err.service">Choose a service.</span>
+<span data-i18n="f.msg.err.name">Add your name.</span>
+<span data-i18n="f.msg.err.contact">Add a phone number or email.</span>
+<span data-i18n="f.msg.err.phone">Enter a phone number or choose Email.</span>
+<span data-i18n="f.msg.err.email">Enter your email address or choose a phone-based method.</span>
+<span data-i18n="f.msg.err.date">Choose a preferred inspection date.</span>
+<span data-i18n="f.msg.err.time">Choose a preferred inspection time.</span>
+<span data-i18n="f.msg.err.past">Choose a future date and time in Naples.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer__grid"><span class="footer__mark">Zap Wrap Naples</span><small class="footer__legal"><a href="/">Main website</a> <a href="/privacy.html">Privacy Policy</a> <a href="/terms.html">Terms of Service</a></small><small>&copy; 2026 Zap Wrap LLC &middot; No shortcuts.</small></div></footer>
+  <div class="consent" id="consent" role="region" aria-label="Cookie notice" hidden>
+    <p class="consent__text">Analytics (including Plerdy session replay, with form contents masked) and advertising tools load only if you accept. Your appointment request goes directly to the studio. <a href="/privacy.html">Privacy Policy</a></p>
+    <div class="consent__btns"><button type="button" class="consent__btn consent__btn--no" id="consent-no">Decline</button><button type="button" class="consent__btn consent__btn--ok" id="consent-ok">Accept</button></div>
+  </div>
+  <script src="/app.js?v=82-chat-form" defer></script>
+  <script src="/quote-form.js?v=5-appointment-request" defer></script>
+</body>
+</html>

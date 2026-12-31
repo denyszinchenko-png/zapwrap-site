@@ -53,6 +53,35 @@
   var sendBtn = document.getElementById("form-send");
   var photos = [];   // { file, url } - url is an object URL for the preview
 
+  // Appointment request pages intentionally do not reserve a calendar slot.
+  // Put the visitor's preferred Naples-local date and time in the existing
+  // notes field, which the studio already receives in its Telegram alert.
+  var appointment = form.hasAttribute("data-appointment-request");
+  var appointmentDate = document.getElementById("f-appointment-date");
+  var appointmentTime = document.getElementById("f-appointment-time");
+  function naplesNow() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York", year: "numeric", month: "2-digit",
+        day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date());
+      var values = {};
+      parts.forEach(function (part) { values[part.type] = part.value; });
+      return values.year + "-" + values.month + "-" + values.day + "T" + values.hour + ":" + values.minute;
+    } catch (err) { return ""; }
+  }
+  if (appointment) {
+    if (appointmentDate && naplesNow()) appointmentDate.min = naplesNow().slice(0, 10);
+    if (sendBtn) sendBtn.disabled = false; // no-JS visitor gets the phone alternative instead
+  }
+  function appointmentNotes() {
+    var notes = value("f-notes");
+    if (!appointment) return notes;
+    var preferred = "Inspection requested for " + value("f-appointment-date") +
+      " at " + value("f-appointment-time") + " (Naples / Eastern time; not confirmed).";
+    return Array.from(preferred + (notes ? "\n" + notes : "")).slice(0, 2000).join("");
+  }
+
   /* ---- Photos: downscale in the browser, so a phone on cell data sends
      400 KB instead of 6 MB and the studio still sees the panel clearly ---- */
   function shrink(file) {
@@ -147,6 +176,23 @@
     var contact = document.getElementById("f-contact");
     if (!car || !car.value.trim()) return { el: car, msg: t("f.msg.err.car", "Add the car.") };
     if (!service || !service.value) return { el: service, msg: t("f.msg.err.service", "Pick a service.") };
+
+    if (appointment) {
+      var name = document.getElementById("f-name");
+      if (!name || !name.value.trim()) return { el: name, msg: t("f.msg.err.name", "Add your name.") };
+      var date = value("f-appointment-date");
+      var time = value("f-appointment-time");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (appointmentDate && !appointmentDate.validity.valid)) {
+        return { el: appointmentDate, msg: t("f.msg.err.date", "Choose a preferred inspection date.") };
+      }
+      if (!/^\d{2}:\d{2}$/.test(time) || (appointmentTime && !appointmentTime.validity.valid)) {
+        return { el: appointmentTime, msg: t("f.msg.err.time", "Choose a preferred inspection time.") };
+      }
+      var now = naplesNow();
+      if (now && date + "T" + time <= now) {
+        return { el: appointmentDate, msg: t("f.msg.err.past", "Choose a future date and time in Naples.") };
+      }
+    }
     if (!contact || !contact.value.trim()) return { el: contact, msg: t("f.msg.err.contact", "Add a phone or email.") };
     var pref = preferredContact();
     var contactText = contact.value.trim();
@@ -269,7 +315,7 @@
           service_key: service.key,
           finish: value("f-finish"),
           paint: paintLabel(),
-          notes: value("f-notes"),
+          notes: appointmentNotes(),
           name: value("f-name"),
           contact: value("f-contact"),
           preferred_contact: preferredContact(),
